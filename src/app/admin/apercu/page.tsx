@@ -20,7 +20,7 @@ import {
   Gauge, ListChecks, CalendarDays, FolderOpen, HeartPulse, Target,
   Megaphone, BarChart2, FileText, Rocket, ArrowUpRight, LogOut, Filter, Globe,
 } from "lucide-react";
-import { Lancement, Revenu, Alertes } from "@/components/admin/PilotageTab";
+import { Revenu, Alertes } from "@/components/admin/PilotageTab";
 import { IncidentHistory, ServicesBoard } from "@/components/admin/SanteTab";
 import type { CostMonth, HealthReport } from "@/lib/adminApi";
 import SecteursDonut from "@/components/admin/SecteursDonut";
@@ -81,7 +81,7 @@ const NAV = [
   { label: "Influenceurs", icon: <Megaphone size={17} /> },
   { label: "Analytics", icon: <BarChart2 size={17} /> },
   { label: "Blog", icon: <FileText size={17} />, badge: 3 },
-  { label: "Lancement", icon: <Rocket size={17} /> },
+  { label: "Relances", icon: <Rocket size={17} /> },
 ];
 
 const KPIS = [
@@ -164,15 +164,11 @@ export default function ApercuAdmin() {
           <div className="a-tab-enter">
           <div className="space-y-6">
             {/* Les vrais composants du Pilotage, nourris de données factices. */}
-            <Lancement
-              config={{ enabled: true, totalSeats: 1000, realSold: 3, baseOffset: 40, manualOverride: null, deadline: "2026-09-30" }}
-              days={61}
-            />
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ServicesBoard report={HEALTH_DEMO} days={7} setDays={() => {}} />
           <IncidentHistory report={HEALTH_DEMO} />
           <SecteursDonut months={COSTS_DEMO} adsOk />
-              <Revenu stats={{ revenue: { oneShot: 177, mrr: 14, total: 191 }, byPlan: { lifetime: 3, monthly: 1 } }} />
+              <Revenu stats={{ revenue: { oneShot: 89, mrr: 14, total: 103 }, byPlan: { annual: 1, monthly: 1 } }} />
               <Alertes
                 health={{
                   windowDays: 7, severity: "warn",
@@ -263,7 +259,7 @@ export default function ApercuAdmin() {
                   <button className={`${btnPill} bg-slate-100 text-slate-600`}>P2</button>
                 </div>
                 <div className="mt-5 space-y-2">
-                  {["Cocher subscription.active dans Polar", "Faire un achat réel à 59 €"].map((t) => (
+                  {["Cocher subscription.active dans Polar", "Faire un achat réel de bout en bout"].map((t) => (
                     <div key={t} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                       <div className="flex items-start gap-2">
                         <span className="mt-[5px] w-1.5 h-1.5 rounded-full flex-shrink-0 bg-[#f87171]" />

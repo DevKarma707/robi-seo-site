@@ -388,7 +388,7 @@ function buildServices(report: HealthReport): Service[] {
   const nurLevel: Level = nurOff ? "off" : nur!.staleHours > 26 ? "warn" : String(nurMeta.outcome) === "partial" ? "warn" : "ok";
   out.push({ key: "nur", name: "Relances inscrits", icon: <Mail size={14} />, level: nurLevel,
     status: nurOff ? "Éteintes" : nurLevel === "ok" ? "Actives" : "À vérifier",
-    detail: nurOff ? "J+1 / J+2 / J+7 — Admin › Lancement" : `10 h chaque jour · ${String(nurMeta.sent ?? 0)} envoyé(s) au dernier passage` });
+    detail: nurOff ? "J+1 / J+2 — Admin › Relances" : `10 h chaque jour · ${String(nurMeta.sent ?? 0)} envoyé(s) au dernier passage` });
 
   return out;
 }

@@ -109,30 +109,30 @@ export const localeCurrencies: Record<string, { currency: string; symbol: string
   "fr-CI": { currency: "XOF", symbol: "CFA" },
 };
 
-export const priceMap: Record<string, { launch: number; normal: number; monthly: number; yearly: number; biYearly: number }> = {
+export const priceMap: Record<string, { monthly: number; yearly: number; biYearly: number }> = {
   // Zone Euro
-  fr:      { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
-  es:      { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
-  "fr-BE": { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
-  "en-IE": { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
-  "fr-LU": { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
-  "en-NL": { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
-  "pt-PT": { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
+  fr:      { monthly: 14,    yearly: 89,     biYearly: 149 },
+  es:      { monthly: 14,    yearly: 89,     biYearly: 149 },
+  "fr-BE": { monthly: 14,    yearly: 89,     biYearly: 149 },
+  "en-IE": { monthly: 14,    yearly: 89,     biYearly: 149 },
+  "fr-LU": { monthly: 14,    yearly: 89,     biYearly: 149 },
+  "en-NL": { monthly: 14,    yearly: 89,     biYearly: 149 },
+  "pt-PT": { monthly: 14,    yearly: 89,     biYearly: 149 },
   // Livres sterling
-  en:      { launch: 49,      normal: 129,    monthly: 12,    yearly: 75,     biYearly: 125 },
+  en:      { monthly: 12,    yearly: 75,     biYearly: 125 },
   // Dollars US
-  "en-US": { launch: 69,      normal: 179,    monthly: 14,    yearly: 89,     biYearly: 149 },
+  "en-US": { monthly: 14,    yearly: 89,     biYearly: 149 },
   // Dollars australiens
-  "en-AU": { launch: 99,      normal: 249,    monthly: 22,    yearly: 139,    biYearly: 229 },
+  "en-AU": { monthly: 22,    yearly: 139,    biYearly: 229 },
   // Francs suisses
-  "fr-CH": { launch: 59,      normal: 149,    monthly: 14,    yearly: 89,     biYearly: 149 },
+  "fr-CH": { monthly: 14,    yearly: 89,     biYearly: 149 },
   // Dollars canadiens
-  "fr-CA": { launch: 89,      normal: 199,    monthly: 19,    yearly: 119,    biYearly: 199 },
+  "fr-CA": { monthly: 19,    yearly: 119,    biYearly: 199 },
   // Dirham marocain
-  "fr-MA": { launch: 599,     normal: 1500,   monthly: 59,    yearly: 590,    biYearly: 990 },
+  "fr-MA": { monthly: 59,    yearly: 590,    biYearly: 990 },
   // Dirham émirati
-  "en-AE": { launch: 229,     normal: 549,    monthly: 49,    yearly: 329,    biYearly: 549 },
+  "en-AE": { monthly: 49,    yearly: 329,    biYearly: 549 },
   // Franc CFA — Sénégal & Côte d'Ivoire
-  "fr-SN": { launch: 29000,   normal: 75000,  monthly: 7500,  yearly: 45000,  biYearly: 75000 },
-  "fr-CI": { launch: 29000,   normal: 75000,  monthly: 7500,  yearly: 45000,  biYearly: 75000 },
+  "fr-SN": { monthly: 7500,  yearly: 45000,  biYearly: 75000 },
+  "fr-CI": { monthly: 7500,  yearly: 45000,  biYearly: 75000 },
 };

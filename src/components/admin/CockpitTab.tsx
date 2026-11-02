@@ -6,8 +6,8 @@ import {
   RefreshCw, ServerCrash, Users, XCircle,
 } from "lucide-react";
 import {
-  computeDisplayedSold, fetchAppStats, fetchHealthReport, fetchLaunchConfig, fetchProduitReport,
-  type AppStats, type HealthReport, type LaunchConfig, type ProduitReport,
+  fetchAppStats, fetchHealthReport, fetchProduitReport,
+  type AppStats, type HealthReport, type ProduitReport,
 } from "@/lib/adminApi";
 import { diagnoseAi, isAiProblem } from "@/lib/aiHealth";
 import { ACCENT_INK, btn, card, kpiLabel, kpiValue, sectionTitle } from "./ui";
@@ -18,7 +18,7 @@ import { CountUp } from "./motion";
  *
  * Les autres onglets répondent chacun à une question précise, mais aucun ne
  * répond à « qu'est-ce que je dois traiter maintenant ». Il fallait ouvrir
- * Santé, Pilotage et Lancement puis recouper soi-même — donc en pratique on
+ * Santé et Pilotage puis recouper soi-même — donc en pratique on
  * ne le faisait pas, et un incident pouvait durer des semaines sans que
  * personne le voie.
  *
@@ -91,7 +91,6 @@ const pct = (part: number, whole: number): number =>
 export function buildAlerts(
   stats: AppStats | null,
   health: HealthReport | null,
-  launch: LaunchConfig | null,
   produit: ProduitReport | null = null,
   now: number = Date.now(),
 ): AlertBoard {
@@ -219,46 +218,6 @@ export function buildAlerts(
     });
   }
 
-  // — Échéance : la date limite de l'offre de lancement.
-  if (launch?.deadline) {
-    const left = daysUntil(launch.deadline);
-    if (left < 0) {
-      alerts.push({
-        id: "deadline-passed",
-        severity: "down",
-        domain: "Échéance",
-        title: `La date limite de l'offre est dépassée de ${Math.abs(left)} j`,
-        action: "Retirer l'offre ou repousser la date — une échéance périmée affichée est trompeuse.",
-        goTo: "lancement",
-      });
-    } else if (left <= 14) {
-      alerts.push({
-        id: "deadline-soon",
-        severity: "warn",
-        domain: "Échéance",
-        title: `Date limite de l'offre dans ${left} j`,
-        action: "Préparer la communication de fin d'offre, ou décider de la prolonger.",
-        goTo: "lancement",
-      });
-    }
-  }
-
-  // — Échéance : les places de lancement qui s'épuisent.
-  if (launch) {
-    const sold = computeDisplayedSold(launch);
-    const left = launch.totalSeats - sold;
-    if (launch.enabled && left <= launch.totalSeats * 0.1) {
-      alerts.push({
-        id: "seats-low",
-        severity: "warn",
-        domain: "Échéance",
-        title: `Il reste ${left} places sur ${launch.totalSeats}`,
-        action: "Décider du prix après l'offre de lancement avant d'arriver à zéro.",
-        goTo: "lancement",
-      });
-    }
-  }
-
   const active: Alert[] = alerts
     .map((a) => ({ ...a, fingerprint: a.fingerprint ?? a.title }))
     .sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || DOMAIN_RANK[a.domain] - DOMAIN_RANK[b.domain]);
@@ -344,7 +303,6 @@ function AlertRow({
 const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigate }) => {
   const [stats, setStats] = useState<AppStats | null>(null);
   const [health, setHealth] = useState<HealthReport | null>(null);
-  const [launch, setLaunch] = useState<LaunchConfig | null>(null);
   const [produit, setProduit] = useState<ProduitReport | null>(null);
   const [showDismissed, setShowDismissed] = useState(false);
   const [showResolved, setShowResolved] = useState(false);
@@ -374,11 +332,10 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
   const apply = useCallback((
     results: PromiseSettledResult<unknown>[],
   ) => {
-    const [s, h, l, pr] = results;
+    const [s, h, pr] = results;
     const failed: string[] = [];
     if (s.status === "fulfilled") setStats(s.value as AppStats); else failed.push("Statistiques");
     if (h.status === "fulfilled") setHealth(h.value as HealthReport); else failed.push("Santé");
-    if (l.status === "fulfilled") setLaunch(l.value as LaunchConfig); else failed.push("Lancement");
     // PostHog complète l'alerte « aucune vente » ; son absence ne mérite pas d'avertissement.
     if (pr.status === "fulfilled") setProduit(pr.value as ProduitReport);
     setErrors(failed);
@@ -386,7 +343,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
   }, []);
 
   const fetchAll = () => Promise.allSettled([
-    fetchAppStats(), fetchHealthReport(7), fetchLaunchConfig(), fetchProduitReport(30),
+    fetchAppStats(), fetchHealthReport(7), fetchProduitReport(30),
   ]);
 
   /** Rafraîchissement manuel : déclenché par un geste, pas par un rendu. */
@@ -405,7 +362,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
     return () => { cancelled = true; };
   }, [apply]);
 
-  const board = useMemo(() => buildAlerts(stats, health, launch, produit), [stats, health, launch, produit]);
+  const board = useMemo(() => buildAlerts(stats, health, produit), [stats, health, produit]);
   const alerts = board.active.filter((a) => dismissed[a.id] !== a.fingerprint);
   const dismissedAlerts = board.active.filter((a) => dismissed[a.id] === a.fingerprint);
   const blocking = alerts.filter((a) => a.severity === "down").length;
@@ -568,27 +525,12 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
         </div>
       </Section>
 
-      {/* Échéances */}
+      {/* Fraîcheur des données */}
       <Section
-        title="Échéances"
+        title="Données"
         icon={<CalendarClock size={16} />}
-        onGoTo={onNavigate && (() => onNavigate("lancement"))}
-        goToLabel="Lancement"
       >
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Kpi
-            label="Date limite"
-            value={launch?.deadline ? `J${daysUntil(launch.deadline) >= 0 ? "-" : "+"}${Math.abs(daysUntil(launch.deadline))}` : "—"}
-            sub={launch?.deadline
-              ? new Date(launch.deadline).toLocaleDateString("fr-FR", { dateStyle: "long" })
-              : "aucune date fixée"}
-          />
-          <Kpi
-            label="Places restantes"
-            value={launch ? launch.totalSeats - computeDisplayedSold(launch) : "—"}
-            sub={launch ? `sur ${launch.totalSeats}` : undefined}
-          />
-          <Kpi label="Offre" value={launch ? (launch.enabled ? "Active" : "Retirée") : "—"} />
           <Kpi
             label="Données arrêtées au"
             value={stats?.computedAt ? new Date(stats.computedAt).toLocaleDateString("fr-FR") : "—"}

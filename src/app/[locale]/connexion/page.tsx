@@ -42,7 +42,7 @@ const content: Record<Lang, {
     cards: [
       { icon: "login", title: "Déjà client", text: "Connecte-toi sur go.robi-app.com avec l'e-mail ou le compte Google utilisé à l'inscription. Sur téléphone, ajoute la page à ton écran d'accueil pour l'ouvrir comme une app.", href: APP, cta: "Ouvrir l'app" },
       { icon: "signup", title: "Pas encore de compte", text: "L'inscription prend une minute, sans carte bancaire : 4 factures ou devis gratuits par mois pour essayer.", href: SIGNUP, cta: "Créer mon compte" },
-      { icon: "plan", title: "Ton abonnement Robi AI", text: "Formules, prix dans ta devise et offre de lancement : tout est sur la page tarifs. Une fois connecté, l'écran « Mon abonnement » de l'app te montre ta formule.", href: "/pricing", cta: "Voir les tarifs" },
+      { icon: "plan", title: "Ton abonnement Robi AI", text: "Formules et prix dans ta devise : tout est sur la page tarifs. Une fois connecté, l'écran « Mon abonnement » de l'app te montre ta formule.", href: "/pricing", cta: "Voir les tarifs" },
       { icon: "help", title: "Un souci pour te connecter ?", text: "Mot de passe oublié : utilise le lien de l'écran de connexion. Tu t'es inscrit avec Google ? Reprends « Continuer avec Google ». Sinon, écris-nous, l'équipe Robi AI te répond.", href: "/contact", cta: "Nous écrire" },
     ],
     notUs: {
@@ -66,7 +66,7 @@ const content: Record<Lang, {
     cards: [
       { icon: "login", title: "Already a customer", text: "Sign in at go.robi-app.com with the email or Google account you signed up with. On a phone, add the page to your home screen to open it like an app.", href: APP, cta: "Open the app" },
       { icon: "signup", title: "No account yet", text: "Signing up takes a minute, no card needed: 4 free invoices or quotes a month to try it.", href: SIGNUP, cta: "Create my account" },
-      { icon: "plan", title: "Your Robi AI subscription", text: "Plans, prices in your currency and the launch offer are on the pricing page. Once signed in, the app's « My subscription » screen shows your plan.", href: "/pricing", cta: "See pricing" },
+      { icon: "plan", title: "Your Robi AI subscription", text: "Plans and prices in your currency are on the pricing page. Once signed in, the app's « My subscription » screen shows your plan.", href: "/pricing", cta: "See pricing" },
       { icon: "help", title: "Trouble signing in?", text: "Forgot your password: use the link on the sign-in screen. Signed up with Google? Choose « Continue with Google » again. Otherwise, write to us and the Robi AI team will reply.", href: "/contact", cta: "Contact us" },
     ],
     notUs: {
@@ -90,7 +90,7 @@ const content: Record<Lang, {
     cards: [
       { icon: "login", title: "Ya eres cliente", text: "Entra en go.robi-app.com con el correo o la cuenta de Google con la que te registraste. En el móvil, añade la página a tu pantalla de inicio para abrirla como una app.", href: APP, cta: "Abrir la app" },
       { icon: "signup", title: "Aún sin cuenta", text: "El registro lleva un minuto, sin tarjeta: 4 facturas o presupuestos gratis al mes para probar.", href: SIGNUP, cta: "Crear mi cuenta" },
-      { icon: "plan", title: "Tu suscripción Robi AI", text: "Planes, precios en tu moneda y la oferta de lanzamiento están en la página de precios. Una vez dentro, la pantalla « Mi suscripción » de la app muestra tu plan.", href: "/pricing", cta: "Ver precios" },
+      { icon: "plan", title: "Tu suscripción Robi AI", text: "Planes y precios en tu moneda están en la página de precios. Una vez dentro, la pantalla « Mi suscripción » de la app muestra tu plan.", href: "/pricing", cta: "Ver precios" },
       { icon: "help", title: "¿Problemas para entrar?", text: "¿Olvidaste la contraseña? Usa el enlace de la pantalla de acceso. ¿Te registraste con Google? Vuelve a elegir « Continuar con Google ». Si no, escríbenos y el equipo de Robi AI te responde.", href: "/contact", cta: "Escribirnos" },
     ],
     notUs: {

@@ -1286,10 +1286,6 @@ Peu importe votre pays, vous bénéficiez de toutes les fonctionnalités Robi AI
 3. Robi détecte automatiquement votre pays et votre devise
 4. Créez votre première facture en 30 secondes
 
-## Offre de lancement
-
-Pour célébrer cette expansion internationale, nous proposons un **accès à vie à Robi Pro** pour les 1 000 premiers utilisateurs dans chaque pays. Une offre unique, à un prix adapté à votre marché local.
-
 ## Conclusion
 
 Robi AI, c'est désormais **16 pays, 4 langues, des milliers de freelances**. Que vous soyez plombier à Paris, développeur à Amsterdam ou photographe à Melbourne — Robi vous accompagne pour facturer sans effort.
@@ -1366,10 +1362,6 @@ No matter your country, you get the full Robi AI experience:
 2. Create your free account (no credit card required)
 3. Robi automatically detects your country and currency
 4. Create your first invoice in 30 seconds
-
-## Launch Offer
-
-To celebrate this international expansion, we're offering **lifetime access to Robi Pro** for the first 1,000 users in each country. A unique offer at a price adapted to your local market.
 
 ## Conclusion
 
@@ -1448,10 +1440,6 @@ Sin importar tu país, accedes a todas las funcionalidades de Robi AI:
 3. Robi detecta automáticamente tu país y tu moneda
 4. Crea tu primera factura en 30 segundos
 
-## Oferta de lanzamiento
-
-Para celebrar esta expansión internacional, ofrecemos **acceso de por vida a Robi Pro** para los primeros 1.000 usuarios en cada país. Una oferta única a un precio adaptado a tu mercado local.
-
 ## Conclusión
 
 Robi AI ya está en **16 países, 4 idiomas, miles de freelances**. Ya seas fontanero en París, desarrollador en Ámsterdam o fotógrafo en Melbourne — Robi te acompaña para facturar sin esfuerzo.
@@ -1528,10 +1516,6 @@ Independente do seu país, você tem acesso a todas as funcionalidades do Robi A
 2. Crie sua conta grátis (sem cartão de crédito)
 3. O Robi detecta automaticamente seu país e sua moeda
 4. Crie sua primeira fatura em 30 segundos
-
-## Oferta de lançamento
-
-Para celebrar essa expansão internacional, estamos oferecendo **acesso vitalício ao Robi Pro** para os primeiros 1.000 usuários em cada país. Uma oferta única a um preço adaptado ao seu mercado local.
 
 ## Conclusão
 

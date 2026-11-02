@@ -241,7 +241,7 @@ const content: Record<Lang, {
       {
         question: "Combien coûte un logiciel de facture IA ?",
         answer:
-          "Robi est gratuit pour 4 factures ou devis par mois. Ensuite, en France : 14 €/mois sans engagement, 89 €/an, 149 € pour 2 ans, ou l'offre de lancement à vie à 59 € (paiement unique, réservée aux 1 000 premiers).",
+          "Robi est gratuit pour 4 factures ou devis par mois. Ensuite, en France : 14 €/mois sans engagement, 89 €/an ou 149 € pour 2 ans.",
       },
       {
         question: "La facture IA est-elle compatible avec la facturation électronique obligatoire ?",
@@ -475,7 +475,7 @@ const content: Record<Lang, {
       {
         question: "How much does AI invoicing software cost?",
         answer:
-          "Robi is free for 4 invoices or quotes a month. In the UK, paid plans are £12/month with no commitment, £75/year, £125 for 2 years, or a lifetime launch deal at £49 (one-time payment). Pricing is local in each of the 16 countries Robi supports.",
+          "Robi is free for 4 invoices or quotes a month. In the UK, paid plans are £12/month with no commitment, £75/year or £125 for 2 years. Pricing is local in each of the 16 countries Robi supports.",
       },
       {
         question: "Can I try the AI invoice maker without signing up?",
@@ -667,7 +667,7 @@ const content: Record<Lang, {
       {
         question: "¿Cuánto cuesta un programa de facturas con IA?",
         answer:
-          "Robi es gratis para 4 facturas o presupuestos al mes. Después, en España: 14 €/mes sin compromiso, 89 €/año, 149 € por 2 años, o la oferta de lanzamiento de por vida a 59 € (pago único, reservada a los 1.000 primeros).",
+          "Robi es gratis para 4 facturas o presupuestos al mes. Después, en España: 14 €/mes sin compromiso, 89 €/año o 149 € por 2 años.",
       },
       {
         question: "¿Existe un generador de facturas con IA gratis?",

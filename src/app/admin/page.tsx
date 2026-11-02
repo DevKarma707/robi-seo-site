@@ -164,7 +164,7 @@ export default function AdminPage() {
     { id: "analytics", label: "Analytics", icon: <BarChart2 {...ICON} /> },
     { id: "seo", label: "SEO", icon: <Search {...ICON} />, badge: seoKeywords.filter((k) => k.status === "a-travailler").length || undefined },
     { id: "blog", label: "Blog", icon: <FileText {...ICON} />, badge: articles.filter((a) => !a.published).length || undefined },
-    { id: "lancement", label: "Lancement", icon: <Rocket {...ICON} /> },
+    { id: "lancement", label: "Relances", icon: <Rocket {...ICON} /> },
   ];
 
   const subtitle: Record<Tab, string> = {
@@ -184,7 +184,7 @@ export default function AdminPage() {
       ? `${seoKeywords.length} mots-clés suivis · ${seoKeywords.filter((k) => typeof k.position === "number" && k.position <= 10).length} en page 1`
       : "Ce qu'on vise, où on ranke, quelle page doit ranker",
     blog: `${articles.filter((a) => a.published).length} publiés · ${articles.filter((a) => !a.published).length} brouillons`,
-    lancement: "Compteur de places, date limite et retrait de l'offre",
+    lancement: "Relances e-mail des inscrits",
   };
 
   return (

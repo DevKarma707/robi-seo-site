@@ -9,7 +9,7 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
-import { Locale, locales, defaultLocale, localeCurrencies, priceMap } from "@/lib/i18n/config";
+import { Locale, locales, defaultLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getHeroStoryCopy } from "@/lib/i18n/heroStory";
 import { getHeroDeviceCopy } from "@/lib/i18n/heroDevice";
@@ -34,8 +34,6 @@ export default async function HeroLab({
   const locale: Locale = locales.includes(rawLocale as Locale) ? (rawLocale as Locale) : defaultLocale;
   const visual: Visual = VISUALS.includes(v as Visual) ? (v as Visual) : "device";
   const dict = await getDictionary(locale);
-  const currency = (localeCurrencies[locale] || localeCurrencies["fr"]).currency;
-  const launch = (priceMap[locale] || priceMap["fr"]).launch;
 
   return (
     <>
@@ -52,20 +50,6 @@ export default async function HeroLab({
         story={getHeroStoryCopy(locale)}
         device={getHeroDeviceCopy(locale)}
         laptop={getHeroLaptopCopy(locale)}
-        launchOffer={{
-          text: dict.pricing?.launchOfferBadge || "OFFRE LIMITEE",
-          highlight:
-            new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(launch) +
-            " — " + (dict.pricing?.launchOfferLifetime || "Accès à vie"),
-          seats: {
-            locale,
-            remainingText: dict.pricing?.launchOfferRemaining || "{remaining} places restantes sur {total}",
-            trancheText: dict.pricing?.launchOfferTranche,
-            nextText: dict.pricing?.launchOfferNext,
-            deadlineText: dict.pricing?.launchOfferDeadline || "jusqu'au {date}",
-          },
-          lifetimeLabel: dict.pricing?.launchOfferLifetime || "Accès à vie",
-        }}
       />
       <Process dict={dict} locale={locale} />
     </>

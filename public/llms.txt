@@ -44,27 +44,26 @@ Robi AI is an AI-powered invoicing and quoting web app designed for freelancers,
 
 Prices are adapted to local markets — no generic USD conversion.
 
-| Country | Currency | Monthly | Yearly | 2 years | Launch (lifetime) |
-|---------|----------|---------|--------|---------|-------------------|
-| Australia | AUD | $22/mo | $139/yr | $229/2 yrs | $99 |
-| Belgique | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs | 59 € |
-| Canada | CAD | 19 $/mo | 119 $/yr | 199 $/2 yrs | 89 $ |
-| Côte d'Ivoire | XOF | 7 500 F CFA/mo | 45 000 F CFA/yr | 75 000 F CFA/2 yrs | 29 000 F CFA |
-| Emirates | AED | AED 49/mo | AED 329/yr | AED 549/2 yrs | AED 229 |
-| España | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs | 59 € |
-| France | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs | 59 € |
-| Ireland | EUR | €14/mo | €89/yr | €149/2 yrs | €59 |
-| Luxembourg | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs | 59 € |
-| Maroc | MAD | 59 MAD/mo | 590 MAD/yr | 990 MAD/2 yrs | 599 MAD |
-| Netherlands | EUR | €14/mo | €89/yr | €149/2 yrs | €59 |
-| Portugal | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs | 59 € |
-| Sénégal | XOF | 7 500 F CFA/mo | 45 000 F CFA/yr | 75 000 F CFA/2 yrs | 29 000 F CFA |
-| Suisse | CHF | 14 CHF/mo | 89 CHF/yr | 149 CHF/2 yrs | 59 CHF |
-| United Kingdom | GBP | £12/mo | £75/yr | £125/2 yrs | £49 |
-| United States | USD | $14/mo | $89/yr | $149/2 yrs | $69 |
+| Country | Currency | Monthly | Yearly | 2 years |
+|---------|----------|---------|--------|---------|
+| Australia | AUD | $22/mo | $139/yr | $229/2 yrs |
+| Belgique | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs |
+| Canada | CAD | 19 $/mo | 119 $/yr | 199 $/2 yrs |
+| Côte d'Ivoire | XOF | 7 500 F CFA/mo | 45 000 F CFA/yr | 75 000 F CFA/2 yrs |
+| Emirates | AED | AED 49/mo | AED 329/yr | AED 549/2 yrs |
+| España | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs |
+| France | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs |
+| Ireland | EUR | €14/mo | €89/yr | €149/2 yrs |
+| Luxembourg | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs |
+| Maroc | MAD | 59 MAD/mo | 590 MAD/yr | 990 MAD/2 yrs |
+| Netherlands | EUR | €14/mo | €89/yr | €149/2 yrs |
+| Portugal | EUR | 14 €/mo | 89 €/yr | 149 €/2 yrs |
+| Sénégal | XOF | 7 500 F CFA/mo | 45 000 F CFA/yr | 75 000 F CFA/2 yrs |
+| Suisse | CHF | 14 CHF/mo | 89 CHF/yr | 149 CHF/2 yrs |
+| United Kingdom | GBP | £12/mo | £75/yr | £125/2 yrs |
+| United States | USD | $14/mo | $89/yr | $149/2 yrs |
 
 **Free plan**: 4 invoices or quotes per month, no credit card.
-**Launch offer**: Lifetime access to Robi Pro — limited to the first 1,000 users per country.
 
 ---
 

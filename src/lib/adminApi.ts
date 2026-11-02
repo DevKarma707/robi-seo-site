@@ -9,7 +9,7 @@ export interface AppStats {
   activated: number;
   activationRate: number;
   proAccounts: number;
-  /** Lifetime (59 €) seats sold — excludes subscriptions and admin-granted Pro. */
+  /** Ventes Lifetime historiques (offre arrêtée depuis novembre 2026) — hors abonnements et Pro offerts. */
   soldSeats: number;
   /** Every account on a paid Polar plan (lifetime, 2 years, annual, monthly). */
   paidSeats?: number;
@@ -26,35 +26,9 @@ export interface AppStats {
   cached?: boolean;
 }
 
-export interface LaunchTranche {
-  /** Places de la tranche ; `null` = ouverte (dernière seulement). */
-  seats: number | null;
-  /** Produit Polar qui facture cette tranche ; `null` = pas encore créé. */
-  productId: string | null;
-}
-
-export interface LaunchPrice { amount: number; currency: string }
-
+/** Config serveur (_admin/launchOffer) : seul l'interrupteur des relances sert encore. */
 export interface LaunchConfig {
-  enabled: boolean;
-  totalSeats: number;
-  baseOffset: number;
-  manualOverride: number | null;
-  deadline: string | null;
-  realSold: number;
-  /** Les tranches en vigueur (l'offre historique en une tranche si rien n'est configuré). */
-  tranches?: LaunchTranche[];
-  /** Où on en est : tranche courante, vendable ou non. */
-  tranche?: {
-    index: number; seats: number | null; sold: number; remaining: number | null;
-    productId: string | null; isLast: boolean; purchasable: boolean; soldOut: boolean;
-  };
-  /** Prix lus chez Polar, par produit ; `null` si Polar est muet. */
-  tranchePrices?: Record<string, LaunchPrice | null>;
-  trancheHistory?: { index: number; at: string }[];
-  /** Offre de bienvenue : fenêtre après l'inscription pendant laquelle l'accès à vie est proposé. */
-  welcome?: { enabled: boolean; hours: number; since: string | null };
-  /** Relances e-mail J+1 / J+2 / J+7 des inscrits sans achat (functions/src/nurture.ts de l'app). */
+  /** Relances e-mail J+1 / J+2 des inscrits sans achat (functions/src/nurture.ts de l'app). */
   nurture?: { enabled: boolean; since: string | null };
 }
 
@@ -231,15 +205,11 @@ export const deleteCost = (id: string) =>
   }) as Promise<{ deleted: string }>;
 
 
-export const saveLaunchConfig = (patch: Partial<Omit<LaunchConfig, "realSold">>) =>
+export const saveLaunchConfig = (patch: Partial<LaunchConfig>) =>
   authedFetch("/api/admin/launch", {
     method: "POST",
     body: JSON.stringify(patch),
   }) as Promise<LaunchConfig>;
-
-/** Displayed seat count, mirroring the server formula in adminStats.ts. */
-export const computeDisplayedSold = (c: Pick<LaunchConfig, "manualOverride" | "baseOffset" | "realSold" | "totalSeats">) =>
-  Math.max(0, Math.min(c.manualOverride ?? c.baseOffset + c.realSold, c.totalSeats));
 
 export interface ProduitReport {
   configured: boolean;

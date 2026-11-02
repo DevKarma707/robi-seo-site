@@ -263,7 +263,7 @@ export const SEED_TASKS: Seed[] = [
   // ── Paiement — rien d'autre ne compte tant que l'argent n'entre pas ──
   { title: "Cocher `subscription.active` dans le webhook Polar", category: "paiement", owner: "ralph", effort: "S", priority: 1,
     detail: "Polar → Settings → Webhooks → ROBI SUB → Details. C'est le seul event manquant sur les 8 nécessaires." },
-  { title: "Faire un achat réel à 59 € de bout en bout", category: "paiement", owner: "ralph", effort: "S", priority: 1,
+  { title: "Faire un achat réel de bout en bout", category: "paiement", owner: "ralph", effort: "S", priority: 1,
     detail: "Avec un compte test. C'est le seul test qui prouve toute la chaîne : checkout → paiement → webhook → accès Pro activé. Zéro vente n'a jamais transité." },
   { title: "Vérifier que le compte passe bien en Pro après l'achat", category: "paiement", owner: "claude", effort: "S", priority: 1,
     detail: "Contrôle des logs de la fonction et du flag isPro dans users/{uid}/settings/company." },
@@ -372,10 +372,6 @@ export const SEED_TASKS: Seed[] = [
     detail: "Le code arrive déjà appliqué et la page reprend le discours du créateur. Sans ça, le trafic d'un partenariat atterrit sur la home et se dilue." },
 
   // ── Lancement ──
-  { title: "Fixer la date limite de l'offre de lancement", category: "lancement", owner: "ralph", effort: "S", priority: 1,
-    detail: "Onglet Lancement. C'est le levier d'urgence honnête — et il débloque l'affichage du compteur sur le site." },
-  { title: "Brancher le compteur de places sur le site et dans l'app", category: "lancement", owner: "claude", effort: "M", priority: 1,
-    blockedBy: "Date limite fixée" },
   { title: "Préparer le lancement Product Hunt", category: "lancement", owner: "claude", effort: "M", priority: 3,
     detail: "Visuels, tagline, premier commentaire, liste de soutiens à prévenir." },
   { title: "Écrire 10 posts réseaux sociaux sur l'échéance de septembre", category: "lancement", owner: "claude", effort: "M", priority: 2,

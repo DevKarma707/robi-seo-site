@@ -8,7 +8,7 @@ const COPY = {
     title: "L'abonnement Robi AI, en clair",
     items: [
       "Tu commences gratuitement, sans carte bancaire, avec 4 factures ou devis par mois.",
-      "Quand tu veux plus, tu choisis ta formule Robi AI ci-dessus : au mois sans engagement, à l'année, ou en paiement unique selon les offres de ton marché.",
+      "Quand tu veux plus, tu choisis ta formule Robi AI ci-dessus : au mois sans engagement, à l'année ou pour 2 ans.",
       "Ton abonnement se gère dans l'app, écran « Mon abonnement », une fois connecté sur go.robi-app.com.",
     ],
     login: "Se connecter à Robi AI",
@@ -17,7 +17,7 @@ const COPY = {
     title: "Your Robi AI subscription, explained",
     items: [
       "You start for free, no card needed, with 4 invoices or quotes a month.",
-      "When you need more, pick your Robi AI plan above: monthly with no commitment, yearly, or a one-off payment depending on the offers in your market.",
+      "When you need more, pick your Robi AI plan above: monthly with no commitment, yearly, or for 2 years.",
       "You manage your subscription in the app, on the « My subscription » screen, once signed in at go.robi-app.com.",
     ],
     login: "Robi AI login",
@@ -26,7 +26,7 @@ const COPY = {
     title: "La suscripción Robi AI, en claro",
     items: [
       "Empiezas gratis, sin tarjeta, con 4 facturas o presupuestos al mes.",
-      "Cuando necesites más, eliges tu plan Robi AI arriba: mensual sin permanencia, anual o pago único según las ofertas de tu mercado.",
+      "Cuando necesites más, eliges tu plan Robi AI arriba: mensual sin permanencia, anual o por 2 años.",
       "Gestionas tu suscripción en la app, pantalla « Mi suscripción », una vez dentro de go.robi-app.com.",
     ],
     login: "Iniciar sesión en Robi AI",

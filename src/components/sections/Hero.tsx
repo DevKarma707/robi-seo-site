@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect, type ReactNode } from "react";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { LaunchSeats, useLaunchOffer, formatCurrentLaunchPrice } from "@/components/ui/LaunchSeats";
 import { HeroMockups } from "@/components/ui/HeroMockups";
 import { HeroStory } from "@/components/ui/HeroStory";
 import { HeroDevice } from "@/components/ui/HeroDevice";
@@ -37,18 +36,6 @@ interface HeroProps {
     text: string;
     highlight: string;
     end: string;
-  };
-  launchOffer?: {
-    text: string;
-    highlight: string;
-    /** Compteur de places live (LaunchSeats), affiché après le prix. */
-    seats?: { locale: string; remainingText: string; trancheText?: string; nextText?: string; deadlineText?: string };
-    /**
-     * « Accès à vie » : quand le prix de la tranche courante est connu, le
-     * hero affiche « <prix live> — <lifetimeLabel> » au lieu du prix figé du
-     * rendu serveur, pour ne jamais annoncer 59 € quand la tranche est à 79 €.
-     */
-    lifetimeLabel?: string;
   };
   rotatingWords?: string[];
   /** Le titre lui-même défile (« Parlez » ↔ « Écrivez ») : Robi se pilote à
@@ -117,7 +104,6 @@ export function Hero({
   ctaText = "",
   ctaHref = "https://go.robi-app.com/?signup",
   variant = "default",
-  launchOffer,
   rotatingWords = [],
   titleWords,
   visual = "mockups",
@@ -131,14 +117,6 @@ export function Hero({
     ? visual === "device" && device ? <HeroDevice copy={device} /> : <HeroStory copy={story} />
     : null;
 
-  const offreLive = useLaunchOffer();
-  const prixLive = launchOffer?.seats && offreLive?.tranche
-    ? formatCurrentLaunchPrice(offreLive.tranche.price, launchOffer.seats.locale)
-    : null;
-  const offerHighlight = launchOffer
-    ? (prixLive && launchOffer.lifetimeLabel ? `${prixLive} — ${launchOffer.lifetimeLabel}` : launchOffer.highlight)
-    : "";
-
   const ctaBlock = ctaText && (
     <div className={`flex flex-col gap-3 items-center lg:items-start w-full ${isEditorial ? storyStyles.actions : ""}`}>
       <Button href={ctaHref} size="sm" className={`w-full lg:w-auto !text-sm !px-5 !py-3 md:!px-8 md:!py-4 md:!text-base ${isEditorial ? storyStyles.cta : ""}`}>
@@ -146,19 +124,6 @@ export function Hero({
         <ArrowRight className="ml-1.5 w-4 h-4 md:w-5 md:h-5" />
       </Button>
       {ctaNote && <p className="text-xs md:text-sm text-white/55 text-center lg:text-left">{ctaNote}</p>}
-      {/* Launch offer pill — pas avec le téléphone 3D : l'offre est déjà dans le bandeau du haut (Ralph, 01/10/2026). */}
-      {launchOffer && visual !== "device" && (
-        <div className={`flex items-center justify-center gap-2 w-full lg:w-auto bg-white/5 border border-[#BEF221]/20 rounded-full px-4 py-2 ${isEditorial ? storyStyles.offer : ""}`}>
-          <Zap className="w-3.5 h-3.5 text-[#BEF221] shrink-0" />
-          <span className="text-white/70 text-xs">
-            {launchOffer.text}{" "}
-            <span className="text-[#BEF221] font-bold">{offerHighlight}</span>
-            {launchOffer.seats && (
-              <LaunchSeats compact className="text-white/50" {...launchOffer.seats} />
-            )}
-          </span>
-        </div>
-      )}
     </div>
   );
 

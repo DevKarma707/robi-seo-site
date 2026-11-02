@@ -41,7 +41,7 @@ s'appuient sur ces pages. Email type dans le Kit (section C).
 | # | Cible | Article | Angle du pitch |
 |---|-------|---------|----------------|
 | 1 | tool-advisor.fr | /logiciel-facturation/comparatif/freelance/ | "Seul logiciel 100% vocal/IA, créneau absent de votre comparatif" |
-| 2 | independant.io | /logiciel-facturation-freelance/ | Idem + offre lifetime 59€ unique sur le marché |
+| 2 | independant.io | /logiciel-facturation-freelance/ | Idem |
 | 3 | selki.fr | /blog/9-meilleurs-logiciel-facturation/ | Blog freelance — proposer un essai gratuit pour test |
 | 4 | impli.fr | /comparatif/logiciel-facturation | Ils testent les outils → proposer un accès Pro gratuit |
 | 5 | moneyvox.fr | /banque-pro/logiciel-de-facturation.php | Média finance, angle "l'IA arrive dans la facturation" |
@@ -83,7 +83,7 @@ Certains demanderont un partenariat/affiliation — tu as déjà AFFILIATION.md,
   groupes Facebook artisans/BTP (tes 40 pages industries sont des portes
   d'entrée parfaites : partager la page plombier dans un groupe de plombiers).
 - [ ] **YouTube** : 2-3 micro-influenceurs freelance/artisan FR pour un test
-  de l'app (offrir le lifetime). Une vidéo "je crée une facture en parlant"
+  de l'app (offrir un accès Pro). Une vidéo "je crée une facture en parlant"
   est très démonstrative.
 
 ---
@@ -112,8 +112,7 @@ Certains demanderont un partenariat/affiliation — tu as déjà AFFILIATION.md,
   chiffrement AES-256, hébergement européen.
 - **Catégories** : Facturation, Devis, Gestion freelance, IA
 - **Prix** : Gratuit (4 factures/devis par mois) · 14 €/mois (sans engagement) ·
-  89 €/an (2 mois offerts) · 149 €/2 ans (meilleure offre) · Offre de
-  lancement Lifetime 59 € (au lieu de 149 €, 1 000 premiers)
+  89 €/an (2 mois offerts) · 149 €/2 ans (meilleure offre)
 - **Réseaux** : https://x.com/iamrobiai · https://instagram.com/robi.ai.app ·
   https://linkedin.com/company/robi-ai
 
@@ -157,8 +156,7 @@ generator ». Toujours donner **cette URL**, pas la page d'accueil.
 - **Category**: Invoicing / Finance · **Tags**: AI invoice generator, invoicing,
   freelancers, quotes, voice, small business, e-invoicing
 - **Pricing model**: Freemium — free plan (4 invoices/quotes a month), then
-  $14/month or $89/year (US) · £12/month or £75/year (UK) · launch offer:
-  lifetime access $59 / £49 for the first 1,000 users. Vérifier la page
+  $14/month or $89/year (US) · £12/month or £75/year (UK). Vérifier la page
   pricing du pays avant de soumettre.
 - **Visuels** : captures de l'app uniquement ; mascotte = `public/robot-mark.svg`,
   jamais un robot généré.
@@ -185,7 +183,7 @@ C'est un angle (facturation vocale / IA) qui n'apparaît pas encore dans
 votre sélection, et que vos lecteurs freelances/artisans recherchent de
 plus en plus.
 
-Je vous offre volontiers un accès Pro à vie pour le tester. Et si vous
+Je vous offre volontiers un accès Pro pour le tester. Et si vous
 fonctionnez en affiliation, on a un programme.
 
 Disponible pour un appel de 15 min si plus simple.

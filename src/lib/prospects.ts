@@ -361,7 +361,7 @@ Nous venons de lire votre comparatif des logiciels de facturation sur {{societe}
 
 C'est ce que fait Robi AI (robi-app.com) : on dicte « Prépare une facture de 500 € pour Alice » et le document conforme sort en 30 secondes — numérotation, mentions TVA, format Factur-X prêt pour la facture électronique. Relances d'impayés rédigées par l'IA, paiement en ligne intégré.
 
-Côté prix : gratuit pour 4 factures ou devis par mois, puis 14 €/mois ou 89 €/an — et une offre de lancement à vie à 59 €.
+Côté prix : gratuit pour 4 factures ou devis par mois, puis 14 €/mois ou 89 €/an.
 
 Nous vous ouvrons volontiers un accès complet pour le tester. Et si vous travaillez en affiliation, nous avons un programme.
 

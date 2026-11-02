@@ -60,7 +60,7 @@ export const PLATFORM_META: Record<AdPlatform, { label: string; color: string }>
 export const OBJECTIF_META: Record<AdObjective, { label: string }> = {
   inscriptions: { label: "Inscriptions (compte gratuit)" },
   installs: { label: "Installations app" },
-  lifetime: { label: "Ventes Lifetime 59 €" },
+  lifetime: { label: "Ventes Lifetime (arrêté)" },
   trafic: { label: "Trafic site" },
   notoriete: { label: "Notoriété / vues" },
 };
@@ -74,7 +74,8 @@ export const AD_STATUS_META: Record<AdStatus, { label: string; color: string }> 
 };
 
 export const AD_PLATFORMS = Object.keys(PLATFORM_META) as AdPlatform[];
-export const AD_OBJECTIFS = Object.keys(OBJECTIF_META) as AdObjective[];
+// "lifetime" reste lisible sur les anciennes fiches, mais ne se choisit plus.
+export const AD_OBJECTIFS = (Object.keys(OBJECTIF_META) as AdObjective[]).filter((o) => o !== "lifetime");
 export const AD_STATUTS = Object.keys(AD_STATUS_META) as AdStatus[];
 
 const col = () => collection(db, "adCampaigns");

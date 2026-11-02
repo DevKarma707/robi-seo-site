@@ -77,14 +77,14 @@ Vérifiées contre `~/Desktop/ROBI_V1_READY/utils/facturx/` :
 | **Validation avant export** des mentions manquantes | `validate.ts` — `validateFacturX()` |
 | Calculs **en centimes entiers** (règles `BR-CO-*`) | `xmlGenerator.ts` |
 | Motif d'exonération **293 B dans le XML** (valable jusqu'au 31/12/2026, puis L. 233-3 du CIBS) | `xmlGenerator.ts` — catégorie TVA `E` + BT-121 |
-| Prix : gratuit 4 factures ou devis/mois · 14 €/mois · 89 €/an · 149 €/2 ans · Lifetime 59 € (1 000 premiers) | page pricing live + `CLAUDE.md` |
+| Prix : gratuit 4 factures ou devis/mois · 14 €/mois · 89 €/an · 149 €/2 ans (Lifetime arrêté depuis novembre 2026) | page pricing live + `CLAUDE.md` |
 
 Aucun chiffre, prix ou témoignage inventé.
 
 ## Mise à jour du 14 septembre 2026
 
 - Article n°2 réécrit pour l'après-échéance (plus de décompte, section « pas encore raccordé ? »). Slug conservé pour ne pas casser les liens internes.
-- Article n°3 : vrais prix Robi (abonnements + Lifetime), plus de « pas d'abonnement ».
+- Article n°3 : vrais prix Robi (abonnements), plus de « pas d'abonnement ».
 - Mention TVA : report du CIBS au 1er janvier 2027 (ordonnance n° 2026-671), note ajoutée dans les articles 3, 4 et 5.
 - Dates alignées sur le planning de publication (2 par semaine).
 

@@ -9,7 +9,7 @@ import { priceMap, localeCurrencies } from "@/lib/i18n/config";
  * les 16 pages tarifs un « Pricing | Robi AI » / « Tarifs | Robi AI » commun.
  *
  * Règles d'écriture :
- * - aucun prix écrit à la main : {monthly}, {yearly}, {launch} sont remplis
+ * - aucun prix écrit à la main : {monthly}, {yearly} sont remplis
  *   depuis priceMap dans la devise du pays ;
  * - seulement des faits sûrs : taux de TVA normaux, seuils et dates vérifiés,
  *   identifiants fiscaux que l'app imprime vraiment (ROBI_APP utils/taxLabel.ts).
@@ -363,8 +363,7 @@ function fill(locale: string, text: string): string {
   const p = priceMap[locale] ?? priceMap.fr;
   return text
     .replace(/\{monthly\}/g, formatPrice(locale, p.monthly))
-    .replace(/\{yearly\}/g, formatPrice(locale, p.yearly))
-    .replace(/\{launch\}/g, formatPrice(locale, p.launch));
+    .replace(/\{yearly\}/g, formatPrice(locale, p.yearly));
 }
 
 /** Textes du marché, prix remplis. Locale inconnue → France. */

@@ -226,7 +226,7 @@ const frMA: PartnerCopy = {
     ],
   },
   faq: [
-    { q: "Combien je gagne exactement ?", a: `${A.commissionPct} % de tout ce que paie chaque client que tu amènes, pendant ${A.commissionMonths} mois à partir de son premier paiement : abonnement mensuel ou annuel, renouvellements compris. Pour l'accès à vie, ${A.commissionPct} % du paiement unique. Toujours sur le montant hors taxes, remise déduite, remboursements exclus.` },
+    { q: "Combien je gagne exactement ?", a: `${A.commissionPct} % de tout ce que paie chaque client que tu amènes, pendant ${A.commissionMonths} mois à partir de son premier paiement : abonnement mensuel ou annuel, renouvellements compris. Toujours sur le montant hors taxes, remise déduite, remboursements exclus.` },
     { q: "Un exemple ?", a: `Avec les tarifs en dirhams prévus pour le Maroc (59 DH par mois, 590 DH par an) : un client au mensuel qui reste 12 mois te rapporte ${exempleMensuel} (14,16 DH sur son premier mois remisé, puis 17,70 DH par mois). Un client à l'année : ${exempleAnnuel}. Dix clients au mensuel : ${exempleDix}, plus la prime de ${aPrime}. Tant que le paiement en dirhams n'est pas ouvert, ton client paie en euros : même règle, ${A.commissionPct} % de ce qu'il paie vraiment.` },
     { q: "C'est quoi la prime ?", a: `Le jour où ${A.bonus.seuil} clients différents ont payé grâce à toi, on ajoute ${aPrime} à ton solde. Une seule fois.` },
     { q: "Quand est-ce que je suis payé ?", a: `Chaque début de mois, dès que ton solde atteint ${aMin}. En dessous, il est reporté au mois suivant.` },

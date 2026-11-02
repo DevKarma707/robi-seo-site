@@ -2,10 +2,10 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { Crown, Globe, RefreshCw, AlertTriangle, TrendingDown, Filter, Rocket, Euro, Siren, CheckCircle2 } from "lucide-react";
+import { Crown, Globe, RefreshCw, AlertTriangle, TrendingDown, Filter, Euro, Siren, CheckCircle2 } from "lucide-react";
 import {
-  fetchAppStats, fetchLaunchConfig, fetchHealthReport, computeDisplayedSold,
-  type AppStats, type LaunchConfig, type HealthReport,
+  fetchAppStats, fetchHealthReport,
+  type AppStats, type HealthReport,
 } from "@/lib/adminApi";
 import type { VisitStats } from "@/lib/firebase";
 import { ACCENT, ACCENT_INK, btn, card, kpiLabel, kpiValue, sectionTitle } from "./ui";
@@ -101,64 +101,6 @@ function Funnel({ stats, visits }: { stats: AppStats; visits: VisitStats }) {
 }
 
 
-/**
- * Bloc de tête : les trois choses qui décident si le lancement marche.
- * Les inscriptions et l'usage restent utiles mais passent dessous — ce ne
- * sont pas eux qu'on regarde en ouvrant la page.
- */
-/**
- * `days` est calculé à l'arrivée de la config, pas ici : lire l'heure pendant
- * le rendu est impur (écart serveur/client à l'hydratation) et le faire dans
- * un effet déclencherait un second rendu en cascade. Le bon endroit est la
- * réponse du fetch, qui est déjà un événement.
- */
-export function Lancement({ config, days }: { config: LaunchConfig | null; days: number | null }) {
-  if (!config) return null;
-  const sold = config.realSold;
-  const pct = config.totalSeats > 0 ? Math.min(100, (sold / config.totalSeats) * 100) : 0;
-  const remaining = Math.max(0, config.totalSeats - computeDisplayedSold(config));
-
-  return (
-    <div className={`${card} p-6`}>
-      <div className="flex items-center gap-2 mb-4">
-        <Rocket size={16} style={{ color: ACCENT_INK }} />
-        <p className={sectionTitle}>Offre de lancement</p>
-        {!config.enabled && (
-          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">
-            désactivée
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
-        <div>
-          <p className={`${kpiLabel} mb-2`}>Ventes réelles</p>
-          <p className="a-display font-extrabold text-[54px] leading-none tracking-tight tabular-nums a-figure-accent">
-            {sold}
-            <span className="text-slate-300 text-[28px] font-bold"> / {config.totalSeats}</span>
-          </p>
-        </div>
-        <div>
-          <p className={`${kpiLabel} mb-2`}>Places restantes</p>
-          <p className="a-display font-extrabold text-[34px] leading-none tabular-nums text-slate-900">{remaining}</p>
-        </div>
-        {days !== null && (
-          <div>
-            <p className={`${kpiLabel} mb-2`}>Fin de l&apos;offre</p>
-            <p className="a-display font-extrabold text-[34px] leading-none tabular-nums text-slate-900">
-              {days > 0 ? `J-${days}` : "échue"}
-            </p>
-          </div>
-        )}
-      </div>
-
-      <div className="a-track h-2 rounded-full overflow-hidden mt-5">
-        <div className="a-bar h-full rounded-full transition-all duration-700" style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  );
-}
-
 const PLAN_LABELS: Record<string, string> = {
   lifetime: "À vie · 59 €",
   "2years": "2 ans · 149 €",
@@ -239,8 +181,6 @@ export function Alertes({ health, error }: { health: HealthReport | null; error:
 
 const PilotageTab: React.FC<{ visits: VisitStats }> = ({ visits }) => {
   const [stats, setStats] = useState<AppStats | null>(null);
-  const [config, setConfig] = useState<LaunchConfig | null>(null);
-  const [daysLeft, setDaysLeft] = useState<number | null>(null);
   const [health, setHealth] = useState<HealthReport | null>(null);
   const [healthError, setHealthError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -260,16 +200,8 @@ const PilotageTab: React.FC<{ visits: VisitStats }> = ({ visits }) => {
 
   useEffect(() => { load(); }, [load]);
 
-  // Chargés à part : une panne de l'un ne doit pas vider la page entière.
+  // Chargé à part : une panne ne doit pas vider la page entière.
   useEffect(() => {
-    fetchLaunchConfig()
-      .then((c) => {
-        setConfig(c);
-        setDaysLeft(
-          c.deadline ? Math.ceil((new Date(c.deadline).getTime() - Date.now()) / 86_400_000) : null
-        );
-      })
-      .catch(() => setConfig(null));
     fetchHealthReport().then(setHealth).catch((e) => setHealthError((e as Error).message));
   }, []);
 
@@ -307,8 +239,6 @@ const PilotageTab: React.FC<{ visits: VisitStats }> = ({ visits }) => {
 
   return (
     <div className="space-y-6">
-      <Lancement config={config} days={daysLeft} />
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Revenu stats={stats} />
         <Alertes health={health} error={healthError} />
@@ -320,7 +250,7 @@ const PilotageTab: React.FC<{ visits: VisitStats }> = ({ visits }) => {
         <Kpi label="Inscrits · 30 j" value={stats.signups.j30} />
         <Kpi label="Actifs · 7 j" value={stats.active.j7} sub={`${stats.active.j30} sur 30 j`} />
         <Kpi
-          label="Places à vie vendues"
+          label="Ventes à vie (historique)"
           value={stats.soldSeats}
           sub={`${stats.paidSeats ?? stats.soldSeats} payants · ${stats.proAccounts} Pro au total`}
           accent

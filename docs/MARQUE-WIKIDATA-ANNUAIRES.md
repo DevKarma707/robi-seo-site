@@ -99,8 +99,7 @@ tableau de suivi restent dans `BACKLINKS.md`.
   d'OCR pour les factures reçues, ni une plateforme agréée.
 - **Catégories** : Facturation, Devis, Facture électronique, Intelligence artificielle
 - **Prix (France)** : gratuit pour 4 factures ou devis par mois · 14 €/mois sans
-  engagement · 89 €/an · 149 € pour 2 ans · offre de lancement à vie 59 €
-  (au lieu de 149 €, réservée aux 1 000 premiers). Vérifier la page tarifs le
+  engagement · 89 €/an · 149 € pour 2 ans. Vérifier la page tarifs le
   jour de l'inscription.
 - **Réseaux** : https://www.instagram.com/robi.ai.app/ · https://www.tiktok.com/@robi.ai7 ·
   https://x.com/iamrobiai · https://linkedin.com/company/robi-ai

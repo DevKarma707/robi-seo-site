@@ -49,7 +49,7 @@
 - There's a spurious `package-lock.json` at `~/package-lock.json` (not in the project) that triggers a Turbopack warning about multiple lockfiles
 
 ### Pricing
-- Launch offer: 59EUR lifetime access (Robi Pro)
+- Offre Lifetime arrêtée depuis novembre 2026 (ne plus la proposer)
 - Regular: 14.99 EUR/month
 
 ---

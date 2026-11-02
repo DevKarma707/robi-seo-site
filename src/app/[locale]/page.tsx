@@ -184,23 +184,6 @@ export default async function Home({
         visual="device"
         story={getHeroStoryCopy(locale)}
         device={getHeroDeviceCopy(locale)}
-        launchOffer={{
-          text: dict.pricing?.launchOfferBadge || "OFFRE LIMITEE",
-          highlight: new Intl.NumberFormat(locale, {
-            style: "currency",
-            currency: (localeCurrencies[locale] || localeCurrencies["fr"]).currency,
-            maximumFractionDigits: 0,
-          }).format((priceMap[locale] || priceMap["fr"]).launch) +
-            " — " + (dict.pricing?.launchOfferLifetime || "Accès à vie"),
-          seats: {
-            locale,
-            remainingText: dict.pricing?.launchOfferRemaining || "{remaining} places restantes sur {total}",
-            trancheText: dict.pricing?.launchOfferTranche,
-            nextText: dict.pricing?.launchOfferNext,
-            deadlineText: dict.pricing?.launchOfferDeadline || "jusqu'au {date}",
-          },
-          lifetimeLabel: dict.pricing?.launchOfferLifetime || "Accès à vie",
-        }}
       />
 
       <Process dict={dict} locale={locale} />
