@@ -1,0 +1,37 @@
+#!/bin/bash
+# Agent Robi sur le VPS (service robi-agent, lancé chaque jour à 9h47 par robi-agent.timer) :
+#  - volet blog : un article tous les 2 jours (saute si le dernier a moins de 44 h) ;
+#  - volet kanban : une carte « auto » à chaque passage.
+# Garde-fous : consignes (prompt*.md), outils interdits ci-dessous, 45 min max par volet.
+set -u
+D=/home/robi/agent; LOG=$D/log.txt; WEB=/home/robi/ROBI_WEB
+set -a; . /etc/robi.env; set +a
+export PATH=/usr/local/bin:/usr/bin:/bin HOME=/home/robi
+exec 9>"$D/lock"; flock -n 9 || exit 0
+cd "$WEB" || exit 1
+git pull -q --ff-only origin main >> "$LOG" 2>&1 && npm ci --no-audit --no-fund -s >> "$LOG" 2>&1
+NOGO=("Bash(git push origin main*)" "Bash(git push -f*)" "Bash(git push --force*)" "Bash(git push origin HEAD:main*)"
+      "Bash(gh pr merge*)" "Bash(vercel*)" "Bash(npx vercel*)" "Bash(firebase deploy*)" "Bash(npx firebase*)"
+      "Bash(git stash*)" "Bash(rm -rf*)" "Bash(curl*)" "Bash(wget*)")
+lancer() { timeout 45m claude -p "$(cat "$1")" --permission-mode acceptEdits \
+  --allowedTools Bash Read Write Edit Skill Glob Grep --disallowedTools "${NOGO[@]}"; }
+
+if [[ ! -f $D/last ]] || (( $(date +%s) - $(stat -c %Y "$D/last") >= 44*3600 )); then
+  OUT=$(mktemp); echo "=== $(date '+%F %H:%M') BLOG ===" >> "$LOG"
+  lancer "$D/prompt.md" > "$OUT" 2>&1; cat "$OUT" >> "$LOG"
+  if grep -q 'robi-app.com/fr/blog/' "$OUT"; then touch "$D/last"; echo "BLOG OK" >> "$LOG"; else echo "BLOG ÉCHEC (pas d'URL)" >> "$LOG"; fi
+  rm -f "$OUT"
+fi
+
+cd "$WEB"; git checkout -q main 2>/dev/null
+# Santé : une carte « auto » par erreur nouvelle de l'onglet Santé (sans Claude), prise en priorité ci-dessous.
+echo "=== $(date '+%F %H:%M') SANTÉ ===" >> "$LOG"
+npx tsx scripts/sante.ts >> "$LOG" 2>&1
+# L'app doit pouvoir se construire et se tester avant une PR de correction.
+( cd /home/robi/ROBI_APP && git checkout -q main && git pull -q --ff-only origin main && npm ci --no-audit --no-fund -s \
+  && npm ci --prefix functions --no-audit --no-fund -s ) >> "$LOG" 2>&1
+cd "$WEB"
+echo "=== $(date '+%F %H:%M') KANBAN ===" >> "$LOG"
+lancer "$D/prompt-kanban.md" >> "$LOG" 2>&1
+cd "$WEB" && git checkout -q main 2>/dev/null; cd /home/robi/ROBI_APP && git checkout -q main 2>/dev/null
+exit 0

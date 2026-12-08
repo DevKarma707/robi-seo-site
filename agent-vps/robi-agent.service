@@ -1,0 +1,10 @@
+[Unit]
+Description=ROBI - agent Robi (blog tous les 2 jours + une carte du kanban par passage)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=robi
+WorkingDirectory=/home/robi/ROBI_WEB
+ExecStart=/bin/bash /home/robi/agent/run.sh
+TimeoutStartSec=2h
