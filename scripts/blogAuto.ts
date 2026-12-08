@@ -1,24 +1,44 @@
-import { NextResponse } from "next/server";
-import { FieldValue } from "firebase-admin/firestore";
-import { adminDb } from "@/lib/firebaseAdmin";
-import { verifierJeton } from "@/lib/apiToken";
-
-export const dynamic = "force-dynamic";
-
 /**
- * Publication automatique du blog (un article tous les 2 jours).
+ * Publication automatique du blog — l'agent Claude planifié tous les 2 jours.
  *
- * Appelée par la tâche planifiée Claude, avec le jeton d'automatisation
- * (`Authorization: Bearer $SOCIAL_AUTOMATION_TOKEN`) — jamais la clé du
- * compte de service.
+ *   npx tsx scripts/blogAuto.ts list            articles existants + mots-clés SEO « à travailler » (JSON)
+ *   npx tsx scripts/blogAuto.ts publish a.json  publie UN article (schéma de l'import JSON de l'onglet Blog,
+ *                                               cf. skill robi-blog / `importArticlesFromJson`)
  *
- *   GET  → articles déjà publiés (slug, titre, mots-clés) + mots-clés SEO
- *          « à travailler » sans contenu, pour choisir le sujet suivant.
- *   POST → crée UN article (même schéma que l'import JSON de l'onglet Blog,
- *          cf. `importArticlesFromJson`). Publié directement (choix de Ralph,
- *          déc. 2026) ; un slug déjà pris est refusé (409). Si `keyword`
- *          correspond à un mot-clé suivi, il passe en « contenu-publie ».
+ * Publication directe (choix de Ralph, déc. 2026) : `published: true`, `source: "auto"`.
+ * Un slug déjà pris est refusé. Si le JSON porte `keyword` et qu'il correspond à
+ * un mot-clé suivi dans l'onglet SEO, celui-ci passe en « contenu-publie ».
+ *
+ * Auth : FIREBASE_SERVICE_ACCOUNT (env ou .env.local), comme scripts/kanban.ts.
  */
+import fs from "node:fs";
+import path from "node:path";
+import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { FieldValue, getFirestore } from "firebase-admin/firestore";
+
+const envFile = path.join(process.cwd(), ".env.local");
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, "utf8").split("\n")) {
+    const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
+    if (!m || process.env[m[1]]) continue;
+    let v = m[2].trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+    process.env[m[1]] = v;
+  }
+}
+const RAW = process.env.FIREBASE_SERVICE_ACCOUNT;
+if (!RAW) {
+  console.error("FIREBASE_SERVICE_ACCOUNT manquant (env ou .env.local).");
+  process.exit(1);
+}
+const sa = JSON.parse(RAW) as { private_key?: string };
+if (sa.private_key) sa.private_key = sa.private_key.replace(/\\n/g, "\n");
+const db = getFirestore(getApps()[0] ?? initializeApp({ credential: cert(sa as never) }));
+
+const fail = (msg: string): never => {
+  console.error(msg);
+  process.exit(1);
+};
 
 const str = (v: unknown, fallback = "") => (typeof v === "string" ? v : fallback);
 const strArr = (v: unknown) =>
@@ -33,12 +53,7 @@ const faqArr = (v: unknown) =>
 const readMinutes = (t: string) => Math.max(1, Math.round(t.trim().split(/\s+/).length / 200));
 const keyOf = (k: string) => k.trim().toLowerCase().replace(/\s+/g, " ");
 
-export async function GET(req: Request) {
-  const refus = verifierJeton(req);
-  if (refus) return refus;
-  const db = adminDb();
-  if (!db) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-
+async function list() {
   const [arts, kws] = await Promise.all([db.collection("articles").get(), db.collection("seoKeywords").get()]);
   const articles = arts.docs
     .map((d) => d.data())
@@ -49,32 +64,21 @@ export async function GET(req: Request) {
     .filter((k) => k.status === "a-travailler")
     .map((k) => ({ keyword: k.keyword, segment: k.segment, market: k.market, targetUrl: k.targetUrl, impressions: k.impressions ?? 0, position: k.position ?? null }))
     .sort((a, b) => b.impressions - a.impressions);
-  return NextResponse.json({ articles, keywords });
+  console.log(JSON.stringify({ articles, keywords }, null, 2));
 }
 
-export async function POST(req: Request) {
-  const refus = verifierJeton(req);
-  if (refus) return refus;
-  const db = adminDb();
-  if (!db) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-
-  let a: Record<string, unknown>;
-  try {
-    a = (await req.json()) as Record<string, unknown>;
-  } catch {
-    return NextResponse.json({ error: "json_invalide" }, { status: 400 });
-  }
+async function publish(file: string) {
+  const a = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
   for (const champ of ["slug", "titleFr", "contentFr", "excerptFr"]) {
-    if (typeof a[champ] !== "string" || !(a[champ] as string).trim())
-      return NextResponse.json({ error: "champ_requis", champ }, { status: 400 });
+    if (typeof a[champ] !== "string" || !(a[champ] as string).trim()) fail(`champ requis : ${champ}`);
   }
   const slug = (a.slug as string).trim();
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
-    return NextResponse.json({ error: "slug_invalide" }, { status: 400 });
+    fail(`slug invalide : ${slug}`);
 
   const col = db.collection("articles");
   if (!(await col.where("slug", "==", slug).limit(1).get()).empty)
-    return NextResponse.json({ error: "slug_existant", slug }, { status: 409 });
+    fail(`slug déjà pris : ${slug}`);
 
   const contentFr = a.contentFr as string;
   const contentEn = str(a.contentEn, contentFr);
@@ -120,5 +124,10 @@ export async function POST(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, id: ref.id, url: `https://robi-app.com/fr/blog/${slug}`, motCle });
+  console.log(JSON.stringify({ ok: true, id: ref.id, url: `https://robi-app.com/fr/blog/${slug}`, motCle }));
 }
+
+const [cmd, arg] = process.argv.slice(2);
+if (cmd === "list") await list();
+else if (cmd === "publish" && arg) await publish(arg);
+else fail("usage : blogAuto.ts list | publish <article.json>");
