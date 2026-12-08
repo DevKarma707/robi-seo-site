@@ -21,6 +21,7 @@ import {
   Megaphone, BarChart2, FileText, Rocket, ArrowUpRight, LogOut, Filter, Globe,
 } from "lucide-react";
 import { Revenu, Alertes } from "@/components/admin/PilotageTab";
+import { AlertRow } from "@/components/admin/CockpitTab";
 import { IncidentHistory, ServicesBoard } from "@/components/admin/SanteTab";
 import type { CostMonth, HealthReport } from "@/lib/adminApi";
 import SecteursDonut from "@/components/admin/SecteursDonut";
@@ -163,6 +164,21 @@ export default function ApercuAdmin() {
 
           <div className="a-tab-enter">
           <div className="space-y-6">
+            {/* Deux points du Cockpit, tels qu'ils s'affichent. */}
+            <ul className="space-y-3">
+              <AlertRow
+                alert={{ id: "d1", severity: "down", domain: "Contenu", title: "Réseaux : 1 post n'est pas parti",
+                  detail: "2026-12-06 · linkedin · jeton expiré", action: "Ouvrir le post dans Réseaux, lire l'erreur et le reprogrammer.",
+                  goTo: "reseaux", cta: "Voir les posts ratés", fingerprint: "x" }}
+                onNavigate={() => {}} onDismiss={() => {}}
+              />
+              <AlertRow
+                alert={{ id: "d2", severity: "warn", domain: "Contenu", title: "Blog : aucun article publié depuis 6 jours",
+                  action: "Le blog automatique publie tous les 2 jours : vérifier qu'il tourne toujours sur le Mac, ou publier un brouillon.",
+                  goTo: "blog", fingerprint: "y" }}
+                onNavigate={() => {}} onDismiss={() => {}}
+              />
+            </ul>
             {/* Les vrais composants du Pilotage, nourris de données factices. */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ServicesBoard report={HEALTH_DEMO} days={7} setDays={() => {}} />
