@@ -178,4 +178,7 @@ const main = async () => {
   }
 };
 
-main().then(() => process.exit(0)).catch((e) => { console.error("✖", (e as Error).message); process.exit(1); });
+// Firebase garde des connexions ouvertes : on sort à la main, mais seulement une fois la sortie écrite
+// (un process.exit direct coupe une longue réponse envoyée dans un tube).
+const finir = (code: number) => process.stdout.write("", () => process.exit(code));
+main().then(() => finir(0)).catch((e) => { console.error("✖", (e as Error).message); finir(1); });
