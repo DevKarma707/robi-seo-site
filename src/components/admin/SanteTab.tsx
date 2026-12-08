@@ -8,6 +8,7 @@ import {
 import { fetchHealthReport, type HealthReport, type HealthSignature } from "@/lib/adminApi";
 import { diagnoseAi, type AiDiagnosis } from "@/lib/aiHealth";
 import { ACCENT, ACCENT_INK, btn, card } from "./ui";
+import FixWithClaude from "./FixWithClaude";
 
 const RED = "#f87171";
 const AMBER = "#fbbf24";
@@ -67,6 +68,14 @@ function AiCard({ ai }: { ai: AiDiagnosis }) {
               <p className="text-[12px] text-slate-700 ml-3.5 mt-1">
                 <span className="font-bold">À faire : </span>{c.action}
               </p>
+              <div className="ml-3.5 mt-2">
+                <FixWithClaude probleme={{
+                  titre: `l'IA de l'app échoue : ${c.label}`,
+                  preuves: [`${c.count} échec(s), dernier le ${fmtDate(c.lastSeen)}`],
+                  aFaire: c.action,
+                  piste: "functions/src (appels Gemini) et les événements « ai_failed » de la collection de santé.",
+                }} />
+              </div>
             </li>
           ))}
         </ul>
@@ -167,6 +176,14 @@ function fillDays(
 }
 
 type Incident = HealthSignature & { kind: KindKey };
+
+/** Où une session Claude doit regarder d'abord, selon le type d'incident. */
+const PISTE: Record<KindKey, string> = {
+  ai_failed: "functions/src, les appels Gemini (quota, clé, modèle, taille des demandes).",
+  client_error: "le code de l'app (src/) qui produit ce message ; l'erreur vient du navigateur d'un utilisateur.",
+  email_failed: "l'envoi des e-mails dans functions/src (Brevo / SMTP) et l'adresse refusée.",
+  function_error: "la Cloud Function nommée dans la signature, dans functions/src.",
+};
 
 /**
  * Historique des incidents : où on en est (en cours / calme / résolu), un
@@ -301,6 +318,18 @@ export function IncidentHistory({ report }: { report: HealthReport }) {
                     >
                       {it.sample}
                     </button>
+                    {!st.label.startsWith("Résolu") && (
+                      <div className="mt-2">
+                        <FixWithClaude small probleme={{
+                          titre: `${k.label} : ${it.signature}`,
+                          preuves: [
+                            `${it.count} fois, ${span(it.firstSeen, it.lastSeen)} (${st.label.toLowerCase()})`,
+                            `Message : ${it.sample.slice(0, 600)}`,
+                          ],
+                          piste: PISTE[it.kind],
+                        }} />
+                      </div>
+                    )}
                   </div>
                 </li>
               );
@@ -325,7 +354,19 @@ const LEVEL: Record<Level, { color: string; ink: string; label: string }> = {
   down: { color: RED, ink: RED, label: "En panne" },
   off: { color: "#94a3b8", ink: "#64748b", label: "Éteint" },
 };
-type Service = { key: string; name: string; icon: React.ReactNode; level: Level; status: string; detail: string };
+type Service = { key: string; name: string; icon: React.ReactNode; level: Level; status: string; detail: string; evidence?: string[] };
+
+const SERVICE_PISTE: Record<string, string> = {
+  app: "les plantages remontés par l'app (src/) : lire les messages dans l'historique des incidents.",
+  ai: "functions/src, les appels Gemini.",
+  mail: "l'envoi des e-mails dans functions/src et les refus du fournisseur.",
+  pay: "functions/src/polarService.ts côté app, et /api/webhooks/polar côté site (ROBI_WEB).",
+  rem: "la fonction planifiée runRemindersDaily (functions/src) : a-t-elle tourné, a-t-elle planté ?",
+  nur: "la fonction planifiée runNurtureDaily (functions/src).",
+};
+
+/** Les messages bruts d'un service, pour que le brief contienne la vraie erreur. */
+const samples = (sigs: HealthSignature[]) => sigs.slice(0, 3).map((x) => `${x.count}× « ${x.sample.slice(0, 300)} » (dernier ${fmtDate(x.lastSeen)})`);
 
 /** Niveau d'après la dernière apparition : < 1 h en panne, < 24 h à surveiller, sinon réglé. */
 const levelFromLast = (iso?: string | null): Level => {
@@ -348,7 +389,8 @@ function buildServices(report: HealthReport): Service[] {
   const appLevel = report.clientErrors.total ? levelFromLast(appLast) : "ok";
   out.push({ key: "app", name: "Application", icon: <MonitorX size={14} />, level: appLevel,
     status: report.clientErrors.total ? (appLevel === "ok" ? "Réglé" : `${report.clientErrors.total} plantage(s)`) : "Aucun plantage",
-    detail: report.clientErrors.total ? `${report.clientErrors.affectedUsers} compte(s) touché(s) · dernier ${relative(appLast)}` : `sur ${report.windowDays} j` });
+    detail: report.clientErrors.total ? `${report.clientErrors.affectedUsers} compte(s) touché(s) · dernier ${relative(appLast)}` : `sur ${report.windowDays} j`,
+    evidence: samples(report.clientErrors.top) });
 
   const aiLast = newest(report.aiFailures.top);
   const perf = report.aiPerformance;
@@ -358,13 +400,15 @@ function buildServices(report: HealthReport): Service[] {
   if (aiLevel === "ok" && perf && (perf.failureRate ?? 0) > 10) aiLevel = "warn";
   out.push({ key: "ai", name: "Robi IA", icon: <Sparkles size={14} />, level: aiLevel,
     status: aiLevel === "ok" ? "Répond" : aiLevel === "down" ? "Indisponible" : "Instable",
-    detail: perf ? `${perf.calls} appels · ${perf.failureRate ?? 0} % d'échecs${perf.latencyP50ApproxMs ? ` · ${Math.round(perf.latencyP50ApproxMs / 100) / 10} s en moyenne` : ""}` : `${report.aiFailures.total} échec(s) · dernier ${relative(aiLast)}` });
+    detail: perf ? `${perf.calls} appels · ${perf.failureRate ?? 0} % d'échecs${perf.latencyP50ApproxMs ? ` · ${Math.round(perf.latencyP50ApproxMs / 100) / 10} s en moyenne` : ""}` : `${report.aiFailures.total} échec(s) · dernier ${relative(aiLast)}`,
+    evidence: samples(report.aiFailures.top) });
 
   const rate = report.emails.failureRate;
   const mailLevel: Level = rate === null ? "ok" : rate > 20 ? "down" : rate > 5 ? "warn" : "ok";
   out.push({ key: "mail", name: "E-mails", icon: <Mail size={14} />, level: mailLevel,
     status: rate === null ? "Pas encore mesuré" : `${rate} % d'échecs`,
-    detail: report.emails.failed !== null ? `${report.emails.failed} refusé(s) sur ${(report.emails.sent ?? 0) + report.emails.failed}` : "index Firestore en cours" });
+    detail: report.emails.failed !== null ? `${report.emails.failed} refusé(s) sur ${(report.emails.sent ?? 0) + report.emails.failed}` : "index Firestore en cours",
+    evidence: samples(report.emailErrors.top) });
 
   const payErrors = Object.entries(report.functionErrors.bySource).filter(([k]) => PAY.test(k));
   const payCount = payErrors.reduce((n, [, v]) => n + v, 0);
@@ -372,7 +416,8 @@ function buildServices(report: HealthReport): Service[] {
   const payLevel: Level = payCount ? (levelFromLast(payLast) === "ok" ? "warn" : levelFromLast(payLast)) : "ok";
   out.push({ key: "pay", name: "Paiements", icon: <CreditCard size={14} />, level: payLevel,
     status: payCount ? `${payCount} erreur(s)` : "Aucune erreur",
-    detail: payCount ? payErrors.map(([k, v]) => `${k} (${v})`).join(", ") : "Polar · Stripe · espace client" });
+    detail: payCount ? payErrors.map(([k, v]) => `${k} (${v})`).join(", ") : "Polar · Stripe · espace client",
+    evidence: samples(report.functionErrors.top.filter((sg) => PAY.test(`${sg.signature} ${sg.sample}`))) });
 
   const crons = report.crons ?? (report.cron.last ? [{ ...report.cron.last, staleHours: report.cron.staleHours ?? 999 }] : []);
   const rem = crons.find((c) => c.source === "runRemindersDaily");
@@ -433,6 +478,15 @@ export function ServicesBoard({ report, days, setDays }: { report: HealthReport;
               </div>
               <p className={`font-black text-[15px] mt-2 ${sv.level === "ok" ? "text-slate-900" : ""}`} style={sv.level === "ok" ? undefined : { color: L.ink }}>{sv.status}</p>
               <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{sv.detail}</p>
+              {(sv.level === "down" || sv.level === "warn") && (
+                <div className="mt-3">
+                  <FixWithClaude small probleme={{
+                    titre: `${sv.name} : ${sv.status}`,
+                    preuves: [sv.detail, ...(sv.evidence ?? [])],
+                    piste: SERVICE_PISTE[sv.key],
+                  }} />
+                </div>
+              )}
             </div>
           );
         })}
