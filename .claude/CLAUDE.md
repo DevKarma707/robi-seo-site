@@ -151,37 +151,6 @@ const dict = await getDictionary(locale);
 - `robots.ts` - Search engine crawling rules
 - hreflang tags in locale layout
 
-## Recent Changes (Production-Ready PR)
-
-### Commit: 79aae9e - Hardcoded French Defaults & Broken Links
-- Removed French defaults from Hero, CTA, Features components
-- All text now comes from dictionary (supports EN/ES properly)
-- Fixed footer: removed `/guides`, `/templates`, `/integrations`, `/roadmap`, `/about`
-- Added custom 404 page in all 3 locales
-
-### Commit: 4c865bb - Analytics & Contact Form
-- Google Analytics 4 integration (gtag script, production-only)
-- Contact form page with full validation
-- Contact API endpoint
-- i18n for contact form fields
-
-### Commit: 7e9bc9d - Structured Data Schemas
-- Added FAQ schema to homepage
-- Added Article schema to blog posts
-- Added Organization schema with social profiles
-- Improved SEO crawlability
-
-### Commit: d2e8869 - Email Infrastructure & Breadcrumbs
-- Email sending infrastructure (Resend-based, commented)
-- `.env.example` template with all required variables
-- BreadcrumbList schemas on 6 key pages
-
-### Commit: 9888f77 - UI/UX Refinements
-- Updated Features heading: "Dominate freelancing" → "All the tools to invoice with peace" (FR/EN/ES)
-- Reduced desktop header height from h-16 (64px) to h-12 (48px)
-- Removed green avatar circles and "Joined by 2000+ freelancers" social proof section
-- Improved visual hierarchy and messaging clarity
-
 ## Configuration
 
 ### Environment Variables (.env.local)
@@ -331,29 +300,16 @@ Text Dark: #111827      (dark text, light sections)
 3. Uncomment Resend calls in `/api/contact/route.ts`
 4. Set `RESEND_API_KEY` and `ADMIN_EMAIL` env vars
 
-## PR & Deployment
+## Déploiement et état
 
-- **Branch**: `claude/vibrant-spence`
-- **PR**: Ready to merge to `main`
-- **Status**: Production-ready, 0 build errors
-- **Ready to deploy**: Yes (after env vars setup)
+- Déployer = `git push origin main` (voir le `CLAUDE.md` à la racine du dépôt, qui fait foi : admin, imports JSON, passation, produit).
+- Commits : `git add <fichiers précis>` (jamais `git add .`), un autre agent peut travailler en même temps.
+- Les notes plus haut décrivent le site public d'origine (février 2026) ; le détail des pages et des locales a bougé depuis. Vérifier dans `src/` avant de s'y fier.
 
-### Commit Pattern
-```bash
-git add <specific-files>  # Never use "git add ."
-git commit -m "$(cat <<'EOF'
-<Title>: <brief description>
+## Admin (`/admin`) — repères (déc. 2026)
 
-<Details of changes>
-
-Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
-EOF
-)"
-git log --oneline -1    # Verify
-```
-
----
-
-**Last Updated**: Session with Claude (UI/UX refinements - 2026-02-28)
-**Build Status**: ✅ 207 pages, 0 errors
-**Next Step**: Test UI changes at localhost:3001, merge to main, deploy with env vars
+- Coquille : `src/app/admin/page.tsx`. Menu en quatre sections (Piloter, Acquérir, Contenu, Travail), ouverture sur le Cockpit.
+- Chaque onglet a son adresse : `robi-app.com/admin#seo`, `#kanban`, `#acquisition`… Le dernier onglet ouvert est mémorisé (`localStorage` `robi-admin-onglet`).
+- Sous 1024 px, le menu passe dans un tiroir (bouton en haut à gauche).
+- « Relances » n'est plus un onglet : l'interrupteur des relances e-mail est en bas d'Acquisition (`#lancement` y mène).
+- Onglets : `src/components/admin/*Tab.tsx` ; primitives visuelles dans `ui.ts`.

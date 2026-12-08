@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart2, FileText, LogOut, ArrowUpRight, RefreshCw, Gauge, Rocket, HeartPulse, Target, Megaphone, ListChecks, FolderOpen, CalendarDays, Compass, TrendingDown, Search, Wallet, BadgeEuro } from "lucide-react";
+import { BarChart2, FileText, LogOut, ArrowUpRight, RefreshCw, Gauge, HeartPulse, Menu, X, Target, Megaphone, ListChecks, FolderOpen, CalendarDays, Compass, TrendingDown, Search, Wallet, BadgeEuro } from "lucide-react";
 import {
   auth, onAuthStateChanged, signInWithGoogle, signOut, isAllowedEmail, firebaseReady,
   subscribeToArticles, subscribeToVisits, type Article, type VisitStats, type User,
@@ -30,6 +30,17 @@ import { Toaster } from "@/components/admin/toast";
 import { focusRing } from "@/components/admin/ui";
 
 type Tab = "cockpit" | "pilotage" | "depenses" | "kanban" | "reseaux" | "ads" | "fichiers" | "sante" | "produit" | "acquisition" | "influenceurs" | "analytics" | "seo" | "blog" | "lancement";
+
+const TABS: readonly Tab[] = ["cockpit", "pilotage", "depenses", "kanban", "reseaux", "ads", "fichiers", "sante", "produit", "acquisition", "influenceurs", "analytics", "seo", "blog", "lancement"];
+
+/** « Relances » n'est plus un onglet : son interrupteur vit en bas d'Acquisition.
+ *  Un ancien lien `#lancement` (ou le Cockpit) y mène encore. */
+const normalizeTab = (t: string | null | undefined): Tab | null => {
+  if (!t || !(TABS as readonly string[]).includes(t)) return null;
+  return t === "lancement" ? "acquisition" : (t as Tab);
+};
+
+const LAST_TAB_KEY = "robi-admin-onglet";
 
 const EMPTY_VISITS: VisitStats = {
   today: 0, week: 0, prevWeek: 0, month: 0, days: [], byPage: [], bySource: [],
@@ -87,7 +98,45 @@ function AuthScreen() {
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [tab, setTab] = useState<Tab>("pilotage");
+  // Le Cockpit d'abord : c'est la page qui dit quoi traiter. Ensuite on
+  // rouvre l'onglet du lien (#seo) ou, à défaut, le dernier consulté.
+  // Lu au premier rendu : la page affiche d'abord le chargement de la
+  // connexion, qui ne dépend pas de l'onglet, donc rien ne diffère du serveur.
+  const [tab, setTabState] = useState<Tab>(() => {
+    if (typeof window === "undefined") return "cockpit";
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(LAST_TAB_KEY); } catch { /* navigation privée */ }
+    return normalizeTab(window.location.hash.slice(1)) ?? normalizeTab(saved) ?? "cockpit";
+  });
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const setTab = useCallback((t: Tab) => {
+    const next = normalizeTab(t) ?? "cockpit";
+    setTabState(next);
+    setMenuOpen(false);
+    try { localStorage.setItem(LAST_TAB_KEY, next); } catch { /* navigation privée */ }
+    // Chaque onglet a son adresse : un agent ou un message peut pointer
+    // directement vers robi-app.com/admin#seo.
+    if (window.location.hash !== `#${next}`) history.replaceState(null, "", `#${next}`);
+  }, []);
+
+  // Un lien #seo suivi alors que l'admin est déjà ouverte.
+  useEffect(() => {
+    const onHash = () => {
+      const t = normalizeTab(window.location.hash.slice(1));
+      if (t) setTabState(t);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // Le tiroir du téléphone se ferme avec Échap.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
   const [articles, setArticles] = useState<Article[]>([]);
   const [visits, setVisits] = useState<VisitStats>(EMPTY_VISITS);
   const [seoKeywords, setSeoKeywords] = useState<SeoKeyword[]>([]);
@@ -149,23 +198,34 @@ export default function AdminPage() {
   const navItem = "text-slate-500 font-medium hover:text-slate-900 hover:bg-slate-900/[0.04]";
   const navActive = "a-nav-active text-slate-900 font-semibold";
 
-  const NAV: { id: Tab; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { id: "cockpit", label: "Cockpit", icon: <Compass {...ICON} /> },
-    { id: "pilotage", label: "Pilotage", icon: <Gauge {...ICON} /> },
-    { id: "depenses", label: "Dépenses", icon: <Wallet {...ICON} /> },
-    { id: "kanban", label: "Tâches", icon: <ListChecks {...ICON} /> },
-    { id: "reseaux", label: "Réseaux", icon: <CalendarDays {...ICON} /> },
-    { id: "ads", label: "Ads", icon: <BadgeEuro {...ICON} /> },
-    { id: "fichiers", label: "Fichiers", icon: <FolderOpen {...ICON} /> },
-    { id: "sante", label: "Santé", icon: <HeartPulse {...ICON} /> },
-    { id: "produit", label: "Produit", icon: <TrendingDown {...ICON} /> },
-    { id: "acquisition", label: "Acquisition", icon: <Target {...ICON} /> },
-    { id: "influenceurs", label: "Influenceurs", icon: <Megaphone {...ICON} /> },
-    { id: "analytics", label: "Analytics", icon: <BarChart2 {...ICON} /> },
-    { id: "seo", label: "SEO", icon: <Search {...ICON} />, badge: seoKeywords.filter((k) => k.status === "a-travailler").length || undefined },
-    { id: "blog", label: "Blog", icon: <FileText {...ICON} />, badge: articles.filter((a) => !a.published).length || undefined },
-    { id: "lancement", label: "Relances", icon: <Rocket {...ICON} /> },
+  type NavItem = { id: Tab; label: string; icon: React.ReactNode; badge?: number };
+  // Quatre sections, comme les admins Socle IA et Impulse : on cherche un
+  // onglet par famille, pas dans une liste de quinze.
+  const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+    { label: "Piloter", items: [
+      { id: "cockpit", label: "Cockpit", icon: <Compass {...ICON} /> },
+      { id: "pilotage", label: "Pilotage", icon: <Gauge {...ICON} /> },
+      { id: "produit", label: "Produit", icon: <TrendingDown {...ICON} /> },
+      { id: "sante", label: "Santé", icon: <HeartPulse {...ICON} /> },
+      { id: "depenses", label: "Dépenses", icon: <Wallet {...ICON} /> },
+    ] },
+    { label: "Acquérir", items: [
+      { id: "acquisition", label: "Acquisition", icon: <Target {...ICON} /> },
+      { id: "influenceurs", label: "Influenceurs", icon: <Megaphone {...ICON} /> },
+      { id: "ads", label: "Ads", icon: <BadgeEuro {...ICON} /> },
+    ] },
+    { label: "Contenu", items: [
+      { id: "reseaux", label: "Réseaux", icon: <CalendarDays {...ICON} /> },
+      { id: "blog", label: "Blog", icon: <FileText {...ICON} />, badge: articles.filter((a) => !a.published).length || undefined },
+      { id: "seo", label: "SEO", icon: <Search {...ICON} />, badge: seoKeywords.filter((k) => k.status === "a-travailler").length || undefined },
+      { id: "analytics", label: "Analytics", icon: <BarChart2 {...ICON} /> },
+    ] },
+    { label: "Travail", items: [
+      { id: "kanban", label: "Tâches", icon: <ListChecks {...ICON} /> },
+      { id: "fichiers", label: "Fichiers", icon: <FolderOpen {...ICON} /> },
+    ] },
   ];
+  const NAV = NAV_GROUPS.flatMap((g) => g.items);
 
   const subtitle: Record<Tab, string> = {
     cockpit: "Ce qui brûle et ce qui arrive, toutes sections confondues",
@@ -177,7 +237,7 @@ export default function AdminPage() {
     fichiers: "Le dossier de travail partagé avec Claude",
     produit: "Le tunnel et les bugs, lus dans PostHog",
     sante: "Ce qui casse en silence : emails, plantages, IA, crons",
-    acquisition: "Prospects, séquence de relance et envoi des emails",
+    acquisition: "Prospects, séquence de relance, envoi des emails et relances des inscrits",
     influenceurs: "Codes promo, ventes attribuées et commissions dues",
     analytics: `${visits.month} visites ce mois · ${visits.bySource.length} sources détectées`,
     seo: seoKeywords.length
@@ -187,37 +247,74 @@ export default function AdminPage() {
     lancement: "Relances e-mail des inscrits",
   };
 
+  const navButton = (t: NavItem) => {
+    const active = tab === t.id;
+    return (
+      <button
+        key={t.id}
+        onClick={() => setTab(t.id)}
+        aria-current={active ? "page" : undefined}
+        className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] transition-colors ${focusRing} ${active ? navActive : navItem}`}
+      >
+        {t.icon}
+        <span className="flex-1 text-left">{t.label}</span>
+        {t.badge ? (
+          <span className="a-mono min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--color-accent)] text-[var(--a-on-accent)] text-[10.5px] font-medium flex items-center justify-center">{t.badge}</span>
+        ) : null}
+      </button>
+    );
+  };
+
+  const current = NAV.find((t) => t.id === tab);
+
   return (
-    <div className="a-root a-shell min-h-screen flex">
-      {/* Sidebar */}
-      <aside className="a-sidebar w-[232px] flex-shrink-0 flex flex-col h-screen sticky top-0">
+    <div className="a-root a-shell min-h-screen lg:flex">
+      {/* Barre du téléphone : le menu passe dans un tiroir sous 1024 px. */}
+      <header className="a-sidebar lg:hidden sticky top-0 z-30 h-14 px-3 flex items-center gap-2 border-b border-slate-200">
+        <button
+          onClick={() => setMenuOpen(true)}
+          aria-label="Ouvrir le menu"
+          aria-expanded={menuOpen}
+          className={`w-10 h-10 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-900/[0.04] ${focusRing}`}
+        >
+          <Menu size={20} strokeWidth={1.75} />
+        </button>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="" className="w-7 h-7" />
+        <p className="text-[14px] font-bold text-slate-900 truncate">{current?.label}</p>
+      </header>
+
+      {menuOpen && (
+        <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setMenuOpen(false)} aria-hidden="true" />
+      )}
+
+      {/* Sidebar : fixe sur ordinateur, tiroir sur téléphone. */}
+      <aside
+        className={`a-sidebar w-[248px] lg:w-[232px] flex-shrink-0 flex flex-col h-screen fixed lg:sticky top-0 left-0 z-50 transition-transform duration-200 ${menuOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
+      >
         <div className="px-5 h-[68px] flex items-center gap-3 flex-shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="Robi AI" className="w-8 h-8" />
-          <div>
+          <div className="flex-1">
             <p className="text-[14px] font-bold tracking-[-0.01em] text-slate-900 leading-none">Robi AI</p>
             <p className="a-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mt-1">Admin</p>
           </div>
+          <button
+            onClick={() => setMenuOpen(false)}
+            aria-label="Fermer le menu"
+            className={`lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-900/[0.04] ${focusRing}`}
+          >
+            <X size={18} strokeWidth={1.75} />
+          </button>
         </div>
 
-        <nav className="flex-1 px-3 pb-3 space-y-0.5 overflow-y-auto">
-          {NAV.map((t) => {
-            const active = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
-                aria-current={active ? "page" : undefined}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] transition-colors ${focusRing} ${active ? navActive : navItem}`}
-              >
-                {t.icon}
-                <span className="flex-1 text-left">{t.label}</span>
-                {t.badge ? (
-                  <span className="a-mono min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--color-accent)] text-[var(--a-on-accent)] text-[10.5px] font-medium flex items-center justify-center">{t.badge}</span>
-                ) : null}
-              </button>
-            );
-          })}
+        <nav className="flex-1 px-3 pb-3 overflow-y-auto space-y-4">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label} className="space-y-0.5">
+              <p className="a-mono px-3 pb-1 text-[10px] uppercase tracking-[0.14em] text-slate-400">{g.label}</p>
+              {g.items.map(navButton)}
+            </div>
+          ))}
         </nav>
 
         <div className="p-3 border-t border-slate-200 space-y-0.5">
@@ -241,11 +338,11 @@ export default function AdminPage() {
         {/* 1600px : au-delà, une ligne de tableau s'étire trop pour que l'œil
             garde sa ligne en la balayant. En dessous (l'ancien max-w-5xl, soit
             1024px), le kanban et la carte monde étouffaient. */}
-        <div className="mx-auto w-full max-w-[1600px] px-6 py-8 md:px-10">
+        <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8 md:px-10">
           {/* Le filet bas ancre le titre : sur 1600px de large, un titre sans
               séparateur flotte au-dessus du contenu au lieu de le coiffer. */}
           <header key={`h-${tab}`} className="a-rise mb-8 pb-6 border-b border-slate-200">
-            <h1 className="text-[28px] font-bold leading-none tracking-[-0.03em] text-slate-900">{NAV.find((t) => t.id === tab)?.label}</h1>
+            <h1 className="text-[24px] sm:text-[28px] font-bold leading-none tracking-[-0.03em] text-slate-900">{current?.label}</h1>
             <p className="text-[13.5px] mt-2.5 text-slate-500">{subtitle[tab]}</p>
           </header>
           {/* La clé rejoue l'entrée en cascade à chaque changement d'onglet. */}
@@ -259,12 +356,16 @@ export default function AdminPage() {
             {tab === "fichiers" && <FichiersTab />}
             {tab === "sante" && <SanteTab />}
             {tab === "produit" && <ProduitTab />}
-            {tab === "acquisition" && <AcquisitionTab />}
+            {tab === "acquisition" && (
+              <div className="space-y-8">
+                <AcquisitionTab />
+                <LancementTab />
+              </div>
+            )}
             {tab === "influenceurs" && <InfluenceursTab />}
             {tab === "analytics" && <AnalyticsTab visits={visits} />}
             {tab === "seo" && <SeoTab keywords={seoKeywords} />}
             {tab === "blog" && <BlogTab articles={articles} />}
-            {tab === "lancement" && <LancementTab />}
           </div>
         </div>
       </main>
