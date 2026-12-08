@@ -4,13 +4,14 @@
  * Pour tout agent (Claude, Codex, …) qui arrive sur le projet : à lire AVANT
  * d'agir, à signer APRÈS. Même données que l'onglet Tâches de l'admin.
  *
- *   npx tsx scripts/kanban.ts                    passation + tableau (todo/doing/blocked, done résumé)
+ *   npx tsx scripts/kanban.ts                    passation + tableau (todo/doing/review/blocked, done résumé)
  *   npx tsx scripts/kanban.ts --all              idem, avec le détail des tâches faites
  *   npx tsx scripts/kanban.ts --json             tout en JSON (passation + tâches)
  *   npx tsx scripts/kanban.ts note "…"           signe le journal (agent = $KANBAN_AGENT, défaut « claude »)
  *   npx tsx scripts/kanban.ts set <etat|nePasToucher|attention> "…"   réécrit une section (ou --file chemin.md)
  *   npx tsx scripts/kanban.ts done <id|titre>    passe une tâche en « Fait »
- *   npx tsx scripts/kanban.ts move <id|titre> <todo|doing|blocked|done>
+ *   npx tsx scripts/kanban.ts move <id|titre> <todo|doing|review|blocked|done>   (review = « À valider »)
+ *   npx tsx scripts/kanban.ts agent <id|titre> <en-cours|pr|bloque> ["note"] [--pr URL]   trace de l'agent sur la carte
  *   npx tsx scripts/kanban.ts add "Titre" [--cat seo] [--owner claude] [--effort M] [--p 2] [--detail "…"]
  *   npx tsx scripts/kanban.ts sync-seed          ajoute au tableau les tâches du backlog (SEED_TASKS) qui en manquent
  *
@@ -85,6 +86,7 @@ const line = (t: LaunchTask, withDetail: boolean) => {
   const tags = [`P${t.priority}`, t.effort, t.owner + (isAutomatable(t) ? "/auto" : ""), CATEGORY_META[t.category]?.label ?? t.category];
   let s = `  [${tags.join("][")}] ${t.title}`;
   if (t.blockedBy) s += `  ⛔ ${t.blockedBy}`;
+  if (t.agent) s += `  🤖 ${t.agent.status}${t.agent.note ? ` — ${t.agent.note}` : ""}${t.agent.prUrl ? ` (${t.agent.prUrl})` : ""}`;
   s += `\n      id ${t.id}`;
   if (withDetail && t.detail) s += `\n      ↳ ${t.detail.replace(/\s+/g, " ").slice(0, 300)}`;
   return s;
@@ -106,7 +108,7 @@ const printPassation = (p: Passation) => {
 
 const printBoard = (rows: LaunchTask[], all: boolean) => {
   console.log("\n═══ TABLEAU ═══");
-  for (const c of ["doing", "blocked", "todo", "done"] as TaskColumn[]) {
+  for (const c of ["doing", "review", "blocked", "todo", "done"] as TaskColumn[]) {
     const list = rows.filter((r) => r.column === c).sort(sortTasks);
     console.log(`\n── ${COLUMN_META[c].label} (${list.length})`);
     if (c === "done" && !all) {
@@ -145,6 +147,16 @@ const moveTo = async (key: string, column: TaskColumn) => {
   patch.doneAt = column === "done" ? new Date().toISOString() : FieldValue.delete();
   await tasksCol.doc(t.id!).update(patch);
   console.log(`✔ « ${t.title} » → ${COLUMN_META[column].label}`);
+};
+
+const setAgent = async (key: string, status: string, note: string, prUrl?: string) => {
+  if (!["en-cours", "pr", "bloque"].includes(status)) throw new Error("agent <id|titre> <en-cours|pr|bloque> [\"note\"] [--pr URL]");
+  const t = findTask(await loadTasks(), key);
+  const agent: Record<string, string> = { status, at: new Date().toISOString() };
+  if (note) agent.note = note;
+  if (prUrl) agent.prUrl = prUrl;
+  await tasksCol.doc(t.id!).update({ agent, updatedAt: FieldValue.serverTimestamp() });
+  console.log(`✔ « ${t.title} » : agent ${status}`);
 };
 
 const addTask = async (title: string, opts: Record<string, string>) => {
@@ -221,8 +233,13 @@ const main = async () => {
     }
     case "move": {
       const col = pos[1] as TaskColumn;
-      if (!pos[0] || !COLUMN_META[col]) throw new Error("move <id|titre> <todo|doing|blocked|done>");
+      if (!pos[0] || !COLUMN_META[col]) throw new Error("move <id|titre> <todo|doing|review|blocked|done>");
       await moveTo(pos[0], col);
+      return;
+    }
+    case "agent": {
+      if (!pos[0] || !pos[1]) throw new Error("agent <id|titre> <en-cours|pr|bloque> [\"note\"] [--pr URL]");
+      await setAgent(pos[0], pos[1], pos.slice(2).join(" "), opts.pr);
       return;
     }
     case "add": {

@@ -10,7 +10,7 @@ import {
 } from "firebase/firestore";
 import { db } from "./firebase";
 
-export type TaskColumn = "todo" | "doing" | "blocked" | "done";
+export type TaskColumn = "todo" | "doing" | "review" | "blocked" | "done";
 export type TaskOwner = "ralph" | "claude";
 export type TaskEffort = "S" | "M" | "L";
 export type TaskCategory =
@@ -36,9 +36,26 @@ export interface LaunchTask {
    * Champ optionnel exprès — voir isAutomatable().
    */
   automatable?: boolean;
+  /** Dernier passage de l'agent sur la carte (`kanban.ts agent …`). */
+  agent?: AgentTrace;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;
 }
+
+export type AgentStatus = "en-cours" | "pr" | "bloque";
+
+export interface AgentTrace {
+  status: AgentStatus;
+  note?: string;
+  prUrl?: string;
+  at: string; // ISO
+}
+
+export const AGENT_STATUS_LABEL: Record<AgentStatus, string> = {
+  "en-cours": "en cours",
+  pr: "PR ouverte",
+  bloque: "bloqué",
+};
 
 /**
  * Le champ `automatable` n'existe pas sur les tâches créées avant son
@@ -54,11 +71,12 @@ export const isAutomatable = (t: LaunchTask): boolean =>
 export const COLUMN_META: Record<TaskColumn, { label: string; color: string }> = {
   todo:    { label: "À faire",  color: "#94a3b8" },
   doing:   { label: "En cours", color: "#fbbf24" },
+  review:  { label: "À valider", color: "#a78bfa" },
   blocked: { label: "Bloqué",   color: "#f87171" },
   done:    { label: "Fait",     color: "#BEF221" },
 };
 
-export const COLUMNS: TaskColumn[] = ["todo", "doing", "blocked", "done"];
+export const COLUMNS: TaskColumn[] = ["todo", "doing", "review", "blocked", "done"];
 
 export const CATEGORY_META: Record<TaskCategory, { label: string; color: string }> = {
   paiement:    { label: "Paiement",    color: "#BEF221" },
@@ -121,8 +139,8 @@ export const buildBrief = (t: LaunchTask): string => {
     `Catégorie : ${CATEGORY_META[t.category].label} · Effort estimé : ${EFFORT_LABEL[t.effort]} · Priorité P${t.priority}`,
     [
       "Projet Robi, deux dépôts distincts :",
-      "- ~/Desktop/ROBI_V1_READY — l'app (Vite + React + Firebase), repo DevKarma707/ROBI_AI",
-      "- ~/Desktop/robi-seo-site — le site public et l'admin (Next.js), repo DevKarma707/robi-seo-site",
+      "- ~/Desktop/ROBI/ROBI_APP — l'app (Vite + React + Firebase), repo DevKarma707/ROBI_AI",
+      "- ~/Desktop/ROBI/ROBI_WEB — le site public et l'admin (Next.js), repo DevKarma707/robi-seo-site",
       "",
       // Le CLAUDE.md du dépôt ouvert est chargé automatiquement : inutile de
       // recopier ici le prix, l'échéance Factur-X ou les pièges connus, ce
@@ -148,8 +166,8 @@ export const buildBrief = (t: LaunchTask): string => {
 export type RepoKey = "app" | "site";
 
 const REPO_PATH: Record<RepoKey, string> = {
-  app: "/Users/ralphkaram/Desktop/ROBI_V1_READY",
-  site: "/Users/ralphkaram/Desktop/robi-seo-site",
+  app: "/Users/ralphkaram/Desktop/ROBI/ROBI_APP",
+  site: "/Users/ralphkaram/Desktop/ROBI/ROBI_WEB",
 };
 
 /**
