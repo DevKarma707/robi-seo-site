@@ -9,6 +9,7 @@ import {
 import { btn, btnAccent, card, input, kpiLabel, kpiValue, sectionTitle, select, ACCENT_INK } from "./ui";
 import { toast } from "./toast";
 import { AreaCurve, CountUp } from "./motion";
+import { getSearchConsoleLive } from "@/lib/adminApi";
 
 type Dim = "queries" | "pages" | "countries";
 
@@ -56,15 +57,44 @@ const SearchConsoleBlock: React.FC = () => {
   const [search, setSearch] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [dragging, setDragging] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(
-    () => subscribeToSeoReports(setReports, (e) => toast("err", String(e))),
+    () => subscribeToSeoReports((r) => { setReports(r); setLoaded(true); }, (e) => toast("err", String(e))),
     []
   );
 
   const say = toast;
+  const [syncing, setSyncing] = useState(false);
+  const autoTried = useRef(false);
+
+  /** Lit Search Console en direct et range la photo comme un import. */
+  const syncLive = async (silent = false) => {
+    setSyncing(true);
+    try {
+      const report = await getSearchConsoleLive();
+      const id = await saveSeoReport(report);
+      setSelectedId(id);
+      if (!silent) say("ok", `Search Console à jour jusqu'au ${fmtDate(report.periodEnd)}.`);
+    } catch (e) {
+      say("err", (e as Error).message);
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  // Photo de plus de 7 jours (ou aucune) : on rafraîchit tout seul à l'ouverture
+  // de l'onglet. Une photo par semaine suffit à comparer sans encombrer la liste.
+  useEffect(() => {
+    if (autoTried.current || !loaded) return;
+    const newest = reports[0]?.periodEnd;
+    const stale = !newest || Date.now() - new Date(`${newest}T00:00:00Z`).getTime() > 9 * 86400000;
+    autoTried.current = true;
+    if (stale) syncLive(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reports, loaded]);
 
   const currentIndex = Math.max(0, reports.findIndex((r) => r.id === selectedId));
   const current = reports[currentIndex];
@@ -118,7 +148,7 @@ const SearchConsoleBlock: React.FC = () => {
           <div className="flex-1 min-w-[220px]">
             <p className={sectionTitle}>Search Console</p>
             <p className="text-[11px] text-slate-500 mt-0.5">
-              Dépose ici le ZIP de Search Console → Performances → Exporter. Une photo est gardée par export, comparée à la précédente.
+              Données lues en direct dans Search Console (rafraîchies seules chaque semaine). Le ZIP exporté à la main reste accepté. Chaque photo est comparée à la précédente.
             </p>
           </div>
           {reports.length > 0 && (
@@ -130,7 +160,11 @@ const SearchConsoleBlock: React.FC = () => {
               ))}
             </select>
           )}
-          <button onClick={() => fileRef.current?.click()} disabled={busy} className={btnAccent}>
+          <button onClick={() => syncLive()} disabled={syncing || busy} className={btnAccent}>
+            <RefreshCw size={13} className={syncing ? "animate-spin" : ""} />
+            {syncing ? "Synchro…" : "Actualiser"}
+          </button>
+          <button onClick={() => fileRef.current?.click()} disabled={busy} className={btn} title="Importer un ZIP exporté depuis Search Console">
             {busy ? <RefreshCw size={13} className="animate-spin" /> : <Upload size={13} />}
             {busy ? "Import…" : "Importer un export"}
           </button>

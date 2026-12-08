@@ -305,3 +305,7 @@ export interface MetaAdsReport {
 export type MetaPeriode = "7" | "30" | "max";
 export const getMetaAds = (periode: MetaPeriode = "30") =>
   authedFetch(`/api/admin/meta-ads?periode=${periode}`) as Promise<MetaAdsReport>;
+
+/** Photo Search Console des 3 derniers mois, lue en direct dans l'API (même forme que l'import ZIP). */
+export const getSearchConsoleLive = () =>
+  authedFetch("/api/admin/search-console") as Promise<Omit<import("./searchConsole").GscReport, "id" | "importedAt">>;
