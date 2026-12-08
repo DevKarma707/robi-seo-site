@@ -42,7 +42,7 @@ export function briefCorrection(p: Probleme): string {
 
 /**
  * « Corriger avec Claude Code » : ouvre une session sur le bon dépôt avec le
- * brief prêt (lien claude-cli://, comme le bouton Desktop du kanban). Ne
+ * brief prêt (lien claude://code/new, comme le bouton Desktop du kanban). Ne
  * marche que sur le Mac où Claude Code est installé : ailleurs, « Copier le
  * brief » permet de le coller dans une session ouverte à la main.
  */
@@ -61,7 +61,7 @@ export default function FixWithClaude({ probleme, small = false }: { probleme: P
       <a
         href={claudeLink(brief, probleme.repo ?? "app")}
         className={`${small ? btn : btnAccent} whitespace-nowrap`}
-        title="Ouvre Claude Code sur ton Mac, avec le problème déjà expliqué"
+        title="Ouvre l'app Claude sur ton Mac (onglet Code), avec le problème déjà expliqué"
       >
         <Wrench size={13} /> {small ? "Corriger avec Claude" : "Corriger avec Claude Code"}
       </a>
