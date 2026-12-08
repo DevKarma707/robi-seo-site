@@ -127,7 +127,12 @@ async function publish(file: string) {
   console.log(JSON.stringify({ ok: true, id: ref.id, url: `https://robi-app.com/fr/blog/${slug}`, motCle }));
 }
 
-const [cmd, arg] = process.argv.slice(2);
-if (cmd === "list") await list();
-else if (cmd === "publish" && arg) await publish(arg);
-else fail("usage : blogAuto.ts list | publish <article.json>");
+// Pas de top-level await : tsx compile en CommonJS (package.json sans "type": "module").
+const main = async () => {
+  const [cmd, arg] = process.argv.slice(2);
+  if (cmd === "list") await list();
+  else if (cmd === "publish" && arg) await publish(arg);
+  else fail("usage : blogAuto.ts list | publish <article.json>");
+};
+
+main().then(() => process.exit(0)).catch((e) => { console.error("✖", (e as Error).message); process.exit(1); });
