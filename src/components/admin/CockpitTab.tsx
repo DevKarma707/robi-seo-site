@@ -469,7 +469,7 @@ export function AlertRow({
 }) {
   const color = SEVERITY_STYLE[a.severity].color;
   return (
-    <li className={`${card} p-5 border-l-[3px]`} style={{ borderLeftColor: color }}>
+    <li className={`${card} p-5 border-l-[3px] h-full flex flex-col`} style={{ borderLeftColor: color }}>
       <div className="flex items-center gap-2 text-[11px] font-semibold">
         <span className="inline-flex items-center gap-1" style={{ color }}>
           {SEVERITY_STYLE[a.severity].icon} {SEVERITY_LABEL[a.severity]}
@@ -484,7 +484,7 @@ export function AlertRow({
       <p className="text-[13px] text-slate-500 mt-2 leading-relaxed">
         <span className="font-semibold text-slate-700">À faire : </span>{a.action}
       </p>
-      <div className="flex flex-wrap items-center gap-2 mt-4">
+      <div className="flex flex-wrap items-center gap-2 mt-auto pt-4">
         {a.goTo && onNavigate && (
           <button onClick={() => onNavigate(a.goTo!)} className={btnAccent}>
             {a.cta ?? CTA_BY_TAB[a.goTo]} <ArrowRight size={14} />
@@ -625,7 +625,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
             </p>
           </div>
         ) : (
-          <ul className="space-y-2">
+          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {alerts.map((a) => (
               <AlertRow
                 key={a.id}
@@ -644,7 +644,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
               {dismissedAlerts.length} marquée{dismissedAlerts.length > 1 ? "s" : ""} « C&apos;est réglé »
             </button>
             {showDismissed && (
-              <ul className="space-y-2 mt-2 opacity-70">
+              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start mt-2 opacity-70">
                 {dismissedAlerts.map((a) => (
                   <AlertRow
                     key={a.id}
@@ -670,7 +670,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
               Réglé récemment ({board.resolved.length}) · plus vu depuis 3 jours
             </button>
             {showResolved && (
-              <ul className="space-y-2 mt-2 opacity-70">
+              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start mt-2 opacity-70">
                 {board.resolved.map((a) => <AlertRow key={a.id} alert={a} onNavigate={onNavigate} />)}
               </ul>
             )}
