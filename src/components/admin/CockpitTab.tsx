@@ -16,7 +16,7 @@ import { subscribeToTasks, type LaunchTask } from "@/lib/launchTasks";
 import { subscribeToCreatives, type AdCreative } from "@/lib/adCreatives";
 import { classerCreas } from "@/lib/adsClassement";
 import { diagnoseAi, isAiProblem } from "@/lib/aiHealth";
-import { ACCENT_INK, btn, card, kpiLabel, kpiValue, sectionTitle } from "./ui";
+import { ACCENT_INK, btn, btnAccent, card, kpiLabel, kpiValue, sectionTitle } from "./ui";
 import { CountUp } from "./motion";
 
 /**
@@ -44,7 +44,7 @@ type TabId =
 
 type Domain = "Technique" | "Produit" | "Marketing" | "Contenu" | "Travail" | "Échéance";
 
-interface Alert {
+export interface Alert {
   id: string;
   severity: Severity;
   domain: Domain;
@@ -54,6 +54,8 @@ interface Alert {
   /** Ce qu'il faut faire. Une alerte sans geste associé n'en est pas une. */
   action: string;
   goTo?: TabId;
+  /** Le texte du bouton : ce qu'il fait, en clair. Par défaut, dérivé de l'onglet. */
+  cta?: string;
   /**
    * Empreinte de l'état signalé. « Traité » masque l'alerte tant que
    * l'empreinte ne change pas : une panne qui revient (nouvelle date) ou un
@@ -120,7 +122,7 @@ export function buildAlerts(
         domain: "Technique",
         title: `IA : ${cause.label} (${cause.count}×${when(cause.lastSeen)})${ageLabel}`,
         action: ageH >= 24
-          ? `Probablement réglé : plus d'échec depuis ${Math.floor(ageH / 24)} j. Vérifier dans Santé, puis marquer « Traité ». Pour mémoire : ${cause.action}`
+          ? `Probablement réglé : plus d'échec depuis ${Math.floor(ageH / 24)} j. Vérifier dans Santé, puis cliquer « C'est réglé ». Pour mémoire : ${cause.action}`
           : cause.action,
         goTo: "sante",
         fingerprint: `${cause.kind}|${cause.lastSeen ?? ""}`,
@@ -264,6 +266,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (silence !== null && silence >= BLOG_SILENCE_DAYS) {
       push({
         id: "blog-silence",
+        cta: "Ouvrir le blog",
         severity: "warn",
         domain: "Contenu",
         title: `Blog : aucun article publié depuis ${silence} jours`,
@@ -280,6 +283,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (failed.length > 0) {
       push({
         id: "social-failed",
+        cta: "Voir les posts ratés",
         severity: "down",
         domain: "Contenu",
         title: `Réseaux : ${plural(failed.length, "post n'est pas parti", "posts ne sont pas partis")}`,
@@ -294,6 +298,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (late.length > 0) {
       push({
         id: "social-late",
+        cta: "Voir les posts en retard",
         severity: "warn",
         domain: "Contenu",
         title: `Réseaux : ${plural(late.length, "post prêt est resté", "posts prêts sont restés")} sans publication`,
@@ -307,6 +312,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (src.posts.length > 0 && upcoming.length === 0) {
       push({
         id: "social-empty-week",
+        cta: "Ouvrir le calendrier",
         severity: "warn",
         domain: "Contenu",
         title: "Réseaux : rien de prêt pour les 7 prochains jours",
@@ -324,6 +330,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (drops.length > 0) {
       push({
         id: "seo-drops",
+        cta: "Voir les mots-clés",
         severity: "warn",
         domain: "Contenu",
         title: `SEO : ${plural(drops.length, "mot-clé perd", "mots-clés perdent")} ${SEO_DROP} places ou plus`,
@@ -343,6 +350,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (toCut.length > 0) {
       push({
         id: "ads-cut",
+        cta: "Voir les créas à couper",
         severity: "warn",
         domain: "Marketing",
         title: `Ads : ${plural(toCut.length, "créa à couper tourne", "créas à couper tournent")} encore`,
@@ -356,6 +364,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (problems.length > 0) {
       push({
         id: "ads-problem",
+        cta: "Voir les pubs bloquées",
         severity: "down",
         domain: "Marketing",
         title: `Ads : ${plural(problems.length, "pub bloquée", "pubs bloquées")} par Meta`,
@@ -373,6 +382,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (blocked.length > 0) {
       push({
         id: "tasks-blocked",
+        cta: "Voir les cartes bloquées",
         severity: "warn",
         domain: "Travail",
         title: `Tâches : ${plural(blocked.length, "carte bloquée", "cartes bloquées")}`,
@@ -386,6 +396,7 @@ export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Ale
     if (review.length > 0) {
       push({
         id: "tasks-review",
+        cta: "Relire les cartes",
         severity: "info",
         domain: "Travail",
         title: `Tâches : ${plural(review.length, "carte attend", "cartes attendent")} ta relecture`,
@@ -438,7 +449,17 @@ function Section({
 
 const DISMISS_KEY = "robi-admin-cockpit-traite";
 
-function AlertRow({
+/** Le bouton d'une alerte dit où il mène, pas seulement « Ouvrir ». */
+const CTA_BY_TAB: Record<TabId, string> = {
+  pilotage: "Voir les chiffres", kanban: "Ouvrir les tâches", reseaux: "Ouvrir les réseaux",
+  fichiers: "Ouvrir les fichiers", sante: "Voir le détail", produit: "Voir le parcours d'achat",
+  acquisition: "Ouvrir les prospects", influenceurs: "Ouvrir les influenceurs", analytics: "Voir les visites",
+  blog: "Ouvrir le blog", lancement: "Ouvrir les relances", seo: "Voir les mots-clés", ads: "Ouvrir les pubs",
+};
+
+const SEVERITY_LABEL: Record<Severity, string> = { down: "Urgent", warn: "À regarder", info: "Pour info" };
+
+export function AlertRow({
   alert: a, onNavigate, onDismiss, restoreLabel,
 }: {
   alert: Alert;
@@ -446,28 +467,32 @@ function AlertRow({
   onDismiss?: () => void;
   restoreLabel?: string;
 }) {
+  const color = SEVERITY_STYLE[a.severity].color;
   return (
-    <li className={`${card} p-4 flex items-start gap-3`}>
-      <span className="mt-0.5 shrink-0" style={{ color: SEVERITY_STYLE[a.severity].color }}>
-        {SEVERITY_STYLE[a.severity].icon}
-      </span>
-      <div className="flex-1 min-w-0">
-        <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{a.domain}</span>
-        <p className="text-sm font-bold text-slate-900 mt-1">{a.title}</p>
-        {a.detail && (
-          <p className="text-[12px] font-semibold text-slate-700 mt-1.5 tabular-nums whitespace-pre-line">{a.detail}</p>
-        )}
-        <p className="text-[12px] text-slate-500 mt-1 leading-relaxed">{a.action}</p>
+    <li className={`${card} p-5 border-l-[3px]`} style={{ borderLeftColor: color }}>
+      <div className="flex items-center gap-2 text-[11px] font-semibold">
+        <span className="inline-flex items-center gap-1" style={{ color }}>
+          {SEVERITY_STYLE[a.severity].icon} {SEVERITY_LABEL[a.severity]}
+        </span>
+        <span className="text-slate-300">·</span>
+        <span className="text-slate-400">{a.domain}</span>
       </div>
-      <div className="flex items-center gap-2 shrink-0">
-        {onDismiss && (
-          <button onClick={onDismiss} className={btn} title={restoreLabel ? undefined : "Masquer tant que rien ne change"}>
-            {restoreLabel ?? (<><Check size={13} /> Traité</>)}
+      <p className="text-[16px] font-bold text-slate-900 mt-2 leading-snug">{a.title}</p>
+      {a.detail && (
+        <p className="text-[12.5px] text-slate-600 mt-2 tabular-nums whitespace-pre-line">{a.detail}</p>
+      )}
+      <p className="text-[13px] text-slate-500 mt-2 leading-relaxed">
+        <span className="font-semibold text-slate-700">À faire : </span>{a.action}
+      </p>
+      <div className="flex flex-wrap items-center gap-2 mt-4">
+        {a.goTo && onNavigate && (
+          <button onClick={() => onNavigate(a.goTo!)} className={btnAccent}>
+            {a.cta ?? CTA_BY_TAB[a.goTo]} <ArrowRight size={14} />
           </button>
         )}
-        {a.goTo && onNavigate && (
-          <button onClick={() => onNavigate(a.goTo!)} className={btn}>
-            Ouvrir <ArrowRight size={13} />
+        {onDismiss && (
+          <button onClick={onDismiss} className={btn} title={restoreLabel ? undefined : "Masquer tant que rien ne change"}>
+            {restoreLabel ?? (<><Check size={13} /> C&apos;est réglé</>)}
           </button>
         )}
       </div>
@@ -567,40 +592,36 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
 
   return (
     <div className="space-y-8">
-      {/* En-tête : verdict global + rafraîchissement */}
-      <div className={`${card} p-5 flex items-center justify-between gap-4`}>
-        <div className="flex items-center gap-3">
-          <span style={{ color: blocking ? RED : alerts.length ? AMBER : ACCENT_INK }}>
-            {blocking ? <XCircle size={22} /> : alerts.length ? <AlertTriangle size={22} /> : <CheckCircle2 size={22} />}
-          </span>
-          <div>
-            <p className="a-display font-extrabold text-[19px] tracking-tight text-slate-900">
-              {blocking > 0
-                ? `${blocking} point${blocking > 1 ? "s" : ""} à traiter en urgence`
-                : alerts.length > 0
-                  ? `${alerts.length} point${alerts.length > 1 ? "s" : ""} à surveiller`
-                  : "Rien à traiter"}
-            </p>
-            <p className="text-[12px] text-slate-500 mt-0.5">
-              {errors.length > 0
-                ? `Sources indisponibles : ${errors.join(", ")}. Le reste est à jour.`
-                : "Santé, produit, marketing, contenu et tâches, recoupés."}
-            </p>
-          </div>
-        </div>
-        <button onClick={() => void refresh()} disabled={loading} className={btn}>
-          <RefreshCw size={13} className={loading ? "animate-spin" : ""} /> Actualiser
-        </button>
-      </div>
-
       {/* Urgences */}
-      <Section title="À traiter" icon={<AlertTriangle size={16} />}>
+      <section>
+        {/* Le titre dit combien, la liste juste dessous dit quoi : plus de
+            « 1 point à surveiller » seul, sans savoir lequel. */}
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <h2 className={`${sectionTitle} flex items-center gap-2`}>
+            <span style={{ color: blocking ? RED : alerts.length ? AMBER : ACCENT_INK }}>
+              {blocking ? <XCircle size={16} /> : alerts.length ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
+            </span>
+            {loading && alerts.length === 0
+              ? "On regarde…"
+              : alerts.length === 0
+                ? "Rien à faire aujourd'hui"
+                : `${alerts.length} chose${alerts.length > 1 ? "s" : ""} à faire${blocking ? `, dont ${blocking} urgente${blocking > 1 ? "s" : ""}` : ""}`}
+          </h2>
+          <button onClick={() => void refresh()} disabled={loading} className={btn} title="Relire toutes les sources">
+            <RefreshCw size={13} className={loading ? "animate-spin" : ""} /> Actualiser
+          </button>
+        </div>
+        {errors.length > 0 && (
+          <p className="text-[12px] text-slate-500 mb-3">Pas pu lire : {errors.join(", ")}. Le reste est à jour.</p>
+        )}
         {alerts.length === 0 ? (
           <div className={`${card} p-6 text-center`}>
             <CheckCircle2 size={22} className="mx-auto mb-2" style={{ color: ACCENT_INK }} />
-            <p className="text-sm font-bold text-slate-700">Aucun signal anormal</p>
+            <p className="text-sm font-bold text-slate-700">
+              {loading ? "Chargement…" : "Tout va bien"}
+            </p>
             <p className="text-[12px] text-slate-500 mt-1">
-              {loading ? "Chargement…" : "Rien ne remonte sur les seuils surveillés."}
+              Ventes, santé de l&apos;app, blog, réseaux, SEO, pubs et tâches sont surveillés.
             </p>
           </div>
         ) : (
@@ -620,7 +641,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
           <div className="mt-3">
             <button onClick={() => setShowDismissed((v) => !v)} className="text-[12px] font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1">
               <ChevronDown size={13} className={`transition-transform ${showDismissed ? "rotate-180" : ""}`} />
-              {dismissedAlerts.length} marquée{dismissedAlerts.length > 1 ? "s" : ""} « Traité »
+              {dismissedAlerts.length} marquée{dismissedAlerts.length > 1 ? "s" : ""} « C&apos;est réglé »
             </button>
             {showDismissed && (
               <ul className="space-y-2 mt-2 opacity-70">
@@ -655,7 +676,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
             )}
           </div>
         )}
-      </Section>
+      </section>
 
       {/* Marketing */}
       <Section
