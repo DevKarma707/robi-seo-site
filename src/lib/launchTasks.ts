@@ -155,11 +155,11 @@ export const buildBrief = (t: LaunchTask): string => {
 
 // ─── Ouverture directe dans Claude Code ───────────────────────────────
 //
-// Claude Code enregistre lui-même un handler d'URL `claude-cli://` auprès de
-// macOS (~/Applications/Claude Code URL Handler.app). Le binaire le reçoit via
-// `--handle-uri` et n'accepte qu'une seule action, `open`, avec trois
-// paramètres : `cwd` (chemin absolu), `q` (le prompt) et `repo` (owner/repo).
-// Le lien ouvre une session dans Claude Desktop.
+// L'app Claude (bureau) gère le lien documenté `claude://code/new` : il ouvre
+// une session Code dans l'app, composeur pré-rempli avec `q`, sur `folder`
+// (chemin absolu, l'app demande de confirmer le dossier). Pas de paramètre
+// « nouvelle fenêtre ». `q` est tronqué vers 14 000 caractères.
+// Avant (déc. 2026) : `claude-cli://open`, qui ouvrait le Terminal.
 //
 // Chemins absolus en dur : un deep link ne peut pas les déduire, et cet admin
 // n'a qu'un seul utilisateur. À corriger ici si la machine change.
@@ -187,8 +187,8 @@ export const repoOf = (c: TaskCategory): RepoKey =>
     lancement: "site",
   } as const)[c];
 
-/** Le parser rejette au-delà de 5000 caractères. */
-const MAX_QUERY = 5000;
+/** L'app tronque `q` vers 14 000 caractères : marge de sécurité. */
+const MAX_QUERY = 12000;
 
 /**
  * Ouvre la tâche dans le panneau Claude de VS Code.
@@ -214,8 +214,8 @@ export const buildDeepLink = (t: LaunchTask): string => claudeLink(buildBrief(t)
 
 /** Même lien pour n'importe quel brief (ex. un incident de l'onglet Santé). */
 export const claudeLink = (brief: string, repo: RepoKey): string => {
-  const params = new URLSearchParams({ cwd: REPO_PATH[repo], q: brief.slice(0, MAX_QUERY) });
-  return `claude-cli://open?${params.toString()}`;
+  const q = encodeURIComponent(brief.slice(0, MAX_QUERY));
+  return `claude://code/new?q=${q}&folder=${encodeURIComponent(REPO_PATH[repo])}`;
 };
 
 /**

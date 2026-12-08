@@ -589,7 +589,7 @@ const KanbanTab: React.FC = () => {
                             {t.detail && <p className="text-[11px] text-slate-600 leading-relaxed">{t.detail}</p>}
                             <div className="flex flex-wrap gap-1.5">
                               {isAutomatable(t) && (
-                                <a href={buildDeepLink(t)} className={btnPrimary} title="Ouvre une session Claude Code sur le bon dépôt, avec le brief de la tâche">
+                                <a href={buildDeepLink(t)} className={btnPrimary} title="Ouvre l'app Claude (onglet Code) sur le bon dépôt, avec le brief de la tâche">
                                   <span className="flex items-center gap-1"><Terminal size={11} /> Ouvrir dans Claude Code</span>
                                 </a>
                               )}
