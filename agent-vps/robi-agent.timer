@@ -1,0 +1,9 @@
+[Unit]
+Description=ROBI - passage quotidien de l'agent Robi (9h47, heure de Paris)
+
+[Timer]
+OnCalendar=*-*-* 09:47:00 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target
