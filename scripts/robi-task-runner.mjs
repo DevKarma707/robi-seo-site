@@ -36,8 +36,8 @@ const HOST = "127.0.0.1";
 
 /** Seuls dépôts ouvrables. Le client choisit une clé, jamais un chemin. */
 const REPOS = {
-  app: join(homedir(), "Desktop", "ROBI_V1_READY"),
-  site: join(homedir(), "Desktop", "robi-seo-site"),
+  app: join(homedir(), "Desktop", "ROBI", "ROBI_APP"),
+  site: join(homedir(), "Desktop", "ROBI", "ROBI_WEB"),
 };
 
 /** Origines autorisées à parler au runner. */

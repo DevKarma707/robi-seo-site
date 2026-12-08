@@ -4,13 +4,13 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ListChecks, Plus, Trash2, AlertTriangle, Check, Bot, User, Download, RefreshCw,
   Search, Pencil, X, FolderInput, Sparkles, ClipboardCopy, Terminal, Code2,
-  CheckSquare, Square, PackagePlus,
+  CheckSquare, Square, PackagePlus, MoreHorizontal, GitPullRequest,
 } from "lucide-react";
 import {
   subscribeToTasks, addTask, updateTask, updateTaskText, deleteTask, moveTask, seedTasks,
   isAutomatable, setAutomatable, buildBrief, buildDeepLink, buildVSCodeLink, repoOf,
   mergeSeedTasks, deleteTasks, patchTasks,
-  COLUMNS, COLUMN_META, CATEGORIES, CATEGORY_META, EFFORT_LABEL,
+  COLUMNS, COLUMN_META, AGENT_STATUS_LABEL, CATEGORIES, CATEGORY_META, EFFORT_LABEL,
   type LaunchTask, type TaskColumn, type TaskCategory, type TaskOwner, type TaskEffort,
 } from "@/lib/launchTasks";
 import { runnerAvailable, runTask, getToken, setToken } from "@/lib/taskRunner";
@@ -26,6 +26,8 @@ const KanbanTab: React.FC = () => {
   const [category, setCategory] = useState<TaskCategory | "all">("all");
   const [owner, setOwner] = useState<TaskOwner | "all">("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  // « … » : les réglages de la carte restent repliés, seul l'essentiel est visible.
+  const [moreId, setMoreId] = useState<string | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<TaskColumn | null>(null);
   const [newTitle, setNewTitle] = useState("");
@@ -446,7 +448,7 @@ const KanbanTab: React.FC = () => {
       )}
 
       {/* Colonnes */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
         {COLUMNS.map((c) => {
           const items = byColumn(c);
           return (
@@ -537,6 +539,21 @@ const KanbanTab: React.FC = () => {
                       </p>
                     )}
 
+                    {t.agent && t.column !== "done" && (
+                      <p className={`text-[10px] mt-1.5 pl-3.5 flex items-center gap-1 ${t.agent.status === "bloque" ? "text-red-600" : "text-slate-500"}`}>
+                        <Bot size={9} className="flex-shrink-0" />
+                        Agent : {AGENT_STATUS_LABEL[t.agent.status]}
+                        {t.agent.note ? ` — ${t.agent.note}` : ""}
+                        <span className="text-slate-400">· {new Date(t.agent.at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>
+                        {t.agent.prUrl && (
+                          <a href={t.agent.prUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                            className="ml-1 underline flex items-center gap-0.5 text-[var(--admin-ink)]">
+                            <GitPullRequest size={9} /> PR
+                          </a>
+                        )}
+                      </p>
+                    )}
+
                     {openId === t.id && (
                       <div className="mt-3 pt-3 border-t border-slate-200 space-y-2.5" onClick={(e) => e.stopPropagation()}>
                         {edit?.id === t.id ? (
@@ -571,89 +588,95 @@ const KanbanTab: React.FC = () => {
                           <>
                             {t.detail && <p className="text-[11px] text-slate-600 leading-relaxed">{t.detail}</p>}
                             <div className="flex flex-wrap gap-1.5">
+                              {isAutomatable(t) && (
+                                <a href={buildDeepLink(t)} className={btnPrimary} title="Ouvre une session Claude Code sur le bon dépôt, avec le brief de la tâche">
+                                  <span className="flex items-center gap-1"><Terminal size={11} /> Ouvrir dans Claude Code</span>
+                                </a>
+                              )}
+                              {COLUMNS.filter((x) => x !== t.column).map((x) => (
+                                <button key={x} onClick={() => move(t, x)} className={btnGhost}>
+                                  → {COLUMN_META[x].label}
+                                </button>
+                              ))}
+                              <button
+                                onClick={() => setMoreId(moreId === t.id ? null : t.id!)}
+                                className={btnGhost}
+                                aria-expanded={moreId === t.id}
+                                title="Plus d'options"
+                              >
+                                <MoreHorizontal size={11} />
+                              </button>
+                            </div>
+                          </>
+                        )}
+                        {moreId === t.id && !edit && (
+                          <div className="space-y-2 pt-2 border-t border-slate-200">
+                            <div className="flex flex-wrap gap-1.5">
                               <button
                                 onClick={() => setEdit({ id: t.id!, title: t.title, detail: t.detail || "" })}
                                 className={btnGhost}
                               >
                                 <span className="flex items-center gap-1"><Pencil size={11} /> Éditer</span>
                               </button>
+                              {isAutomatable(t) && (hasRunner ? (
+                                // Avec le runner : une nouvelle fenêtre VS Code sur le bon dépôt.
+                                <button onClick={() => runInWindow(t)} disabled={busy} className={btnGhost} title="Ouvre une fenêtre VS Code sur le bon dépôt, avec le panneau Claude sur la tâche">
+                                  <span className="flex items-center gap-1"><Code2 size={11} /> VS Code</span>
+                                </button>
+                              ) : (
+                                // Sans runner : le panneau s'ouvre dans la fenêtre VS Code active.
+                                <a href={buildVSCodeLink(t)} className={btnGhost} title="Ouvre le panneau Claude dans la fenêtre VS Code active">
+                                  <span className="flex items-center gap-1"><Code2 size={11} /> VS Code</span>
+                                </a>
+                              ))}
                               {isAutomatable(t) && (
-                                <>
-                                  {hasRunner ? (
-                                    // Avec le runner : une nouvelle fenêtre VS Code sur le bon
-                                    // dépôt, puis le panneau Claude dedans.
-                                    <button onClick={() => runInWindow(t)} disabled={busy} className={btnPrimary} title="Ouvre une fenêtre VS Code sur le bon dépôt, avec le panneau Claude sur la tâche">
-                                      <span className="flex items-center gap-1"><Code2 size={11} /> Ouvrir dans VS Code</span>
-                                    </button>
-                                  ) : (
-                                    // Sans runner : le panneau s'ouvre dans la fenêtre VS Code
-                                    // déjà active, faute de paramètre de dossier dans l'URI.
-                                    <a
-                                      href={buildVSCodeLink(t)}
-                                      className={btnPrimary}
-                                      title="Ouvre le panneau Claude dans la fenêtre VS Code active"
-                                    >
-                                      <span className="flex items-center gap-1"><Code2 size={11} /> Ouvrir dans VS Code</span>
-                                    </a>
-                                  )}
-                                  <a href={buildDeepLink(t)} className={btnGhost} title="Ouvrir plutôt dans Claude Desktop">
-                                    <span className="flex items-center gap-1"><Terminal size={11} /> Desktop</span>
-                                  </a>
-                                  <button onClick={() => copyBrief(t)} className={btnGhost} title="Copier le brief, si tu es sur une autre machine">
-                                    <span className="flex items-center gap-1"><ClipboardCopy size={11} /> Copier le brief</span>
-                                  </button>
-                                </>
+                                <button onClick={() => copyBrief(t)} className={btnGhost} title="Copier le brief, si tu es sur une autre machine">
+                                  <span className="flex items-center gap-1"><ClipboardCopy size={11} /> Copier le brief</span>
+                                </button>
                               )}
                             </div>
-                          </>
+                            <div className="flex flex-wrap gap-1.5">
+                              {([1, 2, 3] as const).map((p) => (
+                                <button
+                                  key={p}
+                                  onClick={() => updateTask(t.id!, { priority: p })}
+                                  className={`${btnPill} ${t.priority === p ? "text-black" : "bg-slate-100 text-slate-600"}`}
+                                  style={t.priority === p ? { backgroundColor: PRIORITY_COLOR[p] } : undefined}
+                                >
+                                  P{p}
+                                </button>
+                              ))}
+                              {(["S", "M", "L"] as TaskEffort[]).map((e) => (
+                                <button
+                                  key={e}
+                                  onClick={() => updateTask(t.id!, { effort: e })}
+                                  className={`${btnPill} ${t.effort === e ? "bg-slate-200 text-slate-900" : "bg-slate-100 text-slate-600"}`}
+                                >
+                                  {e}
+                                </button>
+                              ))}
+                              <button
+                                onClick={() => updateTask(t.id!, { owner: t.owner === "ralph" ? "claude" : "ralph" })}
+                                className={btnGhost}
+                              >
+                                → {t.owner === "ralph" ? "Claude" : "Ralph"}
+                              </button>
+                              <button
+                                onClick={() => setAutomatable(t.id!, !isAutomatable(t))}
+                                className={`${btnPill} ${isAutomatable(t) ? "bg-[var(--color-accent)]/20 text-[var(--admin-ink)]" : "bg-slate-100 text-slate-600"}`}
+                                title="Claude peut-il la mener seul ?"
+                              >
+                                <span className="flex items-center gap-1"><Sparkles size={11} /> Auto</span>
+                              </button>
+                              <button
+                                onClick={async () => { if (confirm("Supprimer cette tâche ?")) { await deleteTask(t.id!); setOpenId(null); } }}
+                                className={`${btnPill} bg-red-500/15 text-red-600 hover:bg-red-500/25`}
+                              >
+                                <Trash2 size={11} />
+                              </button>
+                            </div>
+                          </div>
                         )}
-                        <div className="flex flex-wrap gap-1.5">
-                          {COLUMNS.filter((x) => x !== t.column).map((x) => (
-                            <button key={x} onClick={() => move(t, x)} className={btnGhost}>
-                              → {COLUMN_META[x].label}
-                            </button>
-                          ))}
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {([1, 2, 3] as const).map((p) => (
-                            <button
-                              key={p}
-                              onClick={() => updateTask(t.id!, { priority: p })}
-                              className={`${btnPill} ${t.priority === p ? "text-black" : "bg-slate-100 text-slate-600"}`}
-                              style={t.priority === p ? { backgroundColor: PRIORITY_COLOR[p] } : undefined}
-                            >
-                              P{p}
-                            </button>
-                          ))}
-                          {(["S", "M", "L"] as TaskEffort[]).map((e) => (
-                            <button
-                              key={e}
-                              onClick={() => updateTask(t.id!, { effort: e })}
-                              className={`${btnPill} ${t.effort === e ? "bg-slate-200 text-slate-900" : "bg-slate-100 text-slate-600"}`}
-                            >
-                              {e}
-                            </button>
-                          ))}
-                          <button
-                            onClick={() => updateTask(t.id!, { owner: t.owner === "ralph" ? "claude" : "ralph" })}
-                            className={btnGhost}
-                          >
-                            → {t.owner === "ralph" ? "Claude" : "Ralph"}
-                          </button>
-                          <button
-                            onClick={() => setAutomatable(t.id!, !isAutomatable(t))}
-                            className={`${btnPill} ${isAutomatable(t) ? "bg-[var(--color-accent)]/20 text-[var(--admin-ink)]" : "bg-slate-100 text-slate-600"}`}
-                            title="Claude peut-il la mener seul ?"
-                          >
-                            <span className="flex items-center gap-1"><Sparkles size={11} /> Auto</span>
-                          </button>
-                          <button
-                            onClick={async () => { if (confirm("Supprimer cette tâche ?")) { await deleteTask(t.id!); setOpenId(null); } }}
-                            className={`${btnPill} bg-red-500/15 text-red-600 hover:bg-red-500/25`}
-                          >
-                            <Trash2 size={11} />
-                          </button>
-                        </div>
                       </div>
                     )}
                   </div>
