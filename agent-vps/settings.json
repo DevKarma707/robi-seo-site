@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash|Read|Write|Edit", "hooks": [ { "type": "command", "command": "node /home/robi/agent/garde.mjs" } ] }
+    ]
+  }
+}
