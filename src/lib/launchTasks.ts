@@ -210,9 +210,11 @@ export const buildVSCodeLink = (t: LaunchTask): string =>
  * une machine où Claude Code est installé — ailleurs, le navigateur ne sait
  * pas quoi faire du schéma et il ne se passe rien.
  */
-export const buildDeepLink = (t: LaunchTask): string => {
-  const q = buildBrief(t).slice(0, MAX_QUERY);
-  const params = new URLSearchParams({ cwd: REPO_PATH[repoOf(t.category)], q });
+export const buildDeepLink = (t: LaunchTask): string => claudeLink(buildBrief(t), repoOf(t.category));
+
+/** Même lien pour n'importe quel brief (ex. un incident de l'onglet Santé). */
+export const claudeLink = (brief: string, repo: RepoKey): string => {
+  const params = new URLSearchParams({ cwd: REPO_PATH[repo], q: brief.slice(0, MAX_QUERY) });
   return `claude-cli://open?${params.toString()}`;
 };
 
