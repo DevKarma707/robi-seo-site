@@ -6,9 +6,15 @@ import {
   RefreshCw, ServerCrash, Users, XCircle,
 } from "lucide-react";
 import {
-  fetchAppStats, fetchHealthReport, fetchProduitReport,
-  type AppStats, type HealthReport, type ProduitReport,
+  fetchAppStats, fetchHealthReport, fetchProduitReport, getMetaAds,
+  type AppStats, type HealthReport, type ProduitReport, type MetaAdsReport,
 } from "@/lib/adminApi";
+import { subscribeToArticles, type Article } from "@/lib/firebase";
+import { subscribeToSeoKeywords, type SeoKeyword } from "@/lib/seoKeywords";
+import { subscribeToPosts, type SocialPost } from "@/lib/socialPosts";
+import { subscribeToTasks, type LaunchTask } from "@/lib/launchTasks";
+import { subscribeToCreatives, type AdCreative } from "@/lib/adCreatives";
+import { classerCreas } from "@/lib/adsClassement";
 import { diagnoseAi, isAiProblem } from "@/lib/aiHealth";
 import { ACCENT_INK, btn, card, kpiLabel, kpiValue, sectionTitle } from "./ui";
 import { CountUp } from "./motion";
@@ -34,9 +40,9 @@ const AMBER = "#fbbf24";
 type Severity = "down" | "warn" | "info";
 type TabId =
   | "pilotage" | "kanban" | "reseaux" | "fichiers" | "sante" | "produit"
-  | "acquisition" | "influenceurs" | "analytics" | "blog" | "lancement";
+  | "acquisition" | "influenceurs" | "analytics" | "blog" | "lancement" | "seo" | "ads";
 
-type Domain = "Technique" | "Produit" | "Marketing" | "Échéance";
+type Domain = "Technique" | "Produit" | "Marketing" | "Contenu" | "Travail" | "Échéance";
 
 interface Alert {
   id: string;
@@ -65,7 +71,7 @@ export interface AlertBoard {
 
 const SEVERITY_RANK: Record<Severity, number> = { down: 0, warn: 1, info: 2 };
 /** À gravité égale, le business passe avant la technique. */
-const DOMAIN_RANK: Record<Domain, number> = { Produit: 0, Marketing: 1, "Échéance": 2, Technique: 3 };
+const DOMAIN_RANK: Record<Domain, number> = { Produit: 0, Marketing: 1, Contenu: 2, Travail: 3, "Échéance": 4, Technique: 5 };
 const HOUR = 3_600_000;
 
 const SEVERITY_STYLE: Record<Severity, { color: string; icon: React.ReactNode }> = {
@@ -73,10 +79,6 @@ const SEVERITY_STYLE: Record<Severity, { color: string; icon: React.ReactNode }>
   warn: { color: AMBER, icon: <AlertTriangle size={15} /> },
   info: { color: ACCENT_INK, icon: <CheckCircle2 size={15} /> },
 };
-
-/** Jours restants avant une date ISO. Négatif si dépassée. */
-const daysUntil = (iso: string): number =>
-  Math.ceil((Date.parse(iso) - Date.now()) / 86_400_000);
 
 const pct = (part: number, whole: number): number =>
   whole > 0 ? Math.round((part / whole) * 100) : 0;
@@ -224,6 +226,179 @@ export function buildAlerts(
   return { active, resolved };
 }
 
+/** Ce que lisent les onglets de contenu et de travail (Firestore + Meta). */
+export interface WorkSources {
+  articles: Article[] | null;
+  keywords: SeoKeyword[] | null;
+  posts: SocialPost[] | null;
+  tasks: LaunchTask[] | null;
+  creas: AdCreative[] | null;
+  meta: MetaAdsReport | null;
+}
+
+/** Le blog automatique publie tous les 2 jours : 4 jours sans article = il a sauté deux passages. */
+const BLOG_SILENCE_DAYS = 4;
+/** Une place perdue de 5 rangs ou plus en un export, c'est une page qui décroche. */
+const SEO_DROP = 5;
+
+const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
+const daysBetween = (fromIso: string, now: number) =>
+  Math.floor((now - Date.parse(`${fromIso}T00:00:00Z`)) / 86_400_000);
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
+
+/**
+ * Les alertes des onglets qui n'avaient pas de voix dans le Cockpit : blog,
+ * réseaux, SEO, pubs et tâches. Même règle que buildAlerts : un seuil écrit
+ * ici, un geste, un lien vers l'onglet qui le traite.
+ */
+export function buildWorkAlerts(src: WorkSources, now: number = Date.now()): Alert[] {
+  const out: Alert[] = [];
+  const today = isoDay(now);
+  const push = (a: Omit<Alert, "fingerprint"> & { fingerprint?: string }) =>
+    out.push({ ...a, fingerprint: a.fingerprint ?? a.title });
+
+  // — Blog : le robot publie tous les 2 jours. S'il se tait, rien ne le dit.
+  if (src.articles && src.articles.length > 0) {
+    const last = src.articles.filter((a) => a.published && a.date <= today).map((a) => a.date).sort().pop();
+    const silence = last ? daysBetween(last, now) : null;
+    if (silence !== null && silence >= BLOG_SILENCE_DAYS) {
+      push({
+        id: "blog-silence",
+        severity: "warn",
+        domain: "Contenu",
+        title: `Blog : aucun article publié depuis ${silence} jours`,
+        action: "Le blog automatique publie tous les 2 jours : vérifier qu'il tourne toujours sur le Mac, ou publier un brouillon.",
+        goTo: "blog",
+        fingerprint: last,
+      });
+    }
+  }
+
+  // — Réseaux : un envoi raté, ou un post daté du passé qui n'est jamais parti.
+  if (src.posts) {
+    const failed = src.posts.filter((p) => p.status !== "published" && (p.publishError || p.blotatoStatus === "failed"));
+    if (failed.length > 0) {
+      push({
+        id: "social-failed",
+        severity: "down",
+        domain: "Contenu",
+        title: `Réseaux : ${plural(failed.length, "post n'est pas parti", "posts ne sont pas partis")}`,
+        detail: failed.slice(0, 3).map((p) => `${p.date} · ${p.channel}${p.publishError ? ` · ${p.publishError.slice(0, 80)}` : ""}`).join("\n"),
+        action: "Ouvrir le post dans Réseaux, lire l'erreur et le reprogrammer.",
+        goTo: "reseaux",
+        fingerprint: failed.map((p) => p.id).sort().join(","),
+      });
+    }
+    const late = src.posts.filter((p) =>
+      p.date < today && p.status !== "published" && !p.scheduledVia && !failed.includes(p) && p.status !== "draft");
+    if (late.length > 0) {
+      push({
+        id: "social-late",
+        severity: "warn",
+        domain: "Contenu",
+        title: `Réseaux : ${plural(late.length, "post prêt est resté", "posts prêts sont restés")} sans publication`,
+        action: "Leur date est passée : les publier, les programmer ou les redater dans Réseaux.",
+        goTo: "reseaux",
+        fingerprint: late.map((p) => p.id).sort().join(","),
+      });
+    }
+    const horizon = isoDay(now + 7 * 86_400_000);
+    const upcoming = src.posts.filter((p) => p.date >= today && p.date <= horizon && p.status !== "draft");
+    if (src.posts.length > 0 && upcoming.length === 0) {
+      push({
+        id: "social-empty-week",
+        severity: "warn",
+        domain: "Contenu",
+        title: "Réseaux : rien de prêt pour les 7 prochains jours",
+        action: "Le calendrier est vide : importer le prochain lot de posts dans Réseaux.",
+        goTo: "reseaux",
+        fingerprint: today,
+      });
+    }
+  }
+
+  // — SEO : les mots-clés qui décrochent depuis le dernier export.
+  if (src.keywords) {
+    const drops = src.keywords.filter((k) =>
+      typeof k.position === "number" && typeof k.previousPosition === "number" && k.position - k.previousPosition >= SEO_DROP);
+    if (drops.length > 0) {
+      push({
+        id: "seo-drops",
+        severity: "warn",
+        domain: "Contenu",
+        title: `SEO : ${plural(drops.length, "mot-clé perd", "mots-clés perdent")} ${SEO_DROP} places ou plus`,
+        detail: drops.slice(0, 4).map((k) => `« ${k.keyword} » : ${k.previousPosition} → ${k.position}`).join("\n"),
+        action: "Relire la page cible : contenu concurrent plus récent, page modifiée, ou titre à retravailler.",
+        goTo: "seo",
+        fingerprint: drops.map((k) => `${k.id}:${k.position}`).sort().join(","),
+      });
+    }
+  }
+
+  // — Pubs : une créa qui coûte sans rapporter, ou une pub refusée par Meta.
+  if (src.meta?.configured && src.creas) {
+    const ads = (src.meta.ads ?? []).filter((a) => a.status !== "ARCHIVED" && a.status !== "DELETED");
+    const { lignes } = classerCreas(src.creas, ads, now);
+    const toCut = lignes.filter((l) => l.verdict === "couper" && l.statut === "diffusion");
+    if (toCut.length > 0) {
+      push({
+        id: "ads-cut",
+        severity: "warn",
+        domain: "Marketing",
+        title: `Ads : ${plural(toCut.length, "créa à couper tourne", "créas à couper tournent")} encore`,
+        detail: toCut.slice(0, 3).map((l) => `${l.titre} · ${Math.round(l.spend)} € dépensés`).join("\n"),
+        action: "Elles dépensent sans résultat au critère commun : les mettre en pause dans Meta.",
+        goTo: "ads",
+        fingerprint: toCut.map((l) => l.key).sort().join(","),
+      });
+    }
+    const problems = lignes.filter((l) => l.statut === "probleme");
+    if (problems.length > 0) {
+      push({
+        id: "ads-problem",
+        severity: "down",
+        domain: "Marketing",
+        title: `Ads : ${plural(problems.length, "pub bloquée", "pubs bloquées")} par Meta`,
+        action: "Refusée ou en erreur de diffusion : ouvrir Ads pour voir laquelle, puis corriger dans le gestionnaire Meta.",
+        goTo: "ads",
+        fingerprint: problems.map((l) => l.key).sort().join(","),
+      });
+    }
+  }
+
+  // — Tâches : ce qui est bloqué, côté humain comme côté agent.
+  if (src.tasks) {
+    const open = src.tasks.filter((t) => t.column !== "done");
+    const blocked = open.filter((t) => t.column === "blocked" || t.agent?.status === "bloque");
+    if (blocked.length > 0) {
+      push({
+        id: "tasks-blocked",
+        severity: "warn",
+        domain: "Travail",
+        title: `Tâches : ${plural(blocked.length, "carte bloquée", "cartes bloquées")}`,
+        detail: blocked.slice(0, 4).map((t) => `${t.title}${t.blockedBy ? ` (attend : ${t.blockedBy})` : t.agent?.note ? ` (${t.agent.note.slice(0, 80)})` : ""}`).join("\n"),
+        action: "Lever le blocage ou trancher : souvent, c'est une décision ou un accès qui t'attend.",
+        goTo: "kanban",
+        fingerprint: blocked.map((t) => t.id).sort().join(","),
+      });
+    }
+    const review = open.filter((t) => t.column === "review" || t.agent?.status === "pr");
+    if (review.length > 0) {
+      push({
+        id: "tasks-review",
+        severity: "info",
+        domain: "Travail",
+        title: `Tâches : ${plural(review.length, "carte attend", "cartes attendent")} ta relecture`,
+        action: "Un agent a fini : relire et passer la carte en « Fait ».",
+        goTo: "kanban",
+        fingerprint: review.map((t) => t.id).sort().join(","),
+      });
+    }
+  }
+
+  return out;
+}
+
 function Kpi({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
     <div className={`${card} p-4`}>
@@ -280,7 +455,7 @@ function AlertRow({
         <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{a.domain}</span>
         <p className="text-sm font-bold text-slate-900 mt-1">{a.title}</p>
         {a.detail && (
-          <p className="text-[12px] font-semibold text-slate-700 mt-1.5 tabular-nums">{a.detail}</p>
+          <p className="text-[12px] font-semibold text-slate-700 mt-1.5 tabular-nums whitespace-pre-line">{a.detail}</p>
         )}
         <p className="text-[12px] text-slate-500 mt-1 leading-relaxed">{a.action}</p>
       </div>
@@ -319,6 +494,21 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
   };
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string[]>([]);
+  const [work, setWork] = useState<WorkSources>({ articles: null, keywords: null, posts: null, tasks: null, creas: null, meta: null });
+
+  // Contenu et travail : lus en direct dans Firestore, comme dans leurs onglets.
+  useEffect(() => {
+    const set = <K extends keyof WorkSources>(k: K) => (v: WorkSources[K]) => setWork((w) => ({ ...w, [k]: v }));
+    const quiet = () => { /* une source muette n'empêche pas les autres */ };
+    const unsubs = [
+      subscribeToArticles(set("articles"), quiet),
+      subscribeToSeoKeywords(set("keywords"), quiet),
+      subscribeToPosts(set("posts"), quiet),
+      subscribeToTasks(set("tasks"), quiet),
+      subscribeToCreatives(set("creas"), quiet),
+    ];
+    return () => unsubs.forEach((u) => u());
+  }, []);
 
   /**
    * Chaque source est chargée indépendamment : si l'une tombe, le cockpit
@@ -332,18 +522,20 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
   const apply = useCallback((
     results: PromiseSettledResult<unknown>[],
   ) => {
-    const [s, h, pr] = results;
+    const [s, h, pr, m] = results;
     const failed: string[] = [];
     if (s.status === "fulfilled") setStats(s.value as AppStats); else failed.push("Statistiques");
     if (h.status === "fulfilled") setHealth(h.value as HealthReport); else failed.push("Santé");
     // PostHog complète l'alerte « aucune vente » ; son absence ne mérite pas d'avertissement.
     if (pr.status === "fulfilled") setProduit(pr.value as ProduitReport);
+    // Meta sert aux alertes pubs ; sans jeton, l'onglet Ads le dit déjà.
+    if (m.status === "fulfilled") setWork((w) => ({ ...w, meta: m.value as MetaAdsReport }));
     setErrors(failed);
     setLoading(false);
   }, []);
 
   const fetchAll = () => Promise.allSettled([
-    fetchAppStats(), fetchHealthReport(7), fetchProduitReport(30),
+    fetchAppStats(), fetchHealthReport(7), fetchProduitReport(30), getMetaAds("7"),
   ]);
 
   /** Rafraîchissement manuel : déclenché par un geste, pas par un rendu. */
@@ -362,7 +554,12 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
     return () => { cancelled = true; };
   }, [apply]);
 
-  const board = useMemo(() => buildAlerts(stats, health, produit), [stats, health, produit]);
+  const board = useMemo(() => {
+    const b = buildAlerts(stats, health, produit);
+    const active = [...b.active, ...buildWorkAlerts(work)]
+      .sort((x, y) => SEVERITY_RANK[x.severity] - SEVERITY_RANK[y.severity] || DOMAIN_RANK[x.domain] - DOMAIN_RANK[y.domain]);
+    return { ...b, active };
+  }, [stats, health, produit, work]);
   const alerts = board.active.filter((a) => dismissed[a.id] !== a.fingerprint);
   const dismissedAlerts = board.active.filter((a) => dismissed[a.id] === a.fingerprint);
   const blocking = alerts.filter((a) => a.severity === "down").length;
@@ -387,7 +584,7 @@ const CockpitTab: React.FC<{ onNavigate?: (tab: TabId) => void }> = ({ onNavigat
             <p className="text-[12px] text-slate-500 mt-0.5">
               {errors.length > 0
                 ? `Sources indisponibles : ${errors.join(", ")}. Le reste est à jour.`
-                : "Santé, produit, marketing et échéances, recoupés."}
+                : "Santé, produit, marketing, contenu et tâches, recoupés."}
             </p>
           </div>
         </div>
