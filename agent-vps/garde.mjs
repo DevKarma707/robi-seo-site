@@ -13,6 +13,7 @@ if (/\/etc\/robi\.env|bot-state\/|\.ssh\//.test(cmd + ' ' + fichier)) refuse('In
 if (!cmd) process.exit(0);
 
 const REGLES = [
+  [/ROBI_EXECUTANT|agent\.ts['"]?\s+executer/, 'Un mail ou un post ne part que par le bouton ✅ de Ralph dans Telegram : prépare-le (mail-preparer, post-programmer).'],
   [/\bgh\s+pr\s+merge\b|\bgh\s+api\b|\bgh\s+auth\b|\bgh\s+repo\s+(delete|edit)\b|\bgh\s+secret\b|\bgh\s+workflow\s+run\b/, 'Fusionner ou réglages GitHub : jamais. Ouvre la PR, Ralph met en ligne par le bouton du bot.'],
   [/\bgit\s+push\b[^;&|\n]*(\s(-f|--force\S*)\b|\s\+|\s(origin\s+)?(\S+:)?(refs\/heads\/)?main\b|HEAD:main)/, 'Pousser sur main ou en force : jamais. Pousse une branche agent/… et ouvre une PR.'],
   [/\bgit\s+stash\b/, 'git stash interdit (un autre agent peut travailler dans le dossier).'],

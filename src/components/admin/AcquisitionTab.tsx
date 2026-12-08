@@ -7,12 +7,12 @@ import {
  BookOpen, Zap, BarChart3 } from "lucide-react";
 import {
   subscribeToProspects, subscribeToUnsubscribes, updateProspect, deleteProspect,
-  advanceProspect, angleStats, clearDrafts, DELIVERY_META, importProspectsFromJson, makeUnsubToken, resolveTemplate,
+  advanceProspect, angleStats, clearDrafts, DELIVERY_META, envoyerMailProspect, importProspectsFromJson, resolveTemplate,
   renderTemplate, stepOf, relativeDay, todayStr, statusLabel, sequenceFor,
   SEGMENT_META, SEGMENTS, STATUS_META, PIPELINE,
   type Prospect, type ProspectSegment, type ProspectStatus,
 } from "@/lib/prospects";
-import { checkReplies, fetchOutreachStatus, sendOutreachEmail, type OutreachStatus } from "@/lib/adminApi";
+import { checkReplies, fetchOutreachStatus, type OutreachStatus } from "@/lib/adminApi";
 import { addInfluencer, suggestPromoCode } from "@/lib/influencers";
 import { ACCENT, ACCENT_INK, btnGhost, btnPill, btnPrimary, card, input, select } from "./ui";
 import { toast } from "./toast";
@@ -187,32 +187,11 @@ const AcquisitionTab: React.FC = () => {
 
     setBusy(true);
     try {
-      // Le jeton est émis une seule fois et ne change jamais : il figure dans
-      // les emails déjà partis.
-      const unsubToken = selected.unsubToken || makeUnsubToken();
-      if (!selected.unsubToken) await updateProspect(selected.id, { unsubToken }, selected);
-
-      await sendOutreachEmail({
-        to: selected.email,
-        subject: message.subject,
-        text: message.body,
-        unsubToken,
-      });
-
-      await updateProspect(selected.id, {
-        lastEmailAt: new Date().toISOString(),
-        // « sent » = accepté par Brevo. Le webhook Brevo affine ensuite :
-        // livré, ouvert, rebond, spam.
-        delivery: { status: "sent", at: new Date().toISOString() },
-      }, selected);
       // L'angle envoyé est tracé sur la touche : c'est ce qui permet de savoir,
       // plus tard, lequel obtient des réponses. Les brouillons consommés sont
       // effacés pour que la prochaine étape reparte sur un texte neuf.
       const angle = message.draft ? ` · angle:${message.draft.angle} (${message.draft.key})` : "";
-      await advanceProspect(selected, `Envoyé : ${message.step.label}${angle}`, {
-        subject: message.subject,
-        body: message.body,
-      });
+      await envoyerMailProspect(selected, { subject: message.subject, body: message.body }, `Envoyé : ${message.step.label}${angle}`);
       if (message.draft) await clearDrafts(selected.id);
       if (selected.edits && Object.keys(selected.edits).length) await updateProspect(selected.id, { edits: {} }, selected);
       setEdit(null);

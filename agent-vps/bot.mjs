@@ -12,6 +12,7 @@ const API = `https://api.telegram.org/bot${TOKEN}`;
 const HOME = '/home/robi';
 const WEB = `${HOME}/ROBI_WEB`;
 const ETAT = `${HOME}/bot-state`;
+const ATTENTE = process.env.ROBI_ATTENTE || `${HOME}/agent/attente`;
 const AGENT = `${HOME}/agent`;
 fs.mkdirSync(ETAT, { recursive: true });
 
@@ -85,9 +86,31 @@ const traiter = async (texte) => {
   } finally { occupe = false; }
 };
 
+// ——— Ce qui attend le oui de Ralph (mails, posts) : préparé par Claude, exécuté ici sur ✅ ———
+const veillerAttente = async () => {
+  const montres = lire('attente-montree.json', []);
+  let fichiers = [];
+  try { fichiers = fs.readdirSync(ATTENTE).filter((f) => /^[0-9a-f]{8}\.json$/.test(f)); } catch { return; }
+  for (const f of fichiers) {
+    const id = f.slice(0, 8);
+    if (montres.includes(id)) continue;
+    let a; try { a = JSON.parse(fs.readFileSync(`${ATTENTE}/${f}`, 'utf8')); } catch { continue; }
+    const apercu = a.type === 'mail' ? `✉️ Mail prêt\n${a.resume}\n\n${a.texte}` : `📣 Post à programmer\n${a.resume}`;
+    await envoyer(apercu, [[{ text: a.type === 'mail' ? '✅ Envoyer' : '✅ Programmer', callback_data: `go:${id}` }, { text: '❌ Annuler', callback_data: `stop:${id}` }]]);
+    montres.push(id);
+    ecrire('attente-montree.json', montres.slice(-300));
+  }
+};
+const executerAttente = async (id) => {
+  const r = await new Promise((ok) => execFile('npx', ['tsx', 'scripts/agent.ts', 'executer', id], { cwd: WEB, env: { ...envOutils(), ROBI_EXECUTANT: 'bot' }, timeout: 180_000 },
+    (err, out, errout) => ok(err ? `❌ ${(errout || err.message).replace(/^✖ /, '').slice(0, 400)}` : `✅ ${out.trim()}`)));
+  return envoyer(r);
+};
+
 // ——— Commandes ———
 const AIDE = [
-  "Je suis l'agent Robi. Écris-moi ce que tu veux : je regarde l'app, le site, l'admin ; pour un bug, je prépare la correction et Claude Code la relit avant la mise en ligne.",
+  "Je suis l'agent Robi. Demande-moi tes résultats, des prospects, des mails ou des relances, programmer les posts, ou un bug à corriger. Rien ne part chez quelqu'un sans ton ✅.",
+  '/resultats : Google, pubs, inscrits, santé de l\'app',
   '/sante : les erreurs de l\'onglet Santé, avec un bouton pour les faire corriger',
   '/agent : lancer maintenant le passage du matin (blog, santé, une carte du kanban)',
   '/nouveau : repartir d\'une conversation vide',
@@ -104,6 +127,7 @@ const commande = async (c) => {
     return envoyer(rien ? '✅ Santé : aucune erreur nouvelle sur 7 jours.' : lignes.join('\n'),
       rien || r.err ? null : [[{ text: '🛠 Les faire corriger maintenant', callback_data: 'sante:corriger' }]]);
   }
+  if (c === '/resultats') return traiter('Fais-moi le point des résultats de Robi sur 7 jours (npx tsx scripts/agent.ts resultats 7) : Google, pubs Meta, inscrits et usage de l\'app, santé. Court, les chiffres qui comptent, ce qui monte ou baisse, et une action à faire.');
   if (c === '/agent') {
     spawn('/bin/bash', [`${AGENT}/run.sh`], { cwd: HOME, env: envOutils(), detached: true, stdio: 'ignore' }).unref();
     return envoyer('C\'est parti. Je t\'écris quand le passage est fini (souvent 10 à 30 min).');
@@ -114,6 +138,8 @@ const commande = async (c) => {
 const bouton = async (q) => {
   await tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
   const [quoi, cle, n] = String(q.data || '').split(':');
+  if (quoi === 'go' && /^[0-9a-f]{8}$/.test(cle)) return executerAttente(cle);
+  if (quoi === 'stop' && /^[0-9a-f]{8}$/.test(cle)) { fs.rmSync(`${ATTENTE}/${cle}.json`, { force: true }); return envoyer('Annulé, rien n\'est parti.'); }
   if (quoi === 'sante') {
     const r = await cmd('npx', ['tsx', 'scripts/sante.ts']);
     await envoyer(r.err ? `Le relevé a échoué : ${r.out.slice(-300)}` : 'Cartes créées dans le kanban. Je lance la correction.');
@@ -123,11 +149,14 @@ const bouton = async (q) => {
 
 // ——— Boucle ———
 await tg('setMyCommands', { commands: [
+  { command: 'resultats', description: 'Google, pubs, inscrits, santé' },
   { command: 'sante', description: 'Erreurs de l\'onglet Santé' },
   { command: 'agent', description: 'Lancer le passage du matin' },
   { command: 'nouveau', description: 'Nouvelle conversation' },
   { command: 'aide', description: 'Ce que je sais faire' },
 ] }).catch((e) => console.error(e.message));
+
+setInterval(() => veillerAttente().catch((e) => console.error('attente', e.message)), 10_000);
 
 let offset = lire('offset.json', 0);
 for (;;) {
