@@ -1,0 +1,22 @@
+[Unit]
+Description=ROBI - bot Telegram de l'agent Robi (@robiagentai_bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=robi
+WorkingDirectory=/home/robi
+EnvironmentFile=/etc/robi.env
+Environment=HOME=/home/robi
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/node /home/robi/agent/bot.mjs
+Restart=always
+RestartSec=10
+KillMode=mixed
+TimeoutStopSec=20
+NoNewPrivileges=true
+MemoryMax=3G
+CPUQuota=150%
+
+[Install]
+WantedBy=multi-user.target

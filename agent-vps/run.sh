@@ -8,12 +8,13 @@ D=/home/robi/agent; LOG=$D/log.txt; WEB=/home/robi/ROBI_WEB
 set -a; . /etc/robi.env; set +a
 export PATH=/usr/local/bin:/usr/bin:/bin HOME=/home/robi
 exec 9>"$D/lock"; flock -n 9 || exit 0
+DEBUT=$(date '+%F %H:%M:%S'); echo "=== $DEBUT DÉBUT ===" >> "$LOG"
 cd "$WEB" || exit 1
 git pull -q --ff-only origin main >> "$LOG" 2>&1 && npm ci --no-audit --no-fund -s >> "$LOG" 2>&1
 NOGO=("Bash(git push origin main*)" "Bash(git push -f*)" "Bash(git push --force*)" "Bash(git push origin HEAD:main*)"
       "Bash(gh pr merge*)" "Bash(vercel*)" "Bash(npx vercel*)" "Bash(firebase deploy*)" "Bash(npx firebase*)"
       "Bash(git stash*)" "Bash(rm -rf*)" "Bash(curl*)" "Bash(wget*)")
-lancer() { timeout 45m claude -p "$(cat "$1")" --permission-mode acceptEdits \
+lancer() { env -u ROBI_BOT_TOKEN timeout 45m claude -p "$(cat "$1")" --permission-mode acceptEdits \
   --allowedTools Bash Read Write Edit Skill Glob Grep --disallowedTools "${NOGO[@]}"; }
 
 if [[ ! -f $D/last ]] || (( $(date +%s) - $(stat -c %Y "$D/last") >= 44*3600 )); then
@@ -34,4 +35,12 @@ cd "$WEB"
 echo "=== $(date '+%F %H:%M') KANBAN ===" >> "$LOG"
 lancer "$D/prompt-kanban.md" >> "$LOG" 2>&1
 cd "$WEB" && git checkout -q main 2>/dev/null; cd /home/robi/ROBI_APP && git checkout -q main 2>/dev/null
+# Compte rendu sur Telegram (bot @robiagentai_bot), tiré du journal de ce passage.
+if [[ -n "${ROBI_BOT_TOKEN:-}" && -n "${ROBI_RALPH_ID:-}" ]]; then
+  R=$(sed -n "/=== $DEBUT/,\$p" "$LOG" | grep -E "^(BLOG OK|BLOG ÉCHEC|Santé :|\+ Santé|CARTE :)" | sed 's/ \[s:[0-9a-f]*\]//')
+  curl -s -m 20 "https://api.telegram.org/bot$ROBI_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$ROBI_RALPH_ID" \
+    --data-urlencode "text=Passage de l'agent Robi :
+${R:-rien à signaler}
+(/prs pour mettre en ligne)" >/dev/null
+fi
 exit 0
