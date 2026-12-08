@@ -32,11 +32,14 @@ export interface LaunchConfig {
   nurture?: { enabled: boolean; since: string | null };
 }
 
+// Hors navigateur (scripts/agent.ts, agent Robi du VPS), les routes de l'admin sont appelées sur le site en ligne.
+const ADMIN_BASE = typeof window === "undefined" ? process.env.ROBI_SITE_URL || "https://robi-app.com" : "";
+
 const authedFetch = async (url: string, init?: RequestInit) => {
   const user = auth?.currentUser;
   if (!user) throw new Error("Non connecté.");
   const token = await user.getIdToken();
-  const res = await fetch(url, {
+  const res = await fetch(`${ADMIN_BASE}${url}`, {
     ...init,
     headers: {
       ...(init?.headers || {}),

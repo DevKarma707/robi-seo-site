@@ -6,9 +6,10 @@
 // account from the one that delivers customers' invoices — see that route.
 import {
   collection, addDoc, updateDoc, deleteDoc, doc, getDocs, query, orderBy,
-  onSnapshot, serverTimestamp, Timestamp, deleteField,
+  onSnapshot, serverTimestamp, Timestamp, deleteField, where,
 } from "firebase/firestore";
 import { db } from "./firebase";
+import { sendOutreachEmail } from "./adminApi";
 
 // ─── Model ────────────────────────────────────────────────────────────
 export type ProspectSegment =
@@ -592,6 +593,28 @@ export const advanceProspect = async (
     nextActionDate: cur.delay > 0 ? addDays(todayStr(), cur.delay) : undefined,
     nextActionLabel: cur.delay > 0 ? seq[nextIndex].label : undefined,
   }, p);
+};
+
+/**
+ * Envoie un mail de prospection et l'inscrit sur la fiche : jeton de désinscription
+ * (émis une seule fois), envoi, état « sent », étape suivante de la séquence.
+ * Même chemin pour le bouton de l'onglet Acquisition et pour l'agent Robi.
+ */
+export const envoyerMailProspect = async (p: Prospect, mail: { subject: string; body: string }, note: string) => {
+  if (!p.id || !p.email) throw new Error("Prospect sans email.");
+  if (p.unsubToken) {
+    const desinscrits = await getDocs(query(collection(db, "unsubscribes"), where("token", "==", p.unsubToken)));
+    if (!desinscrits.empty) throw new Error("Ce contact s'est désinscrit.");
+  }
+  const unsubToken = p.unsubToken || makeUnsubToken();
+  if (!p.unsubToken) await updateProspect(p.id, { unsubToken }, p);
+  await sendOutreachEmail({ to: p.email, subject: mail.subject, text: mail.body, unsubToken });
+  await updateProspect(p.id, {
+    lastEmailAt: new Date().toISOString(),
+    // « sent » = accepté par Brevo. Le webhook Brevo affine ensuite : livré, ouvert, rebond, spam.
+    delivery: { status: "sent", at: new Date().toISOString() },
+  }, p);
+  await advanceProspect(p, note, mail);
 };
 
 /**

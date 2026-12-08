@@ -35,12 +35,16 @@ cd "$WEB"
 echo "=== $(date '+%F %H:%M') KANBAN ===" >> "$LOG"
 lancer "$D/prompt-kanban.md" >> "$LOG" 2>&1
 cd "$WEB" && git checkout -q main 2>/dev/null; cd /home/robi/ROBI_APP && git checkout -q main 2>/dev/null
+# Point du matin (résultats), envoyé avec le compte rendu.
+POINT=$(cd "$WEB" && lancer "$D/prompt-resultats.md" 2>>"$LOG" | tail -c 3000)
+echo "=== $(date '+%F %H:%M') POINT ===" >> "$LOG"; echo "$POINT" >> "$LOG"
 # Compte rendu sur Telegram (bot @robiagentai_bot), tiré du journal de ce passage.
 if [[ -n "${ROBI_BOT_TOKEN:-}" && -n "${ROBI_RALPH_ID:-}" ]]; then
   R=$(sed -n "/=== $DEBUT/,\$p" "$LOG" | grep -E "^(BLOG OK|BLOG ÉCHEC|Santé :|\+ Santé|CARTE :)" | sed 's/ \[s:[0-9a-f]*\]//')
   curl -s -m 20 "https://api.telegram.org/bot$ROBI_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$ROBI_RALPH_ID" \
-    --data-urlencode "text=Passage de l'agent Robi :
-${R:-rien à signaler}
-(/prs pour mettre en ligne)" >/dev/null
+    --data-urlencode "text=☀️ Point du matin
+${POINT:-point indisponible}
+
+Passage de l'agent : ${R:-rien à signaler}" >/dev/null
 fi
 exit 0
