@@ -1,6 +1,6 @@
 // Bot Telegram de l'agent Robi (@robiagentai_bot), service robi-bot, compte robi du VPS.
 // Ralph seul (ROBI_RALPH_ID). Un message = Claude qui travaille dans ROBI_WEB / ROBI_APP (même session tant qu'on ne fait pas /nouveau).
-// Claude ouvre des PR ; seul ce code fusionne, sur le bouton « Mettre en ligne » de Ralph (deux appuis).
+// Pour le code : l'agent prépare une branche et un lien de PR ; la relecture et la mise en ligne se font avec Claude Code sur le Mac.
 import { spawn, execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
@@ -13,7 +13,6 @@ const HOME = '/home/robi';
 const WEB = `${HOME}/ROBI_WEB`;
 const ETAT = `${HOME}/bot-state`;
 const AGENT = `${HOME}/agent`;
-const DEPOTS = { web: 'DevKarma707/robi-seo-site', app: 'DevKarma707/ROBI_AI' };
 fs.mkdirSync(ETAT, { recursive: true });
 
 const lire = (f, d) => { try { return JSON.parse(fs.readFileSync(`${ETAT}/${f}`, 'utf8')); } catch { return d; } };
@@ -42,34 +41,6 @@ const envOutils = () => { const e = { ...process.env, HOME, KANBAN_AGENT: 'agent
 const cmd = (bin, args, cwd = WEB, ms = 300_000) => new Promise((ok) => {
   execFile(bin, args, { cwd, env: envOutils(), timeout: ms, maxBuffer: 16 << 20 }, (err, out, errout) => ok({ err, out: `${out || ''}${err ? `\n${errout || err.message}` : ''}`.trim() }));
 });
-
-// ——— PR : liste et mise en ligne ———
-const prsOuvertes = async () => {
-  const liste = [];
-  for (const [cle, depot] of Object.entries(DEPOTS)) {
-    const r = await cmd('gh', ['pr', 'list', '-R', depot, '--state', 'open', '--json', 'number,title,url,isDraft,mergeable']);
-    if (r.err) throw new Error(`GitHub (${cle}) : ${r.out.slice(0, 200)}`);
-    for (const p of JSON.parse(r.out || '[]')) liste.push({ cle, ...p });
-  }
-  return liste;
-};
-const boutonsPR = (prs) => prs.map((p) => [{ text: `🚀 Mettre en ligne : ${p.cle === 'app' ? 'app' : 'site'} #${p.number}`, callback_data: `mel:${p.cle}:${p.number}` }]);
-const PR_RE = /https:\/\/github\.com\/DevKarma707\/(robi-seo-site|ROBI_AI)\/pull\/(\d+)/g;
-const prsDansTexte = (t) => [...new Map([...String(t).matchAll(PR_RE)].map((m) => [m[0], { cle: m[1] === 'ROBI_AI' ? 'app' : 'web', number: m[2] }])).values()];
-
-const mettreEnLigne = async (cle, n) => {
-  const depot = DEPOTS[cle];
-  const v = await cmd('gh', ['pr', 'view', n, '-R', depot, '--json', 'state,mergeable,title,statusCheckRollup']);
-  if (v.err) return `Je n'arrive pas à lire la PR #${n} : ${v.out.slice(0, 200)}`;
-  const pr = JSON.parse(v.out);
-  if (pr.state !== 'OPEN') return `La PR #${n} n'est plus ouverte (${pr.state}).`;
-  if (pr.mergeable === 'CONFLICTING') return `La PR #${n} est en conflit avec la version en ligne : demande-moi de la remettre à jour.`;
-  const rouges = (pr.statusCheckRollup || []).filter((c) => ['FAILURE', 'ERROR', 'TIMED_OUT'].includes(c.conclusion || c.state));
-  if (rouges.length) return `La PR #${n} a des vérifications en échec (${rouges.map((c) => c.name || c.context).join(', ')}) : je ne la mets pas en ligne.`;
-  const m = await cmd('gh', ['pr', 'merge', n, '-R', depot, '--squash', '--delete-branch']);
-  if (m.err) return `La mise en ligne de #${n} a échoué : ${m.out.slice(0, 300)}`;
-  return `✅ « ${pr.title} » est fusionnée. ${cle === 'app' ? "L'app se remet en ligne d'elle-même (quelques minutes)." : 'Le site se remet en ligne en 1 à 2 minutes.'}`;
-};
 
 // ——— Claude ———
 let occupe = false;
@@ -109,18 +80,15 @@ const traiter = async (texte) => {
   occupe = true;
   try {
     while (file.length) {
-      const reponse = await parlerAClaude(file.shift());
-      const prs = prsDansTexte(reponse);
-      await envoyer(reponse, prs.length ? boutonsPR(prs) : null);
+      await envoyer(await parlerAClaude(file.shift()));
     }
   } finally { occupe = false; }
 };
 
 // ——— Commandes ———
 const AIDE = [
-  "Je suis l'agent Robi. Écris-moi ce que tu veux : je regarde l'app, le site, l'admin, je corrige et j'ouvre une PR.",
+  "Je suis l'agent Robi. Écris-moi ce que tu veux : je regarde l'app, le site, l'admin ; pour un bug, je prépare la correction et Claude Code la relit avant la mise en ligne.",
   '/sante : les erreurs de l\'onglet Santé, avec un bouton pour les faire corriger',
-  '/prs : ce qui attend d\'être mis en ligne',
   '/agent : lancer maintenant le passage du matin (blog, santé, une carte du kanban)',
   '/nouveau : repartir d\'une conversation vide',
 ].join('\n');
@@ -136,11 +104,6 @@ const commande = async (c) => {
     return envoyer(rien ? '✅ Santé : aucune erreur nouvelle sur 7 jours.' : lignes.join('\n'),
       rien || r.err ? null : [[{ text: '🛠 Les faire corriger maintenant', callback_data: 'sante:corriger' }]]);
   }
-  if (c === '/prs') {
-    const prs = await prsOuvertes();
-    if (!prs.length) return envoyer('Rien n\'attend d\'être mis en ligne.');
-    return envoyer(prs.map((p) => `• ${p.cle === 'app' ? 'App' : 'Site'} #${p.number} : ${p.title}\n  ${p.url}`).join('\n'), boutonsPR(prs));
-  }
   if (c === '/agent') {
     spawn('/bin/bash', [`${AGENT}/run.sh`], { cwd: HOME, env: envOutils(), detached: true, stdio: 'ignore' }).unref();
     return envoyer('C\'est parti. Je t\'écris quand le passage est fini (souvent 10 à 30 min).');
@@ -151,12 +114,6 @@ const commande = async (c) => {
 const bouton = async (q) => {
   await tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
   const [quoi, cle, n] = String(q.data || '').split(':');
-  if (quoi === 'mel') {
-    return envoyer(`Mettre en ligne la PR #${n} (${cle === 'app' ? 'app, pour tes clients' : 'site'}) ? Je vérifie qu'elle est prête avant.`,
-      [[{ text: '✅ Oui, en ligne', callback_data: `ok:${cle}:${n}` }, { text: '❌ Non', callback_data: 'non' }]]);
-  }
-  if (quoi === 'ok' && DEPOTS[cle] && /^\d+$/.test(n)) return envoyer(await mettreEnLigne(cle, n));
-  if (quoi === 'non') return envoyer('Ok, rien n\'est mis en ligne.');
   if (quoi === 'sante') {
     const r = await cmd('npx', ['tsx', 'scripts/sante.ts']);
     await envoyer(r.err ? `Le relevé a échoué : ${r.out.slice(-300)}` : 'Cartes créées dans le kanban. Je lance la correction.');
@@ -167,7 +124,6 @@ const bouton = async (q) => {
 // ——— Boucle ———
 await tg('setMyCommands', { commands: [
   { command: 'sante', description: 'Erreurs de l\'onglet Santé' },
-  { command: 'prs', description: 'Ce qui attend d\'être mis en ligne' },
   { command: 'agent', description: 'Lancer le passage du matin' },
   { command: 'nouveau', description: 'Nouvelle conversation' },
   { command: 'aide', description: 'Ce que je sais faire' },
