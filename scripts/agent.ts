@@ -68,7 +68,8 @@ const lireAttente = (): Attente[] =>
   fs.existsSync(ATTENTE)
     ? fs.readdirSync(ATTENTE).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(ATTENTE, f), "utf8")))
     : [];
-const poserAttente = (a: Omit<Attente, "id" | "cree">) => {
+type Nouvelle<T> = T extends unknown ? Omit<T, "id" | "cree"> : never;
+const poserAttente = (a: Nouvelle<Attente>) => {
   fs.mkdirSync(ATTENTE, { recursive: true });
   const id = randomUUID().slice(0, 8);
   fs.writeFileSync(path.join(ATTENTE, `${id}.json`), JSON.stringify({ id, cree: new Date().toISOString(), ...a }, null, 1));
@@ -104,7 +105,7 @@ const main = async () => {
     case "prospects": {
       const { db, fs: f } = await connecter();
       const snap = await f.getDocs(f.collection(db, "prospects"));
-      const rows = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Record<string, unknown>) }))
+      const rows = snap.docs.map((d): Record<string, unknown> => ({ id: d.id, ...d.data() }))
         .filter((p) => !a1 || p.status === a1)
         .map(({ id, company, contactName, email, website, city, segment, status, seqStep, nextActionDate, nextActionLabel, chosenDraft, drafts, touches }) =>
           ({ id, company, contactName, email, website, city, segment, status, seqStep, nextActionDate, nextActionLabel, chosenDraft,
@@ -121,7 +122,7 @@ const main = async () => {
     case "posts": {
       const { db, fs: f } = await connecter();
       const snap = await f.getDocs(f.collection(db, "socialPosts"));
-      return sortir(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Record<string, unknown>) }))
+      return sortir(snap.docs.map((d): Record<string, unknown> => ({ id: d.id, ...d.data() }))
         .filter((p) => !a1 || p.status === a1)
         .map(({ id, date, channel, market, type, status, caption, visual, image, imageUrl }) =>
           ({ id, date, channel, market, type, status, caption: String(caption || "").slice(0, 300), visuel: !!(visual || image || imageUrl) })));
