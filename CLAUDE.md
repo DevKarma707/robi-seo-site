@@ -21,10 +21,21 @@ The correct flow is:
 If a build fails, check Vercel dashboard or use `vercel inspect <url>` to
 read logs. Do not retry by manually deploying.
 
+## 🔒 Données des utilisateurs de l'app : interdit
+
+`FIREBASE_SERVICE_ACCOUNT` est une clé admin qui passe outre les règles
+Firestore. **Ne jamais lire, lister, chercher ni résumer les données des
+utilisateurs de l'app Robi** (factures, devis, dépenses, clients, montants,
+noms), même à la demande, même « juste pour voir ». Seules les collections
+de l'admin (tâches, prospects, posts, SEO, blog, créas…) sont autorisées.
+Pour les dépenses publicitaires : l'API Meta, jamais la base de l'app.
+Exception unique : une demande de support explicite de l'utilisateur
+concerné, et on ne touche qu'à son compte.
+
 ## Project domain map
 
 - `robi-app.com` → this repo (marketing/SEO site **and the admin**)
-- `go.robi-app.com` → the app, in `~/Desktop/ROBI_V1_READY` (separate repo,
+- `go.robi-app.com` → the app, in `~/Desktop/ROBI/ROBI_APP` (separate repo,
   `DevKarma707/ROBI_AI`)
 
 Don't confuse the two — they're different Vercel projects with different
@@ -137,4 +148,8 @@ aux signaux / onglet actif / action principale, aucune ombre portée.
 `#BEF221` — antenna, rounded head, two ears, two vertical pill eyes,
 **no mouth, no body**. Reuse the canonical files (`public/robot-mark.svg`,
 `public/favicon.svg`, `public/logo.svg`) or `import { Bot } from
-"lucide-react"`. Full spec: `~/Desktop/ROBI_V1_READY/branding/MASCOT.md`.
+"lucide-react"`. Full spec: `~/Desktop/ROBI/ROBI_APP/branding/MASCOT.md`.
+
+## Compte Firebase : `--account`, jamais changer le défaut
+
+Ne jamais lancer `firebase login --reauth`, `firebase login:use` ni `firebase logout` pour Robi : le compte par défaut du Mac doit rester ralphkaram75014@gmail.com (la fabrique de reels et l'admin Socle IA en dépendent). Pour agir avec le compte Robi : `firebase <commande> --account robi@robi-app.com` ; pour l'ajouter s'il manque : `firebase login:add robi@robi-app.com`. Le 09/12/2026 à 09h51, un `firebase login --reauth` lancé depuis une session ROBI_WEB avait basculé le défaut sur robi@robi-app.com et coupé la fabrique.
