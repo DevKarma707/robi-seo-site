@@ -68,7 +68,7 @@ const content: Record<Lang, {
   fr: {
     metaTitle: "Facture AI gratuite : crée tes factures en parlant | Robi",
     metaDescription:
-      "Facture IA gratuite : dis ta prestation, l'IA crée la facture ou le devis Factur-X en 30 secondes. 4 documents gratuits par mois, sans carte bancaire.",
+      "Facture IA gratuite : dis ta prestation, l'IA crée la facture ou le devis Factur-X en 30 secondes. Factures et devis illimités, sans engagement.",
     keywords: [
       "facture ia",
       "facture ai",
@@ -88,7 +88,7 @@ const content: Record<Lang, {
     stats: [
       { value: "30 s", label: "Pour créer une facture en parlant" },
       { value: "EN 16931", label: "Factur-X natif" },
-      { value: "0 €", label: "Pour commencer, sans carte" },
+      { value: "∞", label: "Factures et devis, sans engagement" },
     ],
     definition: {
       title: "Qu'est-ce qu'une facture IA (ou facture AI) ?",
@@ -139,7 +139,7 @@ const content: Record<Lang, {
       title: "Ce qu'on peut vérifier",
       items: [
         { title: "Factur-X contrôlé", description: "Nos fichiers Factur-X passent veraPDF (PDF/A-3) et le schematron officiel de la norme EN 16931." },
-        { title: "Gratuit pour commencer", description: "Un compte gratuit, sans carte bancaire : jugez sur une vraie facture avant de choisir une offre." },
+        { title: "Essayez sans compte", description: "La démo en haut de page crée une vraie facture depuis votre phrase, dans le navigateur, sans inscription." },
         { title: "Hébergé en Europe", description: "Vos données sont stockées dans des centres de données européens." },
         { title: "Sans engagement", description: "L'offre mensuelle est sans engagement : vous arrêtez quand vous voulez." },
       ],
@@ -241,7 +241,7 @@ const content: Record<Lang, {
       {
         question: "Combien coûte un logiciel de facture IA ?",
         answer:
-          "Robi est gratuit pour 4 factures ou devis par mois. Ensuite, en France : 14 €/mois sans engagement, 89 €/an ou 149 € pour 2 ans.",
+          "En France : 14 €/mois sans engagement, 89 €/an ou 149 € pour 2 ans.",
       },
       {
         question: "La facture IA est-elle compatible avec la facturation électronique obligatoire ?",
@@ -251,7 +251,7 @@ const content: Record<Lang, {
       {
         question: "Existe-t-il un générateur de facture IA gratuit ?",
         answer:
-          "Oui : Robi est gratuit pour 4 factures ou devis par mois, sans carte bancaire. Vous avez le générateur de facture IA complet — voix ou texte, numérotation conforme, TVA, lien de paiement — pour juger sur une vraie facture avant de choisir une offre.",
+          "Oui : la démo en haut de cette page crée une facture depuis votre phrase, gratuitement et sans compte. Pour l'enregistrer, l'envoyer et la suivre, Robi fonctionne avec un abonnement sans engagement (voix ou texte, numérotation conforme, TVA, lien de paiement).",
       },
       {
         question: "L'IA peut-elle créer une facture à partir d'une phrase écrite ?",
@@ -268,7 +268,7 @@ const content: Record<Lang, {
   en: {
     metaTitle: "Free AI Invoice Generator: Type or Say It | Robi AI",
     metaDescription:
-      "Free AI invoice generator: describe the job and get a numbered invoice with tax in seconds. Try it below, no sign-up. 4 free invoices a month, no card.",
+      "Free AI invoice generator: describe the job and get a numbered invoice with tax in seconds. Try it below, no sign-up.",
     keywords: [
       "ai invoice",
       "invoice ai",
@@ -289,7 +289,7 @@ const content: Record<Lang, {
     stats: [
       { value: "30s", label: "To create an invoice by voice" },
       { value: "EN 16931", label: "E-invoice format built in" },
-      { value: "£0", label: "To start, no card needed" },
+      { value: "∞", label: "Invoices and quotes, no commitment" },
     ],
     definition: {
       title: "What is an AI invoice?",
@@ -341,7 +341,7 @@ const content: Record<Lang, {
       title: "What you can check",
       items: [
         { title: "E-invoices validated", description: "Our Factur-X files pass veraPDF (PDF/A-3) and the official EN 16931 schematron — the European e-invoicing standard." },
-        { title: "Free to start", description: "A free account with no card: judge it on a real invoice before choosing a plan." },
+        { title: "Try it without an account", description: "The demo at the top of the page builds a real invoice from your sentence, in your browser, with no sign-up." },
         { title: "Hosted in Europe", description: "Your data is stored in European data centres." },
         { title: "No commitment", description: "The monthly plan has no commitment: stop whenever you want." },
       ],
@@ -465,7 +465,7 @@ const content: Record<Lang, {
       {
         question: "Is there a free AI invoice generator?",
         answer:
-          "Yes: Robi is free for 4 invoices or quotes a month, with no credit card. You get the full AI invoice generator — voice or text prompt, compliant numbering, VAT and a payment link — so you can judge it on a real invoice before choosing a plan.",
+          "Yes: the demo at the top of this page builds an invoice from your sentence, free and with no account. To save, send and track it, Robi works with a no-commitment subscription — voice or text prompt, compliant numbering, VAT and a payment link — so you can judge it on a real invoice before choosing a plan.",
       },
       {
         question: "Can AI generate an invoice from a text prompt?",
@@ -475,7 +475,7 @@ const content: Record<Lang, {
       {
         question: "How much does AI invoicing software cost?",
         answer:
-          "Robi is free for 4 invoices or quotes a month. In the UK, paid plans are £12/month with no commitment, £75/year or £125 for 2 years. Pricing is local in each of the 16 countries Robi supports.",
+          "In the UK, plans are £12/month with no commitment, £75/year or £125 for 2 years. Pricing is local in each of the 16 countries Robi supports.",
       },
       {
         question: "Can I try the AI invoice maker without signing up?",
@@ -497,7 +497,7 @@ const content: Record<Lang, {
   es: {
     metaTitle: "Factura con IA: genera facturas hablando, gratis | Robi AI",
     metaDescription:
-      "Di «Factura a Nova 3 días a 450 €» y obtén una factura numerada con IVA en 30 segundos. Recordatorios, firma electrónica, pago online. Gratis para empezar.",
+      "Di «Factura a Nova 3 días a 450 €» y obtén una factura numerada con IVA en 30 segundos. Recordatorios, firma electrónica, pago online. Sin permanencia.",
     keywords: [
       "factura ia",
       "factura con ia",
@@ -515,7 +515,7 @@ const content: Record<Lang, {
     stats: [
       { value: "30 s", label: "Para crear una factura hablando" },
       { value: "EN 16931", label: "Factura electrónica integrada" },
-      { value: "0 €", label: "Para empezar, sin tarjeta" },
+      { value: "∞", label: "Facturas y presupuestos, sin permanencia" },
     ],
     definition: {
       title: "¿Qué es una factura con IA?",
@@ -566,7 +566,7 @@ const content: Record<Lang, {
       title: "Lo que puedes comprobar",
       items: [
         { title: "Factur-X validado", description: "Nuestros archivos Factur-X pasan veraPDF (PDF/A-3) y el schematron oficial de la norma europea EN 16931." },
-        { title: "Gratis para empezar", description: "Una cuenta gratuita, sin tarjeta: juzga con una factura real antes de elegir un plan." },
+        { title: "Pruébalo sin cuenta", description: "La demo de arriba crea una factura real a partir de tu frase, en el navegador, sin registro." },
         { title: "Alojado en Europa", description: "Tus datos se guardan en centros de datos europeos." },
         { title: "Sin permanencia", description: "El plan mensual no tiene permanencia: lo dejas cuando quieras." },
       ],
@@ -667,12 +667,12 @@ const content: Record<Lang, {
       {
         question: "¿Cuánto cuesta un programa de facturas con IA?",
         answer:
-          "Robi es gratis para 4 facturas o presupuestos al mes. Después, en España: 14 €/mes sin compromiso, 89 €/año o 149 € por 2 años.",
+          "En España: 14 €/mes sin compromiso, 89 €/año o 149 € por 2 años.",
       },
       {
         question: "¿Existe un generador de facturas con IA gratis?",
         answer:
-          "Sí: Robi es gratis para 4 facturas o presupuestos al mes, sin tarjeta. Tienes el generador completo — voz o texto, numeración conforme, IVA y link de pago — para juzgarlo con una factura real antes de elegir un plan.",
+          "Sí: la demo de arriba crea una factura a partir de tu frase, gratis y sin cuenta. Para guardarla, enviarla y seguirla, Robi funciona con una suscripción sin permanencia — voz o texto, numeración conforme, IVA y link de pago — para juzgarlo con una factura real antes de elegir un plan.",
       },
       {
         question: "¿La IA puede crear una factura a partir de una frase escrita?",

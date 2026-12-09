@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Robi AI — Facture IA : dictez vos devis et factures",
-    "description": "Dites votre prestation : Robi AI rédige le devis ou la facture en 30 secondes, au format Factur-X. Relances automatiques, paiement en ligne. Gratuit pour commencer."
+    "description": "Dites votre prestation : Robi AI rédige le devis ou la facture en 30 secondes, au format Factur-X. Relances automatiques, paiement en ligne. Factures et devis illimités."
   },
   "nav": {
     "features": "Fonctionnalités",
@@ -10,7 +10,7 @@
     "blog": "Blog",
     "tools": "Outils",
     "login": "Connexion",
-    "signup": "Démarrer gratuitement",
+    "signup": "Démarrer",
     "allIndustries": "Voir tout →",
     "faq": "FAQ"
   },
@@ -21,9 +21,9 @@
     "titleAccent": "rédige tes devis.",
     "rotatingWords": [],
     "subtitle": "Tu parles ou tu écris, il s'occupe du reste. Sur ton téléphone ou ton ordi.",
-    "cta": "Commencer gratuitement",
+    "cta": "Commencer maintenant",
     "secondaryCta": "Voir la démo",
-    "ctaNote": "4 factures ou devis gratuits par mois · sans carte bancaire · 1 minute",
+    "ctaNote": "Sans engagement · résiliable en 1 clic · 1 minute",
     "accentWords": [
       "rédige tes devis.",
       "envoie tes factures.",
@@ -155,7 +155,10 @@
       "openTracking": "Suivi d’ouverture par le client",
       "humanSupport": "Support français sur WhatsApp",
       "facturX": "Factur-X, conforme à la réforme 2026"
-    }
+    },
+    "launchBadge": "OFFRE DE LANCEMENT",
+    "launchSub": "la 1re année, puis {price}/an",
+    "launchExtra": "JUSQU'AU 31 DÉCEMBRE"
   },
   "faq": {
     "title": "Questions & réponses",
@@ -206,7 +209,7 @@
   "quoteSignature": {
     "title": "Ne perdez plus une vente à cause d'un devis envoyé trop tard",
     "description": "Créez un devis en moins d'une minute depuis votre téléphone et faites-le signer sur place. Votre client n'est pas là ? Envoyez-le pour signature à distance. Les signatures sont illimitées et gratuites, et vous êtes notifié dès que votre client ouvre ou signe le devis.",
-    "cta": "Démarrer gratuitement",
+    "cta": "Démarrer",
     "mockupQuoteTitle": "Devis - Refonte site web",
     "stepCreated": "Devis créé par l'IA",
     "stepSent": "Envoyé au client",
@@ -218,7 +221,7 @@
   "adminSimplicity": {
     "title": "Vos tâches administratives deviennent un jeu d'enfant",
     "description": "Transformez vos devis signés en factures en un clic. Gérez facilement les paiements en plusieurs fois grâce aux factures d'acompte, traquez vos impayés en temps réel et complétez vos attestations TVA pour être 100% en règle.",
-    "cta": "Démarrer gratuitement",
+    "cta": "Démarrer",
     "acceptedQuote": "a accepté votre devis",
     "quoteOf": "devis de",
     "ago": "il y a",
@@ -238,7 +241,7 @@
   "dashboard": {
     "title": "Suivez vos performances en temps réel et traquez vos impayés",
     "description": "Prenez les bonnes décisions grâce à des rapports chiffrés pertinents pour votre activité. Consultez votre ratio de devis acceptés, vos encaissements par période, gardez un oeil sur vos devis en attente pour relancer vos clients au bon moment, et identifiez facilement vos impayés pour un meilleur recouvrement.",
-    "cta": "Démarrer gratuitement",
+    "cta": "Démarrer",
     "quotes": "Devis",
     "invoices": "Factures",
     "awaitingSignature": "En attente de signature",
@@ -253,8 +256,8 @@
   "cta": {
     "title": "Prêt à simplifier votre gestion et faire décoller vos ventes ?",
     "subtitle": "Rejoignez les entrepreneurs qui facturent sans effort",
-    "button": "Démarrer gratuitement",
-    "subtext": "4 factures ou devis gratuits par mois • Sans carte bancaire"
+    "button": "Démarrer maintenant",
+    "subtext": "Sans engagement • Résiliable à tout moment"
   },
   "footer": {
     "aiInvoice": "Facture IA",
@@ -292,8 +295,8 @@
   "common": {
     "learnMore": "En savoir plus",
     "getStarted": "Commencer",
-    "freeTrial": "Essai gratuit",
-    "noCreditCard": "Sans carte bancaire",
+    "freeTrial": "Sans engagement",
+    "noCreditCard": "Résiliable à tout moment",
     "minutes": "minutes",
     "hours": "heures",
     "days": "jours",
@@ -327,7 +330,7 @@
       "toCreateQuote": "pour créer un devis",
       "paidFaster": "plus vite payé",
       "manualReminder": "relance manuelle",
-      "tryFree": "Démarrer gratuitement",
+      "tryFree": "Démarrer",
       "readySimplify": "Prêt à simplifier votre facturation ?",
       "joinIndustry": "Rejoignez les {name} qui facturent sans effort",
       "faq1q": "Robi est-il adapté aux {name} ?",
@@ -366,7 +369,7 @@
       "pricingSubtitle": "Tarifs publics constatés le {date}. Vérifiez toujours sur le site de l'éditeur avant de vous décider.",
       "perMonth": "/mois",
       "freeLabel": "Gratuit",
-      "robiPriceNote": "Essai gratuit, sans carte bancaire. Facturation IA incluse dès le premier euro.",
+      "robiPriceNote": "Sans engagement, résiliable à tout moment. Facturation IA incluse.",
       "verdictTitle": "Le verdict en une phrase",
       "verdictBody": "{competitor} couvre la facturation classique ; Robi AI y ajoute l'IA conversationnelle, les relances intelligentes et les tableaux de bord automatiques.",
       "faqTitle": "Questions fréquentes",
@@ -374,7 +377,7 @@
         "q1": "Robi AI est-il une bonne alternative à {competitor} ?",
         "a1": "Oui. Robi AI reprend les fondamentaux de {competitor} — devis, factures conformes, export comptable — et y ajoute la création de factures par IA conversationnelle, les relances automatiques intelligentes et des tableaux de bord générés automatiquement.",
         "q2": "Combien coûte Robi AI par rapport à {competitor} ?",
-        "a2": "Robi AI est à {robiPrice} par mois, avec un essai gratuit sans carte bancaire. {competitorPricing}",
+        "a2": "Robi AI est à {robiPrice} par mois, sans engagement. {competitorPricing}",
         "q3": "Puis-je migrer mes données depuis {competitor} ?",
         "a3": "Oui, la migration est gratuite et accompagnée. Vous récupérez vos clients, vos produits et votre historique de factures sans ressaisie.",
         "q4": "Les factures Robi AI sont-elles conformes à la réglementation française ?",
@@ -417,7 +420,7 @@
       "howItWorks": "Comment ça marche",
       "simpleAs123": "Simple comme 1, 2, 3",
       "tryFeature": "Essayer Robi AI",
-      "freeFor14Days": "4 factures ou devis gratuits par mois • Puis passez en Pro"
+      "freeFor14Days": "Factures et devis illimités • Sans engagement"
     },
     "tools": {
       "heroTitle": "Outils gratuits pour",
@@ -588,13 +591,13 @@
       "object": "Objet",
       "objectContent": "Les présentes Conditions Générales de Vente (CGV) régissent la souscription des offres payantes du service de facturation Robi AI (robi-app.com et go.robi-app.com), édité par Late Night Studio, société en cours de création (contact : support@robi-app.com).\n\nElles s'appliquent à tout utilisateur, professionnel ou consommateur. Les dispositions propres aux consommateurs (rétractation, garantie légale de conformité, médiation) ne s'appliquent qu'aux personnes agissant en dehors de leur activité professionnelle.\n\nToute souscription vaut acceptation des présentes CGV, dans leur version en vigueur au jour de l'achat.",
       "offers": "Offres et tarifs",
-      "offersContent": "Robi AI propose les offres suivantes :\n\n- **Version gratuite** : 4 factures ou devis par mois, sans engagement ni carte bancaire\n- **Pro Mensuel** : 14 € par mois, accès illimité\n- **Pro Annuel** : 89 € par an, accès illimité\n- **Pro 2 ans** : 149 € pour deux ans, accès illimité\n\n**Accès à vie déjà acheté**\nL'accès à vie n'est plus proposé à la vente. Les clients qui l'ont acheté conservent, sans abonnement ni paiement récurrent, les fonctionnalités de l'offre Pro pour toute la durée d'exploitation du service Robi AI : aucune résiliation n'est nécessaire, aucun prélèvement ultérieur n'a lieu, et les conditions acceptées lors de leur achat continuent de s'appliquer.\n\n**Prix**\nLes prix sont indiqués en euros pour la zone euro ; les prix applicables à votre pays sont affichés sur la page Tarifs. La TVA éventuellement due selon votre pays et votre statut est calculée et affichée avant le paiement. Robi AI peut faire évoluer ses tarifs : un changement ne s'applique pas à une période déjà payée, et un abonnement en cours n'est concerné qu'à son renouvellement, après information préalable d'au moins 30 jours.",
+      "offersContent": "Robi AI propose les offres suivantes :\n\n- **Pro Mensuel** : 14 € par mois, accès illimité\n- **Pro Annuel** : 89 € par an, accès illimité\n- **Pro 2 ans** : 149 € pour deux ans, accès illimité\n\n**Offre de lancement**\nPour toute souscription à l'offre Pro Annuel jusqu'au 31 décembre 2026 inclus, la première année est facturée 59 € au lieu de 89 €. L'abonnement est ensuite renouvelé au prix de l'offre Pro Annuel en vigueur.\n\n**Accès à vie déjà acheté**\nL'accès à vie n'est plus proposé à la vente. Les clients qui l'ont acheté conservent, sans abonnement ni paiement récurrent, les fonctionnalités de l'offre Pro pour toute la durée d'exploitation du service Robi AI : aucune résiliation n'est nécessaire, aucun prélèvement ultérieur n'a lieu, et les conditions acceptées lors de leur achat continuent de s'appliquer.\n\n**Prix**\nLes prix sont indiqués en euros pour la zone euro ; les prix applicables à votre pays sont affichés sur la page Tarifs. La TVA éventuellement due selon votre pays et votre statut est calculée et affichée avant le paiement. Robi AI peut faire évoluer ses tarifs : un changement ne s'applique pas à une période déjà payée, et un abonnement en cours n'est concerné qu'à son renouvellement, après information préalable d'au moins 30 jours.",
       "payment": "Modalités de paiement",
       "paymentContent": "Les achats sont encaissés par **Polar** (polar.sh), qui agit en tant que revendeur agréé (« Merchant of Record ») : Polar est le vendeur de la transaction de paiement, émet la facture d'achat et collecte la TVA applicable. Le paiement se fait par carte bancaire sur la page de paiement sécurisée de Polar ; Robi AI n'a jamais accès à vos données bancaires.\n\nLes abonnements (Pro Mensuel, Annuel, 2 ans) sont payés d'avance et renouvelés automatiquement à chaque échéance, jusqu'à résiliation.\n\nL'accès aux fonctionnalités payantes est activé dès la confirmation du paiement.",
       "withdrawal": "Droit de rétractation",
       "withdrawalContent": "Si vous êtes un consommateur, vous disposez d'un **délai de 14 jours** à compter de la souscription pour vous rétracter, sans avoir à vous justifier ni à payer de pénalité (articles L.221-18 et suivants du Code de la consommation). Robi AI applique ce délai à toutes ses offres, même si vous avez commencé à utiliser le service.\n\nPour l'exercer, écrivez à support@robi-app.com en indiquant l'adresse e-mail du compte, ou utilisez le formulaire de rétractation de l'annexe du Code de la consommation. Le remboursement intervient dans les 14 jours suivant votre demande, par le même moyen de paiement, via Polar.",
       "duration": "Durée et résiliation",
-      "durationContent": "Les abonnements sont **sans engagement** au-delà de la période payée.\n\n- **Résiliation** : à tout moment, dans l'application (Réglages › Mon abonnement › « Gérer ou résilier mon abonnement », qui ouvre l'espace client Polar), depuis le lien reçu dans l'e-mail de confirmation d'achat, ou par simple e-mail à support@robi-app.com\n- **Effet** : l'accès Pro reste actif jusqu'à la fin de la période déjà payée, puis le compte repasse en version gratuite, sans nouveau prélèvement\n\nAprès résiliation, vos factures et devis restent accessibles dans votre compte : seule la création au-delà de la limite gratuite est restreinte. Vous pouvez supprimer votre compte et vos données à tout moment depuis les réglages de l'application, sous réserve des durées de conservation légales des factures.",
+      "durationContent": "Les abonnements sont **sans engagement** au-delà de la période payée.\n\n- **Résiliation** : à tout moment, dans l'application (Réglages › Mon abonnement › « Gérer ou résilier mon abonnement », qui ouvre l'espace client Polar), depuis le lien reçu dans l'e-mail de confirmation d'achat, ou par simple e-mail à support@robi-app.com\n- **Effet** : l'accès Pro reste actif jusqu'à la fin de la période déjà payée, puis l'accès prend fin, sans nouveau prélèvement\n\nAprès résiliation, vos factures et devis restent accessibles dans votre compte : seule la création de nouveaux documents est restreinte. Vous pouvez supprimer votre compte et vos données à tout moment depuis les réglages de l'application, sous réserve des durées de conservation légales des factures.",
       "ip": "Propriété intellectuelle",
       "ipContent": "Les documents (factures, devis, attestations) créés par l'utilisateur avec Robi AI **lui appartiennent intégralement**. Robi AI ne revendique aucun droit sur ce contenu.\n\nLe service Robi AI, son code source, son design, ses marques et logos restent la propriété exclusive de Late Night Studio (société en cours de création). L'achat d'une offre donne un droit d'utilisation personnel du service, non cessible.",
       "liability": "Limitation de responsabilité",
@@ -606,16 +609,16 @@
     },
     "pricing": {
       "title": "Tarifs",
-      "description": "Découvrez nos tarifs simples et transparents. 4 factures ou devis gratuits par mois avant la version Pro. À partir de 7,42€/mois en annuel.",
+      "description": "Découvrez nos tarifs simples et transparents. Factures et devis illimités, sans engagement. À partir de 7,42€/mois en annuel.",
       "badge": "Tarification transparente",
       "heroTitle": "Prix simples,",
       "heroTitleAccent": "ROI énorme.",
       "heroSubtitle": "Pas de frais cachés. Pas d'engagement. Annulation en un clic.",
       "guarantees": "Nos garanties",
-      "freeTrial": "Essai gratuit",
-      "freeTrialDesc": "4 factures ou devis gratuits par mois pour tester. Aucune carte bancaire requise.",
+      "freeTrial": "Sans engagement",
+      "freeTrialDesc": "Le mensuel se résilie à tout moment, en un clic depuis l'application.",
       "moneyBack": "Sans engagement",
-      "moneyBackDesc": "4 factures ou devis gratuits par mois pour tester. Passez en Pro quand vous êtes prêt.",
+      "moneyBackDesc": "Factures et devis illimités dès le premier jour, sans limite cachée.",
       "humanSupport": "Support humain",
       "humanSupportDesc": "Une vraie équipe française qui répond en moins de 24h. Pas de chatbot.",
       "faqTitle": "Questions sur les tarifs",
@@ -623,8 +626,8 @@
       "faq1a": "Non, le prix affiché est le prix final. Pas de frais de setup, pas de commission sur vos factures, pas de coût supplémentaire pour les fonctionnalités.",
       "faq2q": "Puis-je changer de formule ?",
       "faq2a": "Oui, vous pouvez passer d'une formule à l'autre à tout moment. Le changement prend effet immédiatement.",
-      "faq3q": "Comment fonctionne la version gratuite ?",
-      "faq3a": "Vous pouvez créer 4 factures ou devis gratuitement par mois, sans engagement. Si vous souhaitez continuer, passez à la version Pro.",
+      "faq3q": "Puis-je résilier à tout moment ?",
+      "faq3a": "Oui. L'abonnement est sans engagement : vous résiliez en un clic depuis l'application et gardez l'accès jusqu'à la fin de la période payée.",
       "faq4q": "Proposez-vous des réductions pour les associations ?",
       "faq4a": "Oui, nous offrons 50% de réduction aux associations et ONG. Contactez-nous avec votre numéro RNA.",
       "faq5q": "Puis-je payer par virement ?",
@@ -640,7 +643,7 @@
       "object": "Objet",
       "objectContent": "Les présentes Conditions Générales d'Utilisation (CGU) régissent l'accès et l'utilisation de l'application web Robi AI, accessible à l'adresse go.robi-app.com et éditée par Late Night Studio (société en cours de création). Contact : support@robi-app.com.\n\nLa souscription des offres payantes est régie par les Conditions Générales de Vente (CGV).",
       "access": "Accès au service",
-      "accessContent": "L'application est accessible depuis un navigateur récent (Chrome, Safari, Firefox, Edge), sans installation. Son utilisation nécessite un compte.\n\nLa version gratuite permet de créer **4 factures ou devis par mois**, sans carte bancaire. Au-delà, une offre payante est nécessaire (voir les CGV).",
+      "accessContent": "L'application est accessible depuis un navigateur récent (Chrome, Safari, Firefox, Edge), sans installation. Son utilisation nécessite un compte.\n\nElle nécessite un abonnement payant (voir les CGV).",
       "account": "Création de compte",
       "accountContent": "Le compte se crée avec une adresse e-mail et un mot de passe, ou via la connexion Google. L'adresse e-mail doit être confirmée avant le premier envoi d'un document.\n\nL'utilisateur est responsable de la confidentialité de ses identifiants ; tout accès avec ses identifiants est réputé fait par lui. En cas de doute, écrivez immédiatement à support@robi-app.com.",
       "features": "Fonctionnalités",
@@ -668,7 +671,7 @@
       "object": "Objet",
       "objectContent": "Les présentes Conditions Générales d'Utilisation (CGU) régissent l'utilisation des applications mobiles Robi AI pour iOS et Android, éditées par Late Night Studio (société en cours de création). Contact : support@robi-app.com.\n\nLes applications sont en cours de publication sur l'App Store et Google Play ; ces CGU s'appliquent dès leur mise à disposition. Les CGU de l'application web et les CGV s'appliquent également.",
       "access": "Téléchargement et accès",
-      "accessContent": "Les applications sont téléchargeables gratuitement sur l'App Store (Apple) et Google Play (Android). Leur utilisation nécessite un compte Robi AI.\n\nLa version gratuite permet de créer 4 factures ou devis par mois. Au-delà, une offre payante est nécessaire (voir les CGV) ; lorsqu'elle est achetée dans l'application, les conditions de paiement de l'App Store ou de Google Play s'appliquent aussi.",
+      "accessContent": "Les applications sont téléchargeables gratuitement sur l'App Store (Apple) et Google Play (Android). Leur utilisation nécessite un compte Robi AI et un abonnement payant (voir les CGV) ; lorsqu'elle est achetée dans l'application, les conditions de paiement de l'App Store ou de Google Play s'appliquent aussi.",
       "account": "Création de compte",
       "accountContent": "Le compte se crée avec une adresse e-mail et un mot de passe, ou via Google ou Apple. Le même compte fonctionne sur le web et sur tous vos appareils.\n\nL'utilisateur est responsable de la sécurité de ses identifiants et de l'accès à son appareil.",
       "features": "Fonctionnalités mobiles",

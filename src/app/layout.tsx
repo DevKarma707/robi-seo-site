@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Robi AI",
   },
   description:
-    "Robi, la facture AI : créez vos devis et factures en 30 secondes en parlant à l'IA. Relances automatiques, paiement Stripe intégré. Essai gratuit.",
+    "Robi, la facture AI : créez vos devis et factures en 30 secondes en parlant à l'IA. Relances automatiques, paiement Stripe intégré. Sans engagement.",
   keywords: [
     "facture ai",
     "facture ia",

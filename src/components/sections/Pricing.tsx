@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/Button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Locale, localeCurrencies, priceMap } from "@/lib/i18n/config";
 
+const LAUNCH_END = Date.parse("2026-12-31T23:00:00Z"); // 01/01/2027 00:00 à Paris
+const LAUNCH_PRICE = 59;
+
 interface PricingProps {
   title?: string;
   subtitle?: string;
@@ -54,10 +57,14 @@ export function Pricing({
   ].filter(Boolean);
 
   const yearlyPerMonth = formatCurrency(prices.yearly / 12);
+  // Offre de lancement : annuel à 59 € la 1re année pour toute souscription
+  // jusqu'au 31/12/2026 (remise appliquée par le checkout Polar de l'app).
+  // Euros seulement : la remise Polar est en EUR.
+  const launch = currencyInfo.currency === "EUR" && Date.now() < LAUNCH_END;
   const biYearlyPerMonth = formatCurrency(prices.biYearly / 24);
   const biYearlySavings = formatPrice(Math.round(prices.monthly * 24 - prices.biYearly));
 
-  const plans = [
+  const plans: Array<Record<string, any>> = [
     {
       key: "monthly",
       label: p.monthly || "Mensuel",
@@ -72,11 +79,14 @@ export function Pricing({
     {
       key: "yearly",
       label: p.yearly || "Annuel",
-      price: formatPrice(prices.yearly),
-      unit: p.year || "/an",
-      sub: `${yearlyPerMonth}${p.month || "/mois"}`,
-      extra: p.monthsSaved || "= 2 MOIS OFFERTS",
-      badge: p.mostPopular || "LE PLUS POPULAIRE",
+      price: launch ? formatPrice(LAUNCH_PRICE) : formatPrice(prices.yearly),
+      oldPrice: launch ? formatPrice(prices.yearly) : null,
+      unit: launch ? "" : p.year || "/an",
+      sub: launch
+        ? (p.launchSub || "la 1re année, puis {price}/an").replace("{price}", formatPrice(prices.yearly))
+        : `${yearlyPerMonth}${p.month || "/mois"}`,
+      extra: launch ? p.launchExtra || "JUSQU'AU 31 DÉCEMBRE" : p.monthsSaved || "= 2 MOIS OFFERTS",
+      badge: launch ? p.launchBadge || "OFFRE DE LANCEMENT" : p.mostPopular || "LE PLUS POPULAIRE",
       cta: p.ctaYearly || "CHOISIR ANNUEL",
       featured: true,
     },
@@ -121,6 +131,9 @@ export function Pricing({
                   {plan.label}
                 </p>
                 <div className="flex items-baseline gap-1 mt-3">
+                  {"oldPrice" in plan && plan.oldPrice && (
+                    <span className="text-xl font-bold text-white/40 line-through mr-1">{plan.oldPrice}</span>
+                  )}
                   <span className="text-4xl md:text-[44px] font-black text-white tracking-tight leading-none">{plan.price}</span>
                   {plan.unit && <span className="text-white/50 text-sm">{plan.unit}</span>}
                 </div>

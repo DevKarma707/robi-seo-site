@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "Comment remplir ce modèle de devis plus vite ?",
-    answer: "Avec Robi AI, tu dis ta prestation (« Devis de 1 380 € pour Studio Belmont, logo et charte graphique ») : le devis se remplit avec tes infos, la bonne mention TVA et un numéro, puis part en signature électronique. Gratuit pour 4 devis ou factures par mois.",
+    answer: "Avec Robi AI, tu dis ta prestation (« Devis de 1 380 € pour Studio Belmont, logo et charte graphique ») : le devis se remplit avec tes infos, la bonne mention TVA et un numéro, puis part en signature électronique. Devis et factures illimités, sans engagement.",
   },
   {
     question: "Comment transformer le devis signé en facture ?",
@@ -175,7 +175,7 @@ export default async function ModeleDevisPage({ params }: { params: Promise<{ lo
           <a href={SIGNUP} className="inline-flex items-center gap-2 rounded-full bg-[#BEF221] px-7 py-4 text-base font-bold text-[#0D0630] hover:brightness-95">
             Remplir ce devis en parlant <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </a>
-          <p className="mt-4 text-sm text-white/50">Gratuit pour 4 devis ou factures par mois, sans carte bancaire.</p>
+          <p className="mt-4 text-sm text-white/50">Devis et factures illimités, sans engagement.</p>
         </div>
       </section>
 

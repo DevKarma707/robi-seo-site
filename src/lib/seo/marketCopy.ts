@@ -35,12 +35,12 @@ export interface MarketCopy {
 
 const COPY: Record<string, MarketCopy> = {
   fr: {
-    homeTitle: "Devis et factures gratuits en parlant — Robi AI",
+    homeTitle: "Devis et factures en parlant — Robi AI",
     homeDescription:
-      "Gratuit pour commencer : dis ta prestation, Robi AI rédige le devis ou la facture en 30 secondes, au format Factur-X. Relances et paiement en ligne inclus.",
-    pricingTitle: "Abonnement Robi AI : gratuit, puis {monthly}/mois",
+      "Dis ta prestation, Robi AI rédige le devis ou la facture en 30 secondes, au format Factur-X. Relances et paiement en ligne inclus.",
+    pricingTitle: "Abonnement Robi AI : dès {monthly}/mois",
     pricingDescription:
-      "4 devis ou factures gratuits par mois, sans carte bancaire. Ensuite {monthly}/mois sans engagement ou {yearly}/an. Factur-X inclus dans toutes les offres.",
+      "Factures et devis illimités pour {monthly}/mois sans engagement ou {yearly}/an. Factur-X inclus dans toutes les offres.",
     focus: {
       title: "Fait pour facturer en France",
       intro: "Robi connaît les règles françaises : tu dictes, il applique les mentions obligatoires.",
@@ -54,12 +54,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   "fr-BE": {
-    homeTitle: "Facture en parlant, gratuit en Belgique — Robi AI",
+    homeTitle: "Facture en parlant, en Belgique — Robi AI",
     homeDescription:
-      "Indépendant en Belgique ? Dicte ta prestation : Robi AI rédige devis et factures en euros, TVA belge calculée, numéro BCE imprimé. Gratuit pour commencer.",
+      "Indépendant en Belgique ? Dicte ta prestation : Robi AI rédige devis et factures en euros, TVA belge calculée, numéro BCE imprimé.",
     pricingTitle: "Abonnement Robi AI en Belgique : dès {monthly}/mois",
     pricingDescription:
-      "Facturation IA pour indépendants belges : 4 documents gratuits par mois, puis {monthly}/mois ou {yearly}/an, TVA comprise dans le calcul. Sans engagement.",
+      "Facturation IA pour indépendants belges : Factures et devis illimités pour {monthly}/mois ou {yearly}/an, TVA comprise dans le calcul. Sans engagement.",
     focus: {
       title: "Fait pour les indépendants belges",
       intro: "Les mentions belges sont prêtes : tu dis la prestation, Robi s'occupe du document.",
@@ -75,10 +75,10 @@ const COPY: Record<string, MarketCopy> = {
   "fr-CH": {
     homeTitle: "Devis et factures en francs, en parlant — Robi AI Suisse",
     homeDescription:
-      "Indépendants en Suisse romande : dicte ta prestation, Robi AI rédige devis et factures en francs suisses avec ton numéro IDE. Gratuit pour commencer.",
+      "Indépendants en Suisse romande : dicte ta prestation, Robi AI rédige devis et factures en francs suisses avec ton numéro IDE.",
     pricingTitle: "Abonnement Robi AI en Suisse : dès {monthly} par mois",
     pricingDescription:
-      "Facturation IA en francs suisses : 4 devis ou factures gratuits par mois, puis {monthly}/mois sans engagement ou {yearly}/an. Sans engagement.",
+      "Facturation IA en francs suisses : Factures et devis illimités pour {monthly}/mois sans engagement ou {yearly}/an. Sans engagement.",
     focus: {
       title: "Fait pour facturer en Suisse",
       intro: "Des factures en francs suisses, avec les infos que tes clients romands attendent.",
@@ -94,10 +94,10 @@ const COPY: Record<string, MarketCopy> = {
   "fr-CA": {
     homeTitle: "Factures et soumissions en parlant — Robi AI Canada",
     homeDescription:
-      "Travailleur autonome au Québec ? Dis ta prestation : Robi AI rédige ta soumission ou ta facture en dollars canadiens, en 30 secondes. Gratuit pour commencer.",
+      "Travailleur autonome au Québec ? Dis ta prestation : Robi AI rédige ta soumission ou ta facture en dollars canadiens, en 30 secondes.",
     pricingTitle: "Abonnement Robi AI au Canada : dès {monthly} par mois",
     pricingDescription:
-      "Facturation IA en dollars canadiens : 4 soumissions ou factures gratuites par mois, puis {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
+      "Facturation IA en dollars canadiens : Factures et devis illimités pour {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
     focus: {
       title: "Fait pour les travailleurs autonomes au Canada",
       intro: "Tes soumissions et factures en dollars canadiens, dictées depuis ton cellulaire.",
@@ -113,10 +113,10 @@ const COPY: Record<string, MarketCopy> = {
   "fr-LU": {
     homeTitle: "Facturation IA au Luxembourg, en parlant — Robi AI",
     homeDescription:
-      "Indépendants au Luxembourg : dicte ta prestation, Robi AI rédige devis et factures en euros avec ton numéro RCS et la TVA luxembourgeoise. Gratuit au départ.",
+      "Indépendants au Luxembourg : dicte ta prestation, Robi AI rédige devis et factures en euros avec ton numéro RCS et la TVA luxembourgeoise.",
     pricingTitle: "Abonnement Robi AI au Luxembourg : dès {monthly}/mois",
     pricingDescription:
-      "Facturation IA pour le Luxembourg : 4 devis ou factures gratuits par mois, puis {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
+      "Facturation IA pour le Luxembourg : Factures et devis illimités pour {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
     focus: {
       title: "Fait pour facturer au Luxembourg",
       intro: "Des documents en euros, aux mentions luxembourgeoises, prêts en 30 secondes.",
@@ -132,10 +132,10 @@ const COPY: Record<string, MarketCopy> = {
   "fr-MA": {
     homeTitle: "Devis et factures en dirhams, en parlant — Robi AI Maroc",
     homeDescription:
-      "Freelances et créatifs au Maroc : dis ta prestation, Robi AI rédige le devis ou la facture en dirhams, avec ton ICE, en 30 secondes. Gratuit pour commencer.",
+      "Freelances et créatifs au Maroc : dis ta prestation, Robi AI rédige le devis ou la facture en dirhams, avec ton ICE, en 30 secondes.",
     pricingTitle: "Abonnement Robi AI au Maroc : dès {monthly} par mois",
     pricingDescription:
-      "Facturation IA en dirhams : 4 devis ou factures gratuits par mois, puis {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
+      "Facturation IA en dirhams : Factures et devis illimités pour {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
     focus: {
       title: "Fait pour les freelances au Maroc",
       intro: "Des devis et factures en dirhams, avec les mentions que tes clients marocains demandent.",
@@ -151,10 +151,10 @@ const COPY: Record<string, MarketCopy> = {
   "fr-SN": {
     homeTitle: "Facturation IA au Sénégal, en francs CFA — Robi AI",
     homeDescription:
-      "Entrepreneurs au Sénégal : dicte ta prestation, Robi AI rédige devis et factures en francs CFA avec ton NINEA, en 30 secondes. Gratuit pour commencer.",
+      "Entrepreneurs au Sénégal : dicte ta prestation, Robi AI rédige devis et factures en francs CFA avec ton NINEA, en 30 secondes.",
     pricingTitle: "Abonnement Robi AI au Sénégal : dès {monthly}/mois",
     pricingDescription:
-      "Facturation IA en francs CFA : 4 devis ou factures gratuits par mois, puis {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
+      "Facturation IA en francs CFA : Factures et devis illimités pour {monthly}/mois ou {yearly}/an. Sans engagement, annulable en un clic.",
     focus: {
       title: "Fait pour facturer au Sénégal",
       intro: "Tes devis et factures en francs CFA, dictés depuis ton téléphone, sur le chantier ou en rendez-vous.",
@@ -170,10 +170,10 @@ const COPY: Record<string, MarketCopy> = {
   "fr-CI": {
     homeTitle: "Devis et factures en francs CFA, en parlant — Robi AI CI",
     homeDescription:
-      "Entrepreneurs en Côte d'Ivoire : dis ta prestation, Robi AI rédige devis et factures en francs CFA avec ton NCC, en 30 secondes. Gratuit pour commencer.",
+      "Entrepreneurs en Côte d'Ivoire : dis ta prestation, Robi AI rédige devis et factures en francs CFA avec ton NCC, en 30 secondes.",
     pricingTitle: "Abonnement Robi AI en Côte d'Ivoire : {monthly}/mois",
     pricingDescription:
-      "Facturation IA en francs CFA pour la Côte d'Ivoire : 4 documents gratuits par mois, puis {monthly}/mois ou {yearly}/an. Sans engagement.",
+      "Facturation IA en francs CFA pour la Côte d'Ivoire : Factures et devis illimités pour {monthly}/mois ou {yearly}/an. Sans engagement.",
     focus: {
       title: "Fait pour facturer en Côte d'Ivoire",
       intro: "Des devis et factures en francs CFA, prêts à envoyer depuis Abidjan ou ailleurs.",
@@ -187,12 +187,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   en: {
-    homeTitle: "Free AI Invoice & Quote Maker, by Voice — Robi AI",
+    homeTitle: "AI Invoice & Quote Maker, by Voice — Robi AI",
     homeDescription:
-      "Free to start: say the job out loud and Robi AI writes the quote or invoice in 30 seconds, in pounds, with VAT done. Reminders and online payment built in.",
-    pricingTitle: "Robi AI Subscription UK: free, then {monthly}/month",
+      "Say the job out loud and Robi AI writes the quote or invoice in 30 seconds, in pounds, with VAT done. Reminders and online payment built in.",
+    pricingTitle: "Robi AI Subscription UK: from {monthly}/month",
     pricingDescription:
-      "Invoice by voice in pounds: 4 free quotes or invoices a month, no card. Then {monthly}/month, no contract, or {yearly}/year. Cancel anytime.",
+      "Invoice by voice in pounds: unlimited quotes and invoices for {monthly}/month, no contract, or {yearly}/year. Cancel anytime.",
     focus: {
       title: "Built for UK sole traders",
       intro: "Invoices in pounds, with the details HMRC and your clients expect.",
@@ -206,12 +206,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   "en-US": {
-    homeTitle: "Free AI Invoice Generator for Contractors — Robi AI",
+    homeTitle: "AI Invoice Generator for Contractors — Robi AI",
     homeDescription:
-      "Say the job out loud: Robi AI writes the estimate or invoice in 30 seconds, in dollars, with your EIN. Reminders and online payments built in. Free to start.",
-    pricingTitle: "Robi AI Subscription (US): free, then {monthly}/month",
+      "Say the job out loud: Robi AI writes the estimate or invoice in 30 seconds, in dollars, with your EIN. Reminders and online payments built in.",
+    pricingTitle: "Robi AI Subscription (US): from {monthly}/month",
     pricingDescription:
-      "AI invoicing in US dollars: 4 free estimates or invoices a month, no credit card. Then {monthly}/month or {yearly}/year. Cancel anytime.",
+      "AI invoicing in US dollars: unlimited estimates and invoices for {monthly}/month or {yearly}/year. Cancel anytime.",
     focus: {
       title: "Built for US contractors and freelancers",
       intro: "Estimates and invoices in dollars, dictated from the job site.",
@@ -225,12 +225,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   "en-AU": {
-    homeTitle: "Free AI Invoice App for Tradies, by Voice — Robi AI",
+    homeTitle: "AI Invoice App for Tradies, by Voice — Robi AI",
     homeDescription:
-      "Say the job out loud: Robi AI writes the quote or tax invoice in 30 seconds, in Australian dollars, with your ABN and GST. Free to start, no card needed.",
+      "Say the job out loud: Robi AI writes the quote or tax invoice in 30 seconds, in Australian dollars, with your ABN and GST.",
     pricingTitle: "Robi AI Subscription Australia: from {monthly}/month",
     pricingDescription:
-      "AI invoicing in AUD: 4 free quotes or invoices a month, then {monthly}/month or {yearly}/year. No lock-in contract.",
+      "AI invoicing in AUD: unlimited quotes and invoices for {monthly}/month or {yearly}/year. No lock-in contract.",
     focus: {
       title: "Built for Aussie sole traders and tradies",
       intro: "Quotes and tax invoices in AUD, done from the ute.",
@@ -244,12 +244,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   "en-IE": {
-    homeTitle: "AI Invoicing in Ireland, Free to Start — Robi AI",
+    homeTitle: "AI Invoicing in Ireland, by Voice — Robi AI",
     homeDescription:
-      "Sole traders in Ireland: say the job, Robi AI writes the quote or invoice in 30 seconds, in euro, with Irish VAT and your CRO number. Free to start.",
-    pricingTitle: "Robi AI Subscription Ireland: free, then {monthly}/month",
+      "Sole traders in Ireland: say the job, Robi AI writes the quote or invoice in 30 seconds, in euro, with Irish VAT and your CRO number.",
+    pricingTitle: "Robi AI Subscription Ireland: from {monthly}/month",
     pricingDescription:
-      "AI invoicing in euro: 4 free quotes or invoices a month, no card. Then {monthly}/month or {yearly}/year. No contract, cancel anytime.",
+      "AI invoicing in euro: unlimited quotes and invoices for {monthly}/month or {yearly}/year. No contract, cancel anytime.",
     focus: {
       title: "Built for Irish sole traders",
       intro: "Quotes and invoices in euro, with the details Irish clients expect.",
@@ -265,10 +265,10 @@ const COPY: Record<string, MarketCopy> = {
   "en-NL": {
     homeTitle: "AI Invoicing for ZZP in the Netherlands — Robi AI",
     homeDescription:
-      "Freelancers (ZZP) in the Netherlands: say the job, Robi AI writes the quote or invoice in 30 seconds, in euro, with your KVK number and BTW. Free to start.",
+      "Freelancers (ZZP) in the Netherlands: say the job, Robi AI writes the quote or invoice in 30 seconds, in euro, with your KVK number and BTW.",
     pricingTitle: "Robi AI Subscription Netherlands: from {monthly}/month",
     pricingDescription:
-      "AI invoicing in euro for ZZP: 4 free quotes or invoices a month, then {monthly}/month or {yearly}/year. Cancel anytime.",
+      "AI invoicing in euro for ZZP: unlimited quotes and invoices for {monthly}/month or {yearly}/year. Cancel anytime.",
     focus: {
       title: "Built for ZZP'ers in the Netherlands",
       intro: "Invoices in euro, in English, with the Dutch details your clients need.",
@@ -284,10 +284,10 @@ const COPY: Record<string, MarketCopy> = {
   "en-AE": {
     homeTitle: "AI Invoice Generator in the UAE, in AED — Robi AI",
     homeDescription:
-      "Freelancers in the UAE: say the job, Robi AI writes the quote or invoice in 30 seconds, in dirhams, with your TRN and 5% VAT. Free to start, no card needed.",
-    pricingTitle: "Robi AI Subscription UAE: free, then {monthly}/month",
+      "Freelancers in the UAE: say the job, Robi AI writes the quote or invoice in 30 seconds, in dirhams, with your TRN and 5% VAT.",
+    pricingTitle: "Robi AI Subscription UAE: from {monthly}/month",
     pricingDescription:
-      "AI invoicing in AED: 4 free quotes or invoices a month, then {monthly}/month or {yearly}/year. No contract, cancel anytime.",
+      "AI invoicing in AED: unlimited quotes and invoices for {monthly}/month or {yearly}/year. No contract, cancel anytime.",
     focus: {
       title: "Built for UAE freelancers",
       intro: "Quotes and invoices in AED, from Dubai, Abu Dhabi or anywhere in the Emirates.",
@@ -301,12 +301,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   es: {
-    homeTitle: "Facturas y presupuestos gratis hablando — Robi AI",
+    homeTitle: "Facturas y presupuestos hablando — Robi AI",
     homeDescription:
-      "Gratis para empezar: di el trabajo y Robi AI redacta el presupuesto o la factura en 30 segundos, con IVA y tu NIF. Recordatorios y pago online incluidos.",
-    pricingTitle: "Suscripción a Robi AI: gratis y luego {monthly}/mes",
+      "Di el trabajo y Robi AI redacta el presupuesto o la factura en 30 segundos, con IVA y tu NIF. Recordatorios y pago online incluidos.",
+    pricingTitle: "Suscripción a Robi AI: desde {monthly}/mes",
     pricingDescription:
-      "4 presupuestos o facturas gratis al mes, sin tarjeta. Después {monthly}/mes sin permanencia o {yearly}/año. Cancela cuando quieras.",
+      "Presupuestos y facturas ilimitados por {monthly}/mes sin permanencia o {yearly}/año. Cancela cuando quieras.",
     focus: {
       title: "Hecho para autónomos en España",
       intro: "Presupuestos y facturas con los datos que pide Hacienda, dictados desde el móvil.",
@@ -320,12 +320,12 @@ const COPY: Record<string, MarketCopy> = {
     },
   },
   "pt-PT": {
-    homeTitle: "Faturas e orçamentos grátis a falar — Robi AI",
+    homeTitle: "Faturas e orçamentos a falar — Robi AI",
     homeDescription:
-      "Grátis para começar: diz o serviço e o Robi AI escreve o orçamento ou a fatura em 30 segundos, em euros, com IVA e o teu NIF. Lembretes e pagamento online.",
-    pricingTitle: "Subscrição do Robi AI: grátis, depois {monthly}/mês",
+      "Diz o serviço e o Robi AI escreve o orçamento ou a fatura em 30 segundos, em euros, com IVA e o teu NIF. Lembretes e pagamento online.",
+    pricingTitle: "Subscrição do Robi AI: desde {monthly}/mês",
     pricingDescription:
-      "4 orçamentos ou faturas grátis por mês, sem cartão. Depois {monthly}/mês sem fidelização ou {yearly}/ano. Cancela quando quiseres.",
+      "Orçamentos e faturas ilimitados por {monthly}/mês sem fidelização ou {yearly}/ano. Cancela quando quiseres.",
     focus: {
       title: "Feito para trabalhadores independentes em Portugal",
       intro: "Orçamentos e faturas em euros, ditados no telemóvel, entre dois clientes.",

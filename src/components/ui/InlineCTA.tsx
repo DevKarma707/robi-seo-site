@@ -10,7 +10,7 @@ interface InlineCTAProps {
 }
 
 export function InlineCTA({
-  text = "Essayer gratuitement",
+  text = "Démarrer",
   href = "https://go.robi-app.com/?signup",
   subtext,
   variant = "light",

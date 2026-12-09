@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Robi AI — AI Invoicing App: Say It, Get the Invoice",
-    "description": "Describe the job out loud and Robi AI writes the quote or invoice in 30 seconds. Automatic reminders, e-signature, online payment. Free to start, no card needed."
+    "description": "Describe the job out loud and Robi AI writes the quote or invoice in 30 seconds. Automatic reminders, e-signature, online payment. Unlimited invoices and quotes."
   },
   "nav": {
     "features": "Features",
@@ -10,7 +10,7 @@
     "blog": "Blog",
     "tools": "Tools",
     "login": "Login",
-    "signup": "Get Started Free",
+    "signup": "Get Started",
     "allIndustries": "See all →",
     "faq": "FAQ"
   },
@@ -21,9 +21,9 @@
     "titleAccent": "writes your estimates.",
     "rotatingWords": [],
     "subtitle": "Talk or type, it handles the rest. On your phone or computer.",
-    "cta": "Start for free",
+    "cta": "Get started now",
     "secondaryCta": "Watch Demo",
-    "ctaNote": "4 free invoices or estimates a month · no credit card · 1 minute",
+    "ctaNote": "No commitment · cancel in 1 click · 1 minute",
     "accentWords": [
       "writes your estimates.",
       "sends your invoices.",
@@ -154,7 +154,10 @@
       "eSignature": "E-signature for quotes",
       "openTracking": "See when your client opens it",
       "humanSupport": "Human support within 24 hours"
-    }
+    },
+    "launchBadge": "LAUNCH OFFER",
+    "launchSub": "first year, then {price}/year",
+    "launchExtra": "UNTIL DECEMBER 31"
   },
   "faq": {
     "title": "Questions & Answers",
@@ -205,7 +208,7 @@
   "quoteSignature": {
     "title": "Never lose a deal because of a late quote again",
     "description": "Create a quote in under a minute from your phone and get it signed on the spot. Client not there? Send it for remote signature. Signatures are unlimited and free, and you get notified the moment your client opens or signs the quote.",
-    "cta": "Try for free",
+    "cta": "Get started",
     "mockupQuoteTitle": "Quote - Website redesign",
     "stepCreated": "Quote created by AI",
     "stepSent": "Sent to client",
@@ -217,7 +220,7 @@
   "adminSimplicity": {
     "title": "Your admin tasks just became effortless",
     "description": "Convert signed quotes to invoices in one click. Easily manage installment payments with deposit invoices, track unpaid invoices in real time, and complete your VAT certificates to stay 100% compliant.",
-    "cta": "Try for free",
+    "cta": "Get started",
     "acceptedQuote": "accepted your quote",
     "quoteOf": "quote for",
     "ago": "ago",
@@ -237,7 +240,7 @@
   "dashboard": {
     "title": "Track your performance in real time and chase unpaid invoices",
     "description": "Make informed decisions with relevant financial reports for your business. Monitor your quote acceptance ratio, track payments by period, keep an eye on pending quotes to follow up with clients at the right time, and easily identify unpaid invoices for better recovery.",
-    "cta": "Try for free",
+    "cta": "Get started",
     "quotes": "Quotes",
     "invoices": "Invoices",
     "awaitingSignature": "Awaiting signature",
@@ -252,8 +255,8 @@
   "cta": {
     "title": "Ready to simplify your workflow and skyrocket your sales?",
     "subtitle": "Join the entrepreneurs invoicing effortlessly",
-    "button": "Start for free",
-    "subtext": "4 free invoices or quotes a month • No credit card required"
+    "button": "Get started now",
+    "subtext": "No commitment • Cancel anytime"
   },
   "footer": {
     "aiInvoice": "AI invoice",
@@ -290,8 +293,8 @@
   "common": {
     "learnMore": "Learn more",
     "getStarted": "Get started",
-    "freeTrial": "Free trial",
-    "noCreditCard": "No credit card required",
+    "freeTrial": "No commitment",
+    "noCreditCard": "Cancel anytime",
     "minutes": "minutes",
     "hours": "hours",
     "days": "days",
@@ -325,7 +328,7 @@
       "toCreateQuote": "to create a quote",
       "paidFaster": "paid faster",
       "manualReminder": "manual reminders",
-      "tryFree": "Get Started Free",
+      "tryFree": "Get Started",
       "readySimplify": "Ready to simplify your invoicing?",
       "joinIndustry": "Join the {name} who invoice effortlessly",
       "faq1q": "Is Robi suitable for {name}?",
@@ -364,7 +367,7 @@
       "pricingSubtitle": "Public list prices as checked on {date}. Always confirm on the vendor's website before deciding.",
       "perMonth": "/month",
       "freeLabel": "Free",
-      "robiPriceNote": "Free trial, no credit card. AI invoicing included from day one.",
+      "robiPriceNote": "No commitment, cancel anytime. AI invoicing included.",
       "verdictTitle": "The verdict in one sentence",
       "verdictBody": "{competitor} covers classic invoicing; Robi AI adds conversational AI, smart reminders and automatic dashboards on top.",
       "faqTitle": "Frequently asked questions",
@@ -372,7 +375,7 @@
         "q1": "Is Robi AI a good alternative to {competitor}?",
         "a1": "Yes. Robi AI covers the fundamentals of {competitor} — quotes, compliant invoices, accounting exports — and adds conversational AI invoice creation, smart automatic reminders and auto-generated dashboards.",
         "q2": "How much does Robi AI cost compared to {competitor}?",
-        "a2": "Robi AI is {robiPrice} per month, with a free trial and no credit card required. {competitorPricing}",
+        "a2": "Robi AI is {robiPrice} per month, with no commitment. {competitorPricing}",
         "q3": "Can I migrate my data from {competitor}?",
         "a3": "Yes, migration is free and assisted. You keep your clients, products and invoice history without re-entering anything.",
         "q4": "Are Robi AI invoices legally compliant?",
@@ -415,7 +418,7 @@
       "howItWorks": "How it works",
       "simpleAs123": "As simple as 1, 2, 3",
       "tryFeature": "Try Robi AI",
-      "freeFor14Days": "4 free invoices or quotes a month • Then upgrade to Pro"
+      "freeFor14Days": "Unlimited invoices and quotes • No commitment"
     },
     "tools": {
       "heroTitle": "Free tools for",
@@ -586,13 +589,13 @@
       "object": "Purpose",
       "objectContent": "These Terms of Sale govern the purchase of paid plans of the Robi AI invoicing service (robi-app.com and go.robi-app.com), published by Late Night Studio, a company being incorporated (contact: support@robi-app.com).\n\nThey apply to all users, business or consumer. Provisions specific to consumers (withdrawal, legal guarantee of conformity, mediation) only apply to people acting outside their professional activity.\n\nAny purchase implies acceptance of these Terms, in the version in force on the day of purchase.",
       "offers": "Plans and pricing",
-      "offersContent": "Robi AI offers the following plans:\n\n- **Free version**: 4 invoices or quotes a month, no commitment and no card required\n- **Pro Monthly**: €14 a month, unlimited access\n- **Pro Annual**: €89 a year, unlimited access\n- **Pro 2 years**: €149 for two years, unlimited access\n\n**Lifetime access already purchased**\nLifetime access is no longer for sale. Customers who purchased it keep, with no subscription or recurring payment, the Pro plan features for as long as the Robi AI service is operated: no cancellation is needed, no further charge is made, and the terms accepted at the time of their purchase continue to apply.\n\n**Prices**\nPrices are shown in euros for the eurozone; prices applicable to your country are shown on the Pricing page. Any VAT due depending on your country and status is calculated and displayed before payment. Robi AI may change its prices: a change never applies to a period already paid, and an ongoing subscription is only affected at renewal, with at least 30 days' prior notice.",
+      "offersContent": "Robi AI offers the following plans:\n\n- **Pro Monthly**: €14 a month, unlimited access\n- **Pro Annual**: €89 a year, unlimited access\n- **Pro 2 years**: €149 for two years, unlimited access\n\n**Lifetime access already purchased**\nLifetime access is no longer for sale. Customers who purchased it keep, with no subscription or recurring payment, the Pro plan features for as long as the Robi AI service is operated: no cancellation is needed, no further charge is made, and the terms accepted at the time of their purchase continue to apply.\n\n**Prices**\nPrices are shown in euros for the eurozone; prices applicable to your country are shown on the Pricing page. Any VAT due depending on your country and status is calculated and displayed before payment. Robi AI may change its prices: a change never applies to a period already paid, and an ongoing subscription is only affected at renewal, with at least 30 days' prior notice.",
       "payment": "Payment terms",
       "paymentContent": "Purchases are processed by **Polar** (polar.sh), acting as Merchant of Record: Polar is the seller of the payment transaction, issues the purchase invoice and collects the applicable VAT. Payment is made by card on Polar's secure checkout page; Robi AI never has access to your card details.\n\nSubscriptions (Pro Monthly, Annual, 2 years) are paid in advance and renewed automatically at each term until cancelled.\n\nPaid features are activated as soon as payment is confirmed.",
       "withdrawal": "Right of withdrawal",
       "withdrawalContent": "If you are a consumer, you have **14 days** from purchase to withdraw, without giving a reason or paying a penalty (articles L.221-18 et seq. of the French Consumer Code). Robi AI applies this period to all its plans, even if you have started using the service.\n\nTo withdraw, write to support@robi-app.com with the email address of your account. You will be refunded within 14 days of your request, by the same payment method, through Polar.",
       "duration": "Duration and termination",
-      "durationContent": "Subscriptions have **no commitment** beyond the period already paid.\n\n- **Cancellation**: at any time, in the app (Settings › My subscription › « Gérer ou résilier mon abonnement », which opens the Polar customer portal), from the link in your purchase confirmation email, or by simple email to support@robi-app.com\n- **Effect**: Pro access stays active until the end of the period already paid, then the account returns to the free version, with no further charge\n\nAfter cancellation, your invoices and quotes remain accessible in your account: only creating beyond the free limit is restricted. You can delete your account and data at any time from the app settings, subject to the legal retention periods for invoices.",
+      "durationContent": "Subscriptions have **no commitment** beyond the period already paid.\n\n- **Cancellation**: at any time, in the app (Settings › My subscription › « Gérer ou résilier mon abonnement », which opens the Polar customer portal), from the link in your purchase confirmation email, or by simple email to support@robi-app.com\n- **Effect**: Pro access stays active until the end of the period already paid, then access ends, with no further charge\n\nAfter cancellation, your invoices and quotes remain accessible in your account: only creating new documents is restricted. You can delete your account and data at any time from the app settings, subject to the legal retention periods for invoices.",
       "ip": "Intellectual property",
       "ipContent": "Documents (invoices, quotes, certificates) created by the user with Robi AI **belong entirely to the user**. Robi AI claims no rights over this content.\n\nThe Robi AI service, its source code, design, trademarks and logos remain the exclusive property of Late Night Studio (a company being incorporated). Purchasing a plan grants a personal, non-transferable right to use the service.",
       "liability": "Limitation of liability",
@@ -612,7 +615,7 @@
       "object": "Purpose",
       "objectContent": "These Terms of Use govern access to and use of the Robi AI web app, available at go.robi-app.com and published by Late Night Studio (a company being incorporated). Contact: support@robi-app.com.\n\nThe purchase of paid plans is governed by the Terms of Sale.",
       "access": "Access to the service",
-      "accessContent": "The app works in any recent browser (Chrome, Safari, Firefox, Edge), with nothing to install. Using it requires an account.\n\nThe free version lets you create **4 invoices or quotes a month**, with no card. Beyond that, a paid plan is needed (see the Terms of Sale).",
+      "accessContent": "The app works in any recent browser (Chrome, Safari, Firefox, Edge), with nothing to install. Using it requires an account.\n\nA paid subscription is required (see the Terms of Sale).",
       "account": "Creating an account",
       "accountContent": "You create an account with an email address and a password, or with Google sign-in. The email address must be confirmed before you send your first document.\n\nYou are responsible for keeping your credentials confidential; any access with your credentials is deemed to be made by you. If in doubt, write to support@robi-app.com right away.",
       "features": "Features",
@@ -640,7 +643,7 @@
       "object": "Purpose",
       "objectContent": "These Terms of Use govern the use of the Robi AI mobile apps for iOS and Android, published by Late Night Studio (a company being incorporated). Contact: support@robi-app.com.\n\nThe apps are being published on the App Store and Google Play; these Terms apply as soon as they are available. The web app Terms of Use and the Terms of Sale also apply.",
       "access": "Download and access",
-      "accessContent": "The apps can be downloaded free of charge from the App Store (Apple) and Google Play (Android). Using them requires a Robi AI account.\n\nThe free version lets you create 4 invoices or quotes a month. Beyond that, a paid plan is needed (see the Terms of Sale); when purchased in the app, the payment terms of the App Store or Google Play also apply.",
+      "accessContent": "The apps can be downloaded free of charge from the App Store (Apple) and Google Play (Android). Using them requires a Robi AI account.\n\nA paid subscription is required (see the Terms of Sale); when purchased in the app, the payment terms of the App Store or Google Play also apply.",
       "account": "Creating an account",
       "accountContent": "You create an account with an email address and a password, or with Google or Apple. The same account works on the web and on all your devices.\n\nYou are responsible for the security of your credentials and of access to your device.",
       "features": "Mobile features",
@@ -662,16 +665,16 @@
     },
     "pricing": {
       "title": "Pricing",
-      "description": "Discover our simple and transparent pricing. 4 free invoices or quotes a month before upgrading to Pro. From €7.42/month billed annually.",
+      "description": "Discover our simple and transparent pricing. Unlimited invoices and quotes, no commitment. From €7.42/month billed annually.",
       "badge": "Transparent pricing",
       "heroTitle": "Simple pricing,",
       "heroTitleAccent": "huge ROI.",
       "heroSubtitle": "No hidden fees. No commitment. Cancel with one click.",
       "guarantees": "Our guarantees",
-      "freeTrial": "Free trial",
-      "freeTrialDesc": "4 free invoices or quotes a month to try. No credit card required.",
+      "freeTrial": "No commitment",
+      "freeTrialDesc": "Cancel the monthly plan anytime, in one click from the app.",
       "moneyBack": "No commitment",
-      "moneyBackDesc": "4 free invoices or quotes a month to try. Upgrade to Pro when you're ready.",
+      "moneyBackDesc": "Unlimited invoices and quotes from day one, no hidden limits.",
       "humanSupport": "Human support",
       "humanSupportDesc": "A real team that responds within 24 hours. No chatbot.",
       "faqTitle": "Pricing questions",
@@ -679,8 +682,8 @@
       "faq1a": "No, the displayed price is the final price. No setup fees, no commission on your invoices, no extra cost for features.",
       "faq2q": "Can I change plans?",
       "faq2a": "Yes, you can switch between plans at any time. The change takes effect immediately.",
-      "faq3q": "How does the free version work?",
-      "faq3a": "You can create 4 invoices or quotes a month for free, no commitment. If you want to continue, upgrade to the Pro version.",
+      "faq3q": "Can I cancel anytime?",
+      "faq3a": "Yes. There is no commitment: cancel in one click from the app and keep access until the end of the paid period.",
       "faq4q": "Do you offer discounts for nonprofits?",
       "faq4a": "Yes, we offer 50% off to associations and NGOs. Contact us with your registration number.",
       "faq5q": "Can I pay by bank transfer?",
