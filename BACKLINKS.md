@@ -135,11 +135,12 @@ Certains demanderont un partenariat/affiliation — tu as déjà AFFILIATION.md,
 ### B bis. Fiche annuaires IA anglophones (There's An AI For That, Futurepedia, Toolify, SaaSHub)
 
 Objectif (levier 1 de l'analyse Search Console, sept. 2026) : faire passer
-`/en/facture-ai` de la page 2 à la page 1 sur « invoice ai » / « ai invoice
-generator ». Toujours donner **cette URL**, pas la page d'accueil.
+la page anglaise de la page 2 à la page 1 sur « invoice ai » / « ai invoice
+generator ». Toujours donner **cette URL**, pas la page d'accueil
+(`/en/facture-ai` redirige en 301 vers elle depuis le 25/10/2026).
 
 - **Name**: Robi AI
-- **URL**: https://robi-app.com/en/facture-ai
+- **URL**: https://robi-app.com/en/ai-invoice-generator
 - **Tagline**: AI invoice generator — say it, Robi invoices it.
 - **Short description (≤ 160 chars)**:
   AI invoice generator for freelancers: describe the job by voice or text and
@@ -213,6 +214,17 @@ Merci !
 
 ## Suivi (mettre à jour ici)
 
+Le suivi vivant est dans l'admin : **Acquisition › segment Backlinks**
+(26 fiches importées le 08/12/2026 depuis `content/acquisition/backlinks-2026-12.json`).
+
+**Vérifié le 08/12/2026** : Robi n'apparaît dans aucun des 14 comparatifs lus.
+À ne pas démarcher (sites édités par un concurrent classé n°1 chez lui) :
+Selki, Dougs, logiciel-de-facturation.fr (Onify), VoFact. Futurepedia :
+497 $ et lien nofollow, à éviter. L'URL du comparatif 8 a changé
+(`…facturation-electronique-gratuits/`, sans « s » à électronique).
+
 | Date | Action | Statut | Lien obtenu |
 |------|--------|--------|-------------|
-| | | | |
+| 2026-09-13 | independant.io : pitch par formulaire | sans réponse, relance prévue le 10/12 | — |
+| 2026-12-08 | Brouillons A/B posés sur 4 fiches avec email (Tool Advisor, comparatif-facture-electronique.fr, Salesdorado, AI Compta) | à envoyer par Ralph depuis l'admin | — |
+| 2026-12-08 | SaaSHub : une page « Robi AI alternatives » existe déjà | à revendiquer (compte) | https://www.saashub.com/robi-ai-alternatives |

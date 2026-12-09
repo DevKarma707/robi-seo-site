@@ -1,0 +1,228 @@
+[
+  {
+    "company": "independant.io",
+    "contactName": "Guillaume Robez",
+    "role": "Co-fondateur, responsable éditorial",
+    "website": "https://independant.io/logiciel-facturation-freelance/",
+    "segment": "backlink",
+    "priority": 1,
+    "status": "contacted",
+    "seqStep": 1,
+    "nextActionDate": "2026-12-10",
+    "touches": [
+      { "date": "2026-09-13", "channel": "other", "note": "Pitch envoyé via le formulaire /contactez-nous/" }
+    ],
+    "source": "https://independant.io/logiciel-facturation-freelance/",
+    "notes": "Comparatif « Top 11 des logiciels de facturation pour freelance en 2026 », mis à jour le 02/12/2026 (Tiime, Indy, Shine, Evoliz, Abby, Qonto, macompta, Axonaut, Freebe, Sage 50, NeedMe). Aucun outil IA ou vocal, Robi toujours absent au 08/12. Liens partenaires go.independant.io. Pas d'email public : formulaire https://independant.io/contactez-nous/ (relance à faire par formulaire)."
+  },
+  {
+    "company": "Tool Advisor",
+    "contactName": "Gatien Guemas",
+    "role": "Fondateur, auteur du comparatif",
+    "email": "hello@tool-advisor.fr",
+    "website": "https://tool-advisor.fr/logiciel-facturation/comparatif/freelance/",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://tool-advisor.fr/contact/",
+    "notes": "Comparatif « Les 8 meilleurs logiciels de facturation pour freelance » mis à jour le 21/10/2026 (Abby, Indy, Freebe, Pennylane, Evoliz, Tiime, Sage, Macompta). Aucun outil IA ou vocal. Ils précisent que Quickbooks n'est plus conseillé depuis la fermeture de sa version française. Liens en affiliation."
+  },
+  {
+    "company": "Impli",
+    "contactName": "Edouard Gonet",
+    "role": "Créateur, consultant SaaS / IA",
+    "website": "https://www.impli.fr/comparatif/logiciel-facturation",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://www.impli.fr/comparatif/logiciel-facturation",
+    "notes": "Comparatif « 10 logiciels de facturation en 2026 (testés) », choix perso Shine Facture, quiz et vidéo comparative. Seul outil IA cité : Sellsy IA. L'auteur se présente comme consultant IA : angle facturation à la voix. Pas d'email public : formulaire https://www.impli.fr/contact."
+  },
+  {
+    "company": "comparatif-facture-electronique.fr",
+    "email": "contact@comparatif-facture-electronique.fr",
+    "website": "https://www.comparatif-facture-electronique.fr/meilleurs-logiciels-facturation-electronique-gratuits/",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://www.comparatif-facture-electronique.fr/mentions-legales/",
+    "notes": "Article « Facturation électronique gratuite : 4 plateformes agréées » (Indy, Tiime, Abby, Shine Facture), avec quiz, liens Affilae. Robi n'est pas plateforme agréée : angle Factur-X natif + formule gratuite, pour une autre page ou une mention à côté."
+  },
+  {
+    "company": "MoneyVox",
+    "contactName": "Sarah Bouget",
+    "role": "Autrice du comparatif",
+    "website": "https://www.moneyvox.fr/banque-pro/logiciel-de-facturation.php",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://www.moneyvox.fr/banque-pro/logiciel-de-facturation.php",
+    "notes": "Comparatif « Meilleur logiciel de facturation : comparatif 2026 » orienté banques pro (Pennylane, Tiime, Qonto, Indy, Shine, Abby, Finom, Hello bank Pro). Média finance : angle « l'IA arrive dans la facturation ». Pas d'email public : formulaire https://www.moneyvox.fr/contact.php."
+  },
+  {
+    "company": "Salesdorado",
+    "email": "bonjour@salesdorado.fr",
+    "website": "https://salesdorado.com/closing/logiciels-facturation/",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://salesdorado.com/contact/",
+    "notes": "Comparatif « Logiciel de facturation : comparatif des 10 meilleurs en 2026 », centré sur la conformité facture électronique. Robi absent."
+  },
+  {
+    "company": "Prompt Facile",
+    "website": "https://promptfacile.fr/logiciel-comptabilite-ia/",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://promptfacile.fr/logiciel-comptabilite-ia/",
+    "notes": "Article « Les meilleurs logiciels de comptabilité avec IA 2026 » qui compare ce que fait vraiment l'IA de chaque logiciel. Robi absent. Le meilleur angle pour Robi : IA et voix. Pas d'email public : formulaire https://promptfacile.fr/contact/."
+  },
+  {
+    "company": "AI Compta",
+    "email": "contact@aicompta.fr",
+    "website": "https://aicompta.fr/",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://aicompta.fr/",
+    "notes": "Site comparatif « Meilleures IA comptables 2026 ». Robi absent. Angle : la facturation dictée, côté émission des factures."
+  },
+  {
+    "company": "Comparateur e-Facturation",
+    "website": "https://comparateur-efacturation.fr/blog/meilleur-logiciel-facturation-auto-entrepreneur-2026",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://comparateur-efacturation.fr/blog/meilleur-logiciel-facturation-auto-entrepreneur-2026",
+    "notes": "Article « Meilleur logiciel facturation auto-entrepreneur 2026 (Top 5) » (Tiime, Indy, Abby, Freebe, Henrri), annonce 159 plateformes comparées. Demander une fiche Robi. Pas d'email public : formulaire https://comparateur-efacturation.fr/contact."
+  },
+  {
+    "company": "Portail Auto-Entrepreneur",
+    "website": "https://www.portail-autoentrepreneur.fr/academie/gestion-auto-entreprise/facturation/meilleur-logiciel-facturation-auto-entrepreneur",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://www.portail-autoentrepreneur.fr/academie/gestion-auto-entreprise/facturation/meilleur-logiciel-facturation-auto-entrepreneur",
+    "notes": "Comparatif novembre 2026 (Solo, Evoliz, Tiime, Henrri, Facture.net, Indy, Abby) fondé sur les pages tarifs. Aucun contact public trouvé (/contact en 404) : à chercher à la main."
+  },
+  {
+    "company": "Appvizer",
+    "website": "https://www.appvizer.fr/partenaires",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://help.appvizer.com/fr/articles/comment-referencer-un-logiciel-sur-appvizer",
+    "notes": "Annuaire SaaS FR, gratuit et sans engagement (inscription éditeur). Robi absent. Texte A de docs/MARQUE-WIKIDATA-ANNUAIRES.md, catégorie Facturation. Inscription : Ralph."
+  },
+  {
+    "company": "Les Pépites Tech",
+    "website": "https://lespepitestech.com/content-final",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://lespepitestech.com/offres-startups",
+    "notes": "Annuaire de startups FR, offre Starter gratuite (Supporter 79 € HT/an : ne pas prendre). Texte A. Inscription : Ralph."
+  },
+  {
+    "company": "SaaSHub",
+    "website": "https://www.saashub.com/robi-ai-alternatives",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://www.saashub.com/search?q=robi",
+    "notes": "Une page « Robi AI alternatives » existe déjà sans nous : la revendiquer (compte éditeur) et compléter la fiche avec le texte B. Gratuit. Action : Ralph."
+  },
+  {
+    "company": "AlternativeTo",
+    "website": "https://alternativeto.net/",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://wheretosubmit.org/guides/ai-tool-directories",
+    "notes": "Gratuit, compte requis, lien dofollow (DR 80). Se placer en alternative à Henrri, Freebe, Facture.net. Texte B. Inscription : Ralph."
+  },
+  {
+    "company": "Capterra / GetApp / Software Advice",
+    "website": "https://www.softwareadvice.com/vendor-listing-faq/",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://www.softwareadvice.com/vendor-listing-faq/",
+    "notes": "Gartner Digital Markets : fiche de base gratuite (un compte pour les trois annuaires). Ne pas prendre le clic payant. Sert ensuite aux avis clients. Texte B. Inscription : Ralph."
+  },
+  {
+    "company": "G2",
+    "website": "https://www.g2.com/",
+    "segment": "backlink",
+    "priority": 1,
+    "source": "https://blastra.io/blog/g2-capterra-vendor-pricing-compared/",
+    "notes": "Fiche éditeur gratuite, très citée par ChatGPT et Perplexity. Texte B. Inscription : Ralph (site bloqué aux vérifications automatiques)."
+  },
+  {
+    "company": "AI Valley",
+    "website": "https://aivalley.ai/submit-tool/",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://witscode.com/resources/saas-launch-playbook/ai-tool-directories",
+    "notes": "Annuaire IA, formulaire gratuit, lien dofollow. Passer par /submit-tool, pas par le bouton « Submit » du menu. Texte B bis de BACKLINKS.md."
+  },
+  {
+    "company": "BetaList",
+    "website": "https://betalist.com/",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://wheretosubmit.org/guides/ai-tool-directories",
+    "notes": "Lien dofollow, DR 70, file gratuite. Texte B. Inscription : Ralph."
+  },
+  {
+    "company": "Product Hunt",
+    "website": "https://www.producthunt.com/",
+    "segment": "backlink",
+    "priority": 2,
+    "source": "https://wheretosubmit.org/guides/ai-tool-directories",
+    "notes": "Gratuit, lien nofollow mais gros pic de trafic. Lancement préparé dans la tâche « Préparer le lancement Product Hunt » du tableau. Compte : Ralph."
+  },
+  {
+    "company": "Uneed",
+    "website": "https://www.uneed.best/",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://scienceofapps.com/blog/ai-tools-directories/",
+    "notes": "Mini-lancement gratuit avec file d'attente. Texte B."
+  },
+  {
+    "company": "Peerlist Launchpad",
+    "website": "https://peerlist.io/launchpad",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://peerlist.io/launchpad",
+    "notes": "Mini-lancement. Conditions non vérifiées (site bloqué) : regarder à l'inscription, ne rien payer."
+  },
+  {
+    "company": "Microlaunch",
+    "website": "https://microlaunch.net/",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "BACKLINKS.md — semaine 3",
+    "notes": "Mini-lancement. Conditions non vérifiées : regarder à l'inscription, ne rien payer."
+  },
+  {
+    "company": "There's An AI For That",
+    "website": "https://theresanaiforthat.com/",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://blastra.io/directories/ai-tool-directories/",
+    "notes": "Annuaire IA très cité par les IA. Frais de revue 49 $ selon Blastra, file gratuite selon wheretosubmit : vérifier sur place. PAYANT = décision de Ralph."
+  },
+  {
+    "company": "Toolify.ai",
+    "website": "https://www.toolify.ai/",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://blastra.io/directories/ai-tool-directories/",
+    "notes": "Annuaire IA, 99 $ selon deux sources, file gratuite selon une troisième. Dofollow incertain. PAYANT = décision de Ralph."
+  },
+  {
+    "company": "Future Tools",
+    "website": "https://www.futuretools.io/",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://witscode.com/resources/saas-launch-playbook/ai-tool-directories",
+    "notes": "Annuaire IA gratuit relu à la main, lien non suivi : visibilité seulement. Texte B bis."
+  },
+  {
+    "company": "UNIKT",
+    "website": "https://unikt.fr/referencer-sa-startup",
+    "segment": "backlink",
+    "priority": 3,
+    "source": "https://unikt.fr/referencer-sa-startup",
+    "notes": "Référencement gratuit de startups en France, conditions non lues. Texte A."
+  }
+]
