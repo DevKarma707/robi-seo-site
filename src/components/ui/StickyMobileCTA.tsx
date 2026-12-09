@@ -9,7 +9,7 @@ interface StickyMobileCTAProps {
 }
 
 export function StickyMobileCTA({
-  text = "Essayer gratuitement",
+  text = "Démarrer",
   href = "https://go.robi-app.com/?signup",
 }: StickyMobileCTAProps) {
   const [visible, setVisible] = useState(false);

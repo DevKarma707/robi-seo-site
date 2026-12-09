@@ -10,7 +10,7 @@
     "blog": "Blog",
     "tools": "Ferramentas",
     "login": "Entrar",
-    "signup": "Comece Grátis",
+    "signup": "Começar",
     "allIndustries": "Ver todos →",
     "faq": "FAQ"
   },
@@ -29,7 +29,7 @@
       "Notifique"
     ],
     "subtitle": "Deixe a IA cuidar de tudo.\nSimplifique suas faturas e receba mais rápido.",
-    "cta": "Comece Grátis",
+    "cta": "Começar agora",
     "secondaryCta": "Ver Demonstração"
   },
   "features": {
@@ -155,7 +155,10 @@
       "eSignature": "Assinatura eletrônica de orçamentos",
       "openTracking": "Aviso quando o cliente abre",
       "humanSupport": "Suporte humano em até 24 h"
-    }
+    },
+    "launchBadge": "OFERTA DE LANÇAMENTO",
+    "launchSub": "no 1º ano, depois {price}/ano",
+    "launchExtra": "ATÉ 31 DE DEZEMBRO"
   },
   "faq": {
     "title": "Perguntas & Respostas",
@@ -198,7 +201,7 @@
   "quoteSignature": {
     "title": "Nunca mais demore para mandar um orçamento por causa da formatação",
     "description": "Seu processo vira áudio: comande o IA para preparar o contrato antes mesmo do telefonema ou negócio ser fechado. É inovador, rápido e eleva sua assinatura autônoma.",
-    "cta": "Liberar Acesso Grátis",
+    "cta": "Começar",
     "mockupQuoteTitle": "Orçamento Visual e Direto - Robi AI",
     "stepCreated": "Nota criada com Inteligência Mapeada",
     "stepSent": "Expedido Oficialmente",
@@ -230,7 +233,7 @@
   "dashboard": {
     "title": "Crescimento contínuo à sua frente",
     "description": "Uma experiência limpa informando exatamente como e onde suas receitas aumentam em tempo real. Identifique funil e quem enrola em não pagar instantaneamente.",
-    "cta": "Assinatura Gratuita",
+    "cta": "Assinar",
     "quotes": "Propostas feitas",
     "invoices": "Faturas expedidas",
     "awaitingSignature": "Aguardando Visto Final",
@@ -245,7 +248,7 @@
   "cta": {
     "title": "Cansado de perder sábados preenchendo planilhas obscuras?",
     "subtitle": "Evolua ao longo de 20.000 independentes em ascensão com AI.",
-    "button": "Agir agora, Gratuitamente",
+    "button": "Começar agora",
     "subtext": "Selo Zero Taxa Oculta • Apenas Crescimento"
   },
   "footer": {
@@ -279,7 +282,7 @@
   "common": {
     "learnMore": "Descobrir segredo",
     "getStarted": "Iniciar agora no App",
-    "freeTrial": "Teste Beta Autônomo",
+    "freeTrial": "Sem fidelidade",
     "noCreditCard": "Zero compromisso em conta",
     "minutes": "min / tempo",
     "hours": "hrs / salvas",
@@ -328,7 +331,7 @@
       "pricingSubtitle": "Preços públicos verificados em {date}. Confirme sempre no site do fornecedor antes de decidir.",
       "perMonth": "/mês",
       "freeLabel": "Grátis",
-      "robiPriceNote": "Teste gratuito, sem cartão de crédito. Faturamento com IA incluído desde o início.",
+      "robiPriceNote": "Sem fidelidade, cancele quando quiser. Faturamento com IA incluído.",
       "verdictTitle": "O veredito em uma frase",
       "verdictBody": "{competitor} cobre o faturamento clássico; a Robi AI acrescenta IA conversacional, cobranças inteligentes e painéis automáticos.",
       "faqTitle": "Perguntas frequentes",
@@ -336,7 +339,7 @@
         "q1": "A Robi AI é uma boa alternativa ao {competitor}?",
         "a1": "Sim. A Robi AI cobre os fundamentos do {competitor} — orçamentos, faturas conformes, exportação contábil — e acrescenta criação de faturas por IA conversacional, cobranças automáticas inteligentes e painéis gerados automaticamente.",
         "q2": "Quanto custa a Robi AI em comparação com {competitor}?",
-        "a2": "A Robi AI custa {robiPrice} por mês, com teste gratuito e sem cartão de crédito. {competitorPricing}",
+        "a2": "A Robi AI custa {robiPrice} por mês, sem fidelidade. {competitorPricing}",
         "q3": "Posso migrar meus dados do {competitor}?",
         "a3": "Sim, a migração é gratuita e acompanhada. Você mantém seus clientes, produtos e histórico de faturas sem redigitar nada.",
         "q4": "As faturas da Robi AI são compatíveis com a legislação?",

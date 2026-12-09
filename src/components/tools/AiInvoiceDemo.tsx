@@ -228,7 +228,7 @@ export function AiInvoiceDemo({ locale }: { locale: string }) {
               href="https://go.robi-app.com/?signup"
               className="mt-4 inline-flex items-center gap-2 font-bold text-[#BEF221] hover:underline underline-offset-4"
             >
-              Create it for real — free, no card <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Create it for real <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -234,7 +234,7 @@ Concrètement : « facture 500 € pour Alice, prestation de conseil ». Trente 
 
 Pourquoi maintenant : depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, et l'émission devient obligatoire pour les TPE et indépendants en septembre 2027. Robi produit déjà du Factur-X natif : vous serez en règle sans changer vos habitudes.
 
-C'est gratuit pour quatre factures ou devis par mois, sans carte bancaire — de quoi juger sur pièce en cinq minutes : robi-app.com
+Offre de lancement : 59 € la première année jusqu'au 31 décembre, sans engagement ensuite : robi-app.com
 
 ${SIGN}`,
   },
@@ -249,7 +249,7 @@ Le principe : vous dictez ou vous écrivez une phrase, Robi sort la facture. « 
 
 Un point qui va vous concerner : l'émission de factures électroniques devient obligatoire pour les indépendants en septembre 2027. Robi produit déjà du Factur-X, le sujet est réglé d'avance.
 
-Quatre factures ou devis gratuits par mois, sans carte : robi-app.com
+Offre de lancement : 59 € la première année jusqu'au 31 décembre : robi-app.com
 
 Si ça vous parle, répondez-nous et nous vous ouvrons un accès complet pour tester sans limite.
 
@@ -266,7 +266,7 @@ Vous dictez : « devis pour {{societe}}, pose de 40 m² de carrelage, 3 200 € 
 
 Ce qui arrive : l'émission de factures électroniques devient obligatoire pour les artisans et TPE en septembre 2027. Robi est déjà au format Factur-X, rien à faire de votre côté.
 
-Gratuit pour commencer, sans carte bancaire : robi-app.com
+Offre de lancement : 59 € la première année jusqu'au 31 décembre : robi-app.com
 
 ${SIGN}`,
   },
@@ -362,7 +362,7 @@ Nous venons de lire votre comparatif des logiciels de facturation sur {{societe}
 
 C'est ce que fait Robi AI (robi-app.com) : on dicte « Prépare une facture de 500 € pour Alice » et le document conforme sort en 30 secondes — numérotation, mentions TVA, format Factur-X prêt pour la facture électronique. Relances d'impayés rédigées par l'IA, paiement en ligne intégré.
 
-Côté prix : gratuit pour 4 factures ou devis par mois, puis 14 €/mois ou 89 €/an.
+Côté prix : 14 €/mois sans engagement ou 89 €/an, et 59 € la première année jusqu'au 31 décembre.
 
 Nous vous ouvrons volontiers un accès complet pour le tester. Et si vous travaillez en affiliation, nous avons un programme.
 
@@ -401,7 +401,7 @@ ${SIGN}`,
 
 Nous remontons notre message, au cas où il serait passé sous la pile.
 
-Quatre factures ou devis gratuits par mois, sans carte bancaire, cinq minutes pour se faire une idée : robi-app.com
+Offre de lancement : 59 € la première année jusqu'au 31 décembre : robi-app.com
 
 Si le sujet n'est pas d'actualité, dites-le-nous simplement et nous ne reviendrons pas.
 

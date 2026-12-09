@@ -1282,7 +1282,7 @@ Peu importe votre pays, vous bénéficiez de toutes les fonctionnalités Robi AI
 ## Comment démarrer ?
 
 1. Rendez-vous sur **go.robi-app.com**
-2. Créez votre compte gratuitement (aucune carte bancaire requise)
+2. Créez votre compte et choisissez votre formule (sans engagement)
 3. Robi détecte automatiquement votre pays et votre devise
 4. Créez votre première facture en 30 secondes
 
@@ -1359,7 +1359,7 @@ No matter your country, you get the full Robi AI experience:
 ## How to Get Started
 
 1. Go to **go.robi-app.com**
-2. Create your free account (no credit card required)
+2. Create your account and pick your plan (no commitment)
 3. Robi automatically detects your country and currency
 4. Create your first invoice in 30 seconds
 
@@ -1436,7 +1436,7 @@ Sin importar tu país, accedes a todas las funcionalidades de Robi AI:
 ## ¿Cómo empezar?
 
 1. Ve a **go.robi-app.com**
-2. Crea tu cuenta gratis (sin tarjeta de crédito)
+2. Crea tu cuenta y elige tu plan (sin permanencia)
 3. Robi detecta automáticamente tu país y tu moneda
 4. Crea tu primera factura en 30 segundos
 
@@ -1513,7 +1513,7 @@ Independente do seu país, você tem acesso a todas as funcionalidades do Robi A
 ## Como começar?
 
 1. Acesse **go.robi-app.com**
-2. Crie sua conta grátis (sem cartão de crédito)
+2. Crie sua conta e escolha seu plano (sem fidelidade)
 3. O Robi detecta automaticamente seu país e sua moeda
 4. Crie sua primeira fatura em 30 segundos
 
