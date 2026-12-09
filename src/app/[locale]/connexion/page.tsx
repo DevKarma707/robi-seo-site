@@ -118,6 +118,10 @@ export async function generateMetadata({
     title: { absolute: c.metaTitle },
     description: c.metaDescription,
     openGraph: { title: c.metaTitle, description: c.metaDescription, type: "website", siteName: "Robi AI" },
+    // /en/login captait « my robi login », « robi app login »… : des clients de
+    // l'opérateur télécom Robi (Bangladesh), pas des prospects. Décembre 2026 :
+    // ×20 d'impressions pour rien, qui faussaient les chiffres SEO. FR/ES restent indexées.
+    ...(langOf(locale) === "en" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
