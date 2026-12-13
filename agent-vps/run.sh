@@ -37,6 +37,8 @@ cd "$WEB"
 echo "=== $(date '+%F %H:%M') KANBAN ===" >> "$LOG"
 lancer "$D/prompt-kanban.md" >> "$LOG" 2>&1
 cd "$WEB" && git checkout -q main 2>/dev/null; cd /home/robi/ROBI_APP && git checkout -q main 2>/dev/null
+# run.sh lui-même : remplacé ici, avant toute sortie (nouveau fichier, celui en cours reste lu jusqu'au bout).
+cp "$WEB/agent-vps/run.sh" "$D/run.sh.new" && chmod 755 "$D/run.sh.new" && mv "$D/run.sh.new" "$D/run.sh"
 # Point de la semaine : le lundi seulement (Ralph ne veut pas de message Telegram chaque matin).
 [[ $(date +%u) == 1 ]] || { echo "=== $(date '+%F %H:%M') FIN (pas de point, ce n'est pas lundi) ===" >> "$LOG"; exit 0; }
 POINT=$(cd "$WEB" && lancer "$D/prompt-resultats.md" 2>>"$LOG" | tail -c 3000)
@@ -51,6 +53,4 @@ ${POINT:-point indisponible}
 
 Passages de l'agent (7 jours) : ${R:-rien à signaler}" >/dev/null
 fi
-# run.sh lui-même : remplacé à la fin (nouveau fichier, celui en cours reste lu jusqu'au bout).
-cp "$WEB/agent-vps/run.sh" "$D/run.sh.new" && chmod 755 "$D/run.sh.new" && mv "$D/run.sh.new" "$D/run.sh"
 exit 0
