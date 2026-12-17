@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart2, FileText, LogOut, ArrowUpRight, RefreshCw, Gauge, HeartPulse, Menu, X, Target, Megaphone, ListChecks, FolderOpen, CalendarDays, Compass, TrendingDown, Search, Wallet, BadgeEuro } from "lucide-react";
+import { BarChart2, FileText, LogOut, ArrowUpRight, RefreshCw, Gauge, HeartPulse, Menu, X, Target, Megaphone, ListChecks, FolderOpen, CalendarDays, Compass, TrendingDown, Search, Wallet, BadgeEuro, Settings } from "lucide-react";
 import {
   auth, onAuthStateChanged, signInWithGoogle, signOut, isAllowedEmail, firebaseReady,
   subscribeToArticles, subscribeToVisits, type Article, type VisitStats, type User,
@@ -24,14 +24,15 @@ import KanbanTab from "@/components/admin/KanbanTab";
 import FichiersTab from "@/components/admin/FichiersTab";
 import ReseauxTab from "@/components/admin/ReseauxTab";
 import AdsTab from "@/components/admin/AdsTab";
+import ReglagesTab from "@/components/admin/ReglagesTab";
 import ThemePicker from "@/components/admin/ThemePicker";
 import ModeToggle from "@/components/admin/ModeToggle";
 import { Toaster } from "@/components/admin/toast";
 import { focusRing } from "@/components/admin/ui";
 
-type Tab = "cockpit" | "pilotage" | "depenses" | "kanban" | "reseaux" | "ads" | "fichiers" | "sante" | "produit" | "acquisition" | "influenceurs" | "analytics" | "seo" | "blog" | "lancement";
+type Tab = "cockpit" | "pilotage" | "depenses" | "kanban" | "reseaux" | "ads" | "fichiers" | "sante" | "produit" | "acquisition" | "influenceurs" | "analytics" | "seo" | "blog" | "lancement" | "reglages";
 
-const TABS: readonly Tab[] = ["cockpit", "pilotage", "depenses", "kanban", "reseaux", "ads", "fichiers", "sante", "produit", "acquisition", "influenceurs", "analytics", "seo", "blog", "lancement"];
+const TABS: readonly Tab[] = ["cockpit", "pilotage", "depenses", "kanban", "reseaux", "ads", "fichiers", "sante", "produit", "acquisition", "influenceurs", "analytics", "seo", "blog", "lancement", "reglages"];
 
 /** « Relances » n'est plus un onglet : son interrupteur vit en bas d'Acquisition.
  *  Un ancien lien `#lancement` (ou le Cockpit) y mène encore. */
@@ -223,6 +224,7 @@ export default function AdminPage() {
     { label: "Travail", items: [
       { id: "kanban", label: "Tâches", icon: <ListChecks {...ICON} /> },
       { id: "fichiers", label: "Fichiers", icon: <FolderOpen {...ICON} /> },
+      { id: "reglages", label: "Réglages", icon: <Settings {...ICON} /> },
     ] },
   ];
   const NAV = NAV_GROUPS.flatMap((g) => g.items);
@@ -245,6 +247,7 @@ export default function AdminPage() {
       : "Ce qu'on vise, où on ranke, quelle page doit ranker",
     blog: `${articles.filter((a) => a.published).length} publiés · ${articles.filter((a) => !a.published).length} brouillons`,
     lancement: "Relances e-mail des inscrits",
+    reglages: "Comptes de réseaux sociaux branchés",
   };
 
   const navButton = (t: NavItem) => {
@@ -366,6 +369,7 @@ export default function AdminPage() {
             {tab === "analytics" && <AnalyticsTab visits={visits} />}
             {tab === "seo" && <SeoTab keywords={seoKeywords} />}
             {tab === "blog" && <BlogTab articles={articles} />}
+            {tab === "reglages" && <ReglagesTab />}
           </div>
         </div>
       </main>
