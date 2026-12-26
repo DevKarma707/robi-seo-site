@@ -259,7 +259,25 @@
     "button": "Empezar ahora",
     "subtext": "Sin permanencia • Cancela cuando quieras"
   },
+  "cookies": {
+    "title": "Respetamos tu privacidad",
+    "description": "Usamos cookies de medición de audiencia y de afiliación. Solo se instalan con tu consentimiento.",
+    "learnMore": "Más información",
+    "essentialTitle": "Cookies esenciales",
+    "essentialDescription": "Necesarias para el funcionamiento del sitio. Siempre activas.",
+    "alwaysOn": "Siempre activas",
+    "analyticsTitle": "Cookies analíticas",
+    "analyticsDescription": "Google Analytics: medir la audiencia y mejorar el sitio.",
+    "marketingTitle": "Cookies de marketing",
+    "marketingDescription": "Seguimiento de los programas de afiliación (Tolt, Reditus) y medición de nuestros anuncios de Meta (Facebook, Instagram).",
+    "savePreferences": "Guardar mis preferencias",
+    "acceptAll": "Aceptar todo",
+    "rejectAll": "Rechazar todo",
+    "customize": "Personalizar"
+  },
   "footer": {
+    "cguWeb": "Condiciones de uso (app web)",
+    "cguMobile": "Condiciones de uso (app móvil)",
     "description": "El asistente de IA que te ahorra 10 horas al mes en facturación.",
     "product": "Producto",
     "industries": "Industrias",

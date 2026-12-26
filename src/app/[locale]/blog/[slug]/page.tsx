@@ -1180,7 +1180,7 @@ Para empezar a emitir facturas, necesitas:
 
 ## 3. El SAT y los PACs
 
-Puedes facturar directamente en el portal del SAT (gratuito pero a veces lento) o utilizar un **PAC** (Proveedor Autorizado de Certificación) integrado en herramientas como **Robi AI**. Esto automatiza el proceso y te permite enviar la factura en PDF y XML a tu cliente con un solo clic.
+Puedes facturar directamente en el portal del SAT (gratuito pero a veces lento) o utilizar un **PAC** (Proveedor Autorizado de Certificación), que timbra el CFDI y te entrega el XML y el PDF para tu cliente. **Robi AI no timbra CFDI**: te sirve para preparar tus cotizaciones y dar seguimiento a tus cobros, pero la factura fiscal debe emitirse con el SAT o con un PAC.
 
 ## 4. Conceptos y Claves de Producto
 
@@ -1194,7 +1194,7 @@ Si emites una factura con método de pago "PPD" (Pago en Parcialidades o Diferid
 
 ## Conclusión
 
-La facturation electrónica en México puede parecer compleja, pero con el orden adecuado y las herramientas correctas, se vuelve un proceso de pocos minutos. ¡Usa **Robi AI** para simplificar tu administración y enfocarte en lo que mejor sabes hacer!`,
+La facturación electrónica en México puede parecer compleja, pero con el orden adecuado y las herramientas correctas, se vuelve un proceso de pocos minutos. Usa **Robi AI** para tus cotizaciones y tus recordatorios de pago, y el SAT o un PAC para el timbrado.`,
     fr: `## Introduction à la Facturation Électronique au Mexique
 
 Si vous êtes freelance ou entrepreneur au Mexique, vous avez sûrement entendu parler du **CFDI 4.0**. Depuis 2023, c'est la seule version valide pour émettre des justificatifs fiscaux auprès du **SAT**.
@@ -1210,9 +1210,27 @@ Pour facturer, vous devez posséder :
 - Votre **e.firma** (signature électronique).
 - Un **Certificat de Sceau Numérique (CSD)**.
 
-## 3. Simplifier avec Robi AI
+## 3. Émettre la facture : SAT ou PAC
 
-Plutôt que d'utiliser le portail complexe du SAT, **Robi AI** vous permet de générer vos documents conformes rapidement et de les envoyer au format XML et PDF à vos clients mexicains.`,
+Le CFDI doit être certifié, soit sur le portail du SAT, soit par un **PAC** (prestataire agréé). **Robi AI ne certifie pas les CFDI** : il vous sert à préparer vos devis et à suivre vos paiements, mais la facture fiscale mexicaine doit passer par le SAT ou un PAC.`,
+    en: `## Introduction to E-Invoicing in Mexico
+
+If you are a freelancer or business owner in Mexico, you have probably heard of **CFDI 4.0**. Since 2023, it has been the only valid version for issuing tax receipts with the **SAT**.
+
+## 1. What is CFDI 4.0?
+
+The **Comprobante Fiscal Digital por Internet (CFDI)** is Mexico's electronic invoice. Version 4.0 sets strict rules on the recipient's name, postal code and tax regime.
+
+## 2. What Freelancers Need
+
+To issue invoices, you need:
+- A valid **RFC**.
+- Your **e.firma** (electronic signature).
+- A **Digital Seal Certificate (CSD)**.
+
+## 3. Issuing the Invoice: SAT or PAC
+
+A CFDI must be certified, either on the SAT portal or by a **PAC** (authorised certification provider). **Robi AI does not certify CFDI**: use it to prepare your quotes and follow up on payments, but the Mexican tax invoice has to go through the SAT or a PAC.`,
   },
   "robi-disponible-16-pays": {
     fr: `## Robi AI s'internationalise : 16 pays, 4 langues, 1 seul outil
@@ -1288,9 +1306,9 @@ Peu importe votre pays, vous bénéficiez de toutes les fonctionnalités Robi AI
 
 ## Conclusion
 
-Robi AI, c'est désormais **16 pays, 4 langues, des milliers de freelances**. Que vous soyez plombier à Paris, développeur à Amsterdam ou photographe à Melbourne — Robi vous accompagne pour facturer sans effort.
+Robi AI, c'est désormais **16 pays et 4 langues**. Que vous soyez plombier à Paris, développeur à Amsterdam ou photographe à Melbourne — Robi vous accompagne pour facturer sans effort.
 
-**Essayez Robi AI gratuitement dès aujourd'hui sur go.robi-app.com**`,
+**Découvrez Robi AI sur go.robi-app.com**`,
 
     en: `## Robi AI Goes Global: 16 Countries, 4 Languages, 1 Tool
 
@@ -1365,9 +1383,9 @@ No matter your country, you get the full Robi AI experience:
 
 ## Conclusion
 
-Robi AI is now in **16 countries, 4 languages, serving thousands of freelancers**. Whether you're a plumber in Paris, a developer in Amsterdam, or a photographer in Melbourne — Robi helps you invoice effortlessly.
+Robi AI is now in **16 countries and 4 languages**. Whether you're a plumber in Paris, a developer in Amsterdam, or a photographer in Melbourne — Robi helps you invoice effortlessly.
 
-**Try Robi AI for free today at go.robi-app.com**`,
+**Discover Robi AI at go.robi-app.com**`,
 
     es: `## Robi AI se Internacionaliza: 16 Países, 4 Idiomas, 1 Herramienta
 
@@ -1442,9 +1460,9 @@ Sin importar tu país, accedes a todas las funcionalidades de Robi AI:
 
 ## Conclusión
 
-Robi AI ya está en **16 países, 4 idiomas, miles de freelances**. Ya seas fontanero en París, desarrollador en Ámsterdam o fotógrafo en Melbourne — Robi te acompaña para facturar sin esfuerzo.
+Robi AI ya está en **16 países y 4 idiomas**. Ya seas fontanero en París, desarrollador en Ámsterdam o fotógrafo en Melbourne — Robi te acompaña para facturar sin esfuerzo.
 
-**Prueba Robi AI gratis hoy en go.robi-app.com**`,
+**Descubre Robi AI en go.robi-app.com**`,
 
     "pt-BR": `## Robi AI se Internacionaliza: 16 Países, 4 Idiomas, 1 Ferramenta
 
@@ -1519,9 +1537,9 @@ Independente do seu país, você tem acesso a todas as funcionalidades do Robi A
 
 ## Conclusão
 
-O Robi AI agora está em **16 países, 4 idiomas, milhares de freelancers**. Seja você encanador em Paris, desenvolvedor em Amsterdã ou fotógrafo em Melbourne — o Robi te acompanha para faturar sem esforço.
+O Robi AI agora está em **16 países e 4 idiomas**. Seja você encanador em Paris, desenvolvedor em Amsterdã ou fotógrafo em Melbourne — o Robi te acompanha para faturar sem esforço.
 
-**Experimente o Robi AI gratuitamente hoje em go.robi-app.com**`,
+**Conheça o Robi AI em go.robi-app.com**`,
   },
 };
 

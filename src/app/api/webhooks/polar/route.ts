@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyPolarSignature, toMajorUnits } from "@/lib/polarWebhook";
+import { verifyPolarSignature, saleFromPolarEvent } from "@/lib/polarWebhook";
 import { sendMetaEvent } from "@/lib/metaCapi";
 
 /**
@@ -36,20 +36,10 @@ export async function POST(req: NextRequest) {
   const event = JSON.parse(rawBody);
   console.log(`[POLAR WEBHOOK] Received event: ${event.type}`);
 
-  // 2. Handle relevant events (payments/subscriptions)
-  // Possible types: order.created, subscription.created
-  if (event.type === "order.created" || event.type === "subscription.created") {
-    const data = event.data;
-    const customerEmail = data.customer_email || data.user?.email;
-    const amount = data.amount || data.price_amount;
-    const currency = data.currency || "usd";
-    const transactionId = data.id;
-
-    if (!customerEmail) {
-      console.warn("[POLAR WEBHOOK] No customer email found in event data");
-      return NextResponse.json({ success: true, message: "No email, skipped" });
-    }
-
+  // 2. Une commande payée = une vente. Les abonnements émettent aussi une
+  // commande à chaque paiement : les compter en plus ferait des doublons.
+  const sale = saleFromPolarEvent(event);
+  if (sale) {
     // 3. Notify Tolt
     if (TOLT_API_KEY) {
       try {
@@ -60,30 +50,26 @@ export async function POST(req: NextRequest) {
             Authorization: `Bearer ${TOLT_API_KEY}`,
           },
           body: JSON.stringify({
-            customer_id: customerEmail, // Using email as ID for tracking
-            amount: toMajorUnits(amount),
-            currency: currency.toUpperCase(),
-            external_id: transactionId,
+            customer_id: sale.email, // Using email as ID for tracking
+            amount: sale.amount,
+            currency: sale.currency,
+            external_id: sale.id,
           }),
         });
-        console.log(`[TOLT] Transaction reported for ${customerEmail}`);
+        console.log(`[TOLT] Transaction reported for ${sale.id}`);
       } catch (err) {
         console.error("[TOLT ERROR]", err);
       }
     }
 
     // 4. Meta (API Conversions) : l'achat réel, pour le ROI des pubs.
-    // Seulement sur order.created — un abonnement émet aussi un order à chaque
-    // paiement, compter subscription.created en plus ferait un doublon.
-    if (event.type === "order.created") {
-      await sendMetaEvent({
-        eventName: "Purchase",
-        eventId: `polar_${transactionId}`,
-        email: customerEmail,
-        value: toMajorUnits(amount) ?? undefined,
-        currency,
-      });
-    }
+    await sendMetaEvent({
+      eventName: "Purchase",
+      eventId: `polar_${sale.id}`,
+      email: sale.email,
+      value: sale.amount,
+      currency: sale.currency,
+    });
 
     // 5. Notify Reditus
     if (REDITUS_API_KEY) {
@@ -95,14 +81,14 @@ export async function POST(req: NextRequest) {
             Authorization: `Bearer ${REDITUS_API_KEY}`,
           },
           body: JSON.stringify({
-            email: customerEmail,
-            amount: toMajorUnits(amount),
-            currency: currency.toUpperCase(),
-            external_id: transactionId,
-            idempotency_key: `polar_${transactionId}`,
+            email: sale.email,
+            amount: sale.amount,
+            currency: sale.currency,
+            external_id: sale.id,
+            idempotency_key: `polar_${sale.id}`,
           }),
         });
-        console.log(`[REDITUS] Payment reported for ${customerEmail}`);
+        console.log(`[REDITUS] Payment reported for ${sale.id}`);
       } catch (err) {
         console.error("[REDITUS ERROR]", err);
       }

@@ -109,10 +109,10 @@ export function Pricing({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <ScrollReveal className="text-center mb-14">
           <h2 className="text-3xl md:text-5xl font-black text-white mb-5 tracking-tight">
-            {title || "Des prix simples, sans frais cachés"}
+            {title || p.title}
           </h2>
           <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
-            {subtitle || "Choisissez le plan qui correspond à votre croissance."}
+            {subtitle || p.subtitle}
           </p>
         </ScrollReveal>
 

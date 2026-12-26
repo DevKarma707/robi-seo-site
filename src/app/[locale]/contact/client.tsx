@@ -32,12 +32,12 @@ export function ContactForm({ dict }: ContactFormProps) {
     email: "",
     subject: "general",
     message: "",
+    website: "",
   });
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
   );
-  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -54,33 +54,6 @@ export function ContactForm({ dict }: ContactFormProps) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
-    setErrorMessage("");
-
-    // Client-side validation
-    if (!formData.name.trim()) {
-      setStatus("error");
-      setErrorMessage("Please enter your name");
-      return;
-    }
-
-    if (!formData.email.trim()) {
-      setStatus("error");
-      setErrorMessage("Please enter your email");
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setStatus("error");
-      setErrorMessage("Please enter a valid email address");
-      return;
-    }
-
-    if (formData.message.trim().length < 10) {
-      setStatus("error");
-      setErrorMessage("Message must be at least 10 characters long");
-      return;
-    }
 
     try {
       const response = await fetch("/api/contact", {
@@ -91,13 +64,8 @@ export function ContactForm({ dict }: ContactFormProps) {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-
       if (!response.ok) {
         setStatus("error");
-        setErrorMessage(
-          data.error || dict.form.error
-        );
         return;
       }
 
@@ -107,15 +75,15 @@ export function ContactForm({ dict }: ContactFormProps) {
         email: "",
         subject: "general",
         message: "",
+        website: "",
       });
 
       // Reset status after 5 seconds
       setTimeout(() => {
         setStatus("idle");
       }, 5000);
-    } catch (error) {
+    } catch {
       setStatus("error");
-      setErrorMessage(dict.form.error);
     }
   };
 
@@ -132,6 +100,8 @@ export function ContactForm({ dict }: ContactFormProps) {
         <input
           id="name"
           type="text"
+          required
+          maxLength={80}
           name="name"
           value={formData.name}
           onChange={handleChange}
@@ -149,6 +119,8 @@ export function ContactForm({ dict }: ContactFormProps) {
         <input
           id="email"
           type="email"
+          required
+          maxLength={120}
           name="email"
           value={formData.email}
           onChange={handleChange}
@@ -186,6 +158,9 @@ export function ContactForm({ dict }: ContactFormProps) {
         <textarea
           id="message"
           name="message"
+          required
+          minLength={10}
+          maxLength={5000}
           value={formData.message}
           onChange={handleChange}
           placeholder={dict.form.placeholder_message}
@@ -195,11 +170,23 @@ export function ContactForm({ dict }: ContactFormProps) {
         />
       </div>
 
+      {/* Champ piège : invisible pour un humain, rempli par les robots. */}
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+
       {/* Error Message */}
       {status === "error" && (
         <div className="mb-6 flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-lg">
           <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-          <p className="text-red-700">{errorMessage}</p>
+          <p className="text-red-700">{dict.form.error}</p>
         </div>
       )}
 
@@ -220,7 +207,7 @@ export function ContactForm({ dict }: ContactFormProps) {
         {status === "loading" ? (
           <>
             <div className="w-5 h-5 border-2 border-[#0D0630] border-t-transparent rounded-full animate-spin" />
-            <span>Sending...</span>
+            <span>{dict.form.submit}…</span>
           </>
         ) : (
           <>

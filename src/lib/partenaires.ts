@@ -70,7 +70,7 @@ export const mailConfigured = () => CONFIGURED;
 export const adminEmail = () =>
   process.env.ADMIN_EMAIL || process.env.SMTP_OUTREACH_REPLY_TO || process.env.SMTP_OUTREACH_USER || null;
 
-export async function sendPartnerMail(input: { to: string; subject: string; html: string; text: string }): Promise<boolean> {
+export async function sendPartnerMail(input: { to: string; subject: string; html: string; text: string; replyTo?: string }): Promise<boolean> {
   if (!CONFIGURED) {
     console.warn("[partenaires] SMTP non configuré, mail non envoyé :", input.subject);
     return false;
@@ -79,7 +79,7 @@ export async function sendPartnerMail(input: { to: string; subject: string; html
     await transporter().sendMail({
       from: process.env.SMTP_OUTREACH_FROM || process.env.SMTP_OUTREACH_USER,
       to: input.to,
-      replyTo: process.env.SMTP_OUTREACH_REPLY_TO || undefined,
+      replyTo: input.replyTo || process.env.SMTP_OUTREACH_REPLY_TO || undefined,
       subject: input.subject,
       text: input.text,
       html: input.html,
