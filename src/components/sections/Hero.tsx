@@ -15,10 +15,19 @@ import { apresChargement } from "@/lib/apresChargement";
 
 // Fond WebGL chargé à part, sans rendu serveur : le héro s'affiche d'abord sur l'Amethyst.
 const Shader = dynamic(() => import("@/components/ui/HeroShaderBackground"), { ssr: false });
+/** Sans WebGL, Paper Shaders lève une erreur : on garde alors le fond Amethyst uni. */
+function webglDisponible() {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!canvas.getContext("webgl2");
+  } catch {
+    return false;
+  }
+}
 /** Le fond n'est demandé qu'une fois la page affichée : il ralentissait le titre et le bouton. */
 function HeroShaderBackground() {
   const [pret, setPret] = useState(false);
-  useEffect(() => apresChargement(() => setPret(true)), []);
+  useEffect(() => apresChargement(() => setPret(webglDisponible())), []);
   return pret ? <Shader /> : null;
 }
 import type { HeroStoryCopy } from "@/lib/i18n/heroStory";
