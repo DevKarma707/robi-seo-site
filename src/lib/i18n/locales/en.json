@@ -258,7 +258,25 @@
     "button": "Get started now",
     "subtext": "No commitment • Cancel anytime"
   },
+  "cookies": {
+    "title": "We respect your privacy",
+    "description": "We use audience measurement and affiliate cookies. They are only set with your consent.",
+    "learnMore": "Learn more",
+    "essentialTitle": "Essential cookies",
+    "essentialDescription": "Required for the site to work. Always on.",
+    "alwaysOn": "Always on",
+    "analyticsTitle": "Analytics cookies",
+    "analyticsDescription": "Google Analytics — to measure traffic and improve the site.",
+    "marketingTitle": "Marketing cookies",
+    "marketingDescription": "Affiliate programme tracking (Tolt, Reditus) and measurement of our Meta ads (Facebook, Instagram).",
+    "savePreferences": "Save my choices",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "customize": "Customize"
+  },
   "footer": {
+    "cguWeb": "Terms of Use (web app)",
+    "cguMobile": "Terms of Use (mobile app)",
     "aiInvoice": "AI invoice",
     "description": "The AI assistant that saves you 10 hours per month on invoicing.",
     "product": "Product",

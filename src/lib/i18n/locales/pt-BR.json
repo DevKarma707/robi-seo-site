@@ -251,7 +251,26 @@
     "button": "Começar agora",
     "subtext": "Selo Zero Taxa Oculta • Apenas Crescimento"
   },
+  "cookies": {
+    "title": "Respeitamos sua privacidade",
+    "description": "Usamos cookies de medição de audiência e de afiliação. Eles só são instalados com o seu consentimento.",
+    "learnMore": "Saber mais",
+    "essentialTitle": "Cookies essenciais",
+    "essentialDescription": "Necessários para o funcionamento do site. Sempre ativos.",
+    "alwaysOn": "Sempre ativos",
+    "analyticsTitle": "Cookies analíticos",
+    "analyticsDescription": "Google Analytics: medir a audiência e melhorar o site.",
+    "marketingTitle": "Cookies de marketing",
+    "marketingDescription": "Acompanhamento dos programas de afiliação (Tolt, Reditus) e medição dos nossos anúncios Meta (Facebook, Instagram).",
+    "savePreferences": "Salvar minhas escolhas",
+    "acceptAll": "Aceitar tudo",
+    "rejectAll": "Recusar tudo",
+    "customize": "Personalizar"
+  },
   "footer": {
+    "cguWeb": "Termos de uso (app web)",
+    "cguMobile": "Termos de uso (app móvel)",
+    "manageCookies": "Gerenciar cookies",
     "description": "A melhor IA que você terá adquirido e nunca achou que seria dependente. 15 horas salvas todo mês é o padrão Robi.",
     "product": "Ecossistema Virtual",
     "industries": "Vertical Profissional",

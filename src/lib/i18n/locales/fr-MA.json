@@ -258,6 +258,22 @@
     "button": "Démarrer maintenant",
     "subtext": "Sans engagement • Résiliable à tout moment"
   },
+  "cookies": {
+    "title": "Nous respectons votre vie privée",
+    "description": "Nous utilisons des cookies de mesure d'audience et d'affiliation. Ils ne sont déposés qu'avec votre accord.",
+    "learnMore": "En savoir plus",
+    "essentialTitle": "Cookies essentiels",
+    "essentialDescription": "Nécessaires au fonctionnement du site. Toujours actifs.",
+    "alwaysOn": "Toujours actifs",
+    "analyticsTitle": "Cookies analytiques",
+    "analyticsDescription": "Google Analytics — mesurer l'audience et améliorer le site.",
+    "marketingTitle": "Cookies marketing",
+    "marketingDescription": "Suivi des programmes d'affiliation (Tolt, Reditus) et mesure de nos publicités Meta (Facebook, Instagram).",
+    "savePreferences": "Enregistrer mes choix",
+    "acceptAll": "Tout accepter",
+    "rejectAll": "Tout refuser",
+    "customize": "Personnaliser"
+  },
   "footer": {
     "description": "L'assistant IA qui vous fait gagner 10h par mois sur votre facturation.",
     "product": "Produit",

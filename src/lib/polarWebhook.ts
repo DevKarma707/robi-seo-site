@@ -93,3 +93,30 @@ export const toMajorUnits = (amountInCents: unknown): number | null => {
   if (!Number.isFinite(n)) return null;
   return n / 100;
 };
+
+export interface PolarSale {
+  id: string;
+  email: string;
+  amount: number;
+  currency: string;
+}
+
+/**
+ * La vente contenue dans un événement Polar, ou `null` s'il n'y a rien à
+ * compter.
+ *
+ * Une commande porte `customer.email` et `total_amount` (en centimes). Polar
+ * l'annonce dès sa création, parfois avant l'encaissement : seule une commande
+ * payée compte. `order.created` puis `order.paid` peuvent arriver pour le même
+ * achat, avec le même identifiant : c'est lui qui sert à dédoublonner.
+ */
+export const saleFromPolarEvent = (event: { type?: string; data?: Record<string, unknown> }): PolarSale | null => {
+  if (event.type !== "order.created" && event.type !== "order.paid") return null;
+  const data = event.data ?? {};
+  if (event.type === "order.created" && data.paid !== true && data.status !== "paid") return null;
+
+  const email = (data.customer as { email?: unknown } | null | undefined)?.email;
+  const amount = toMajorUnits(data.total_amount);
+  if (typeof data.id !== "string" || typeof email !== "string" || !email || !amount || amount <= 0) return null;
+  return { id: data.id, email, amount, currency: String(data.currency || "eur").toUpperCase() };
+};

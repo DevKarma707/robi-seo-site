@@ -9,7 +9,7 @@
  *   npx tsx scripts/checkPolarWebhook.ts
  */
 import crypto from 'crypto';
-import { verifyPolarSignature, toMajorUnits, DEFAULT_TOLERANCE_SEC } from '../src/lib/polarWebhook';
+import { verifyPolarSignature, toMajorUnits, saleFromPolarEvent, DEFAULT_TOLERANCE_SEC } from '../src/lib/polarWebhook';
 
 const SECRET = 'whsec_secret_de_test';
 const NOW = Date.UTC(2026, 8, 14, 1, 0, 0);
@@ -68,6 +68,18 @@ console.log('\nMontant transmis aux plateformes d’affiliation');
 check('convertit les centimes', toMajorUnits(5900) === 59);
 check('rend null plutôt que NaN quand le montant manque', toMajorUnits(undefined) === null);
 check('rend null sur une valeur non numérique', toMajorUnits('abc') === null);
+
+console.log('\nVente lue dans l’événement');
+const order = { id: 'ord_1', paid: true, status: 'paid', total_amount: 5900, currency: 'eur', customer: { email: 'client@exemple.fr' } };
+check('lit l’e-mail et le montant d’une commande payée',
+    JSON.stringify(saleFromPolarEvent({ type: 'order.paid', data: order })) ===
+    JSON.stringify({ id: 'ord_1', email: 'client@exemple.fr', amount: 59, currency: 'EUR' }));
+check('compte une commande créée déjà payée', saleFromPolarEvent({ type: 'order.created', data: order }) !== null);
+check('ignore une commande pas encore payée',
+    saleFromPolarEvent({ type: 'order.created', data: { ...order, paid: false, status: 'pending' } }) === null);
+check('ignore une commande à 0 €', saleFromPolarEvent({ type: 'order.paid', data: { ...order, total_amount: 0 } }) === null);
+check('ignore un abonnement, déjà compté par sa commande',
+    saleFromPolarEvent({ type: 'subscription.created', data: order }) === null);
 
 console.log(`\n${ok} vérifications passées, ${failures.length} échouées`);
 if (failures.length) { failures.forEach((f) => console.log('  -', f)); process.exit(1); }

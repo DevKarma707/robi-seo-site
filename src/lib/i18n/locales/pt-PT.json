@@ -259,6 +259,22 @@
     "button": "Começar agora",
     "subtext": "Sem fidelização • Cancela quando quiseres"
   },
+  "cookies": {
+    "title": "Respeitamos a tua privacidade",
+    "description": "Usamos cookies de medição de audiência e de afiliação. Só são instalados com o teu consentimento.",
+    "learnMore": "Saber mais",
+    "essentialTitle": "Cookies essenciais",
+    "essentialDescription": "Necessários ao funcionamento do site. Sempre ativos.",
+    "alwaysOn": "Sempre ativos",
+    "analyticsTitle": "Cookies analíticos",
+    "analyticsDescription": "Google Analytics: medir a audiência e melhorar o site.",
+    "marketingTitle": "Cookies de marketing",
+    "marketingDescription": "Acompanhamento dos programas de afiliação (Tolt, Reditus) e medição dos nossos anúncios Meta (Facebook, Instagram).",
+    "savePreferences": "Guardar as minhas escolhas",
+    "acceptAll": "Aceitar tudo",
+    "rejectAll": "Recusar tudo",
+    "customize": "Personalizar"
+  },
   "footer": {
     "aiInvoice": "Fatura com IA",
     "description": "O assistente de IA que te poupa 10h por mês na faturação.",
