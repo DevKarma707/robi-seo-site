@@ -29,8 +29,11 @@ utilisateurs de l'app Robi** (factures, devis, dépenses, clients, montants,
 noms), même à la demande, même « juste pour voir ». Seules les collections
 de l'admin (tâches, prospects, posts, SEO, blog, créas…) sont autorisées.
 Pour les dépenses publicitaires : l'API Meta, jamais la base de l'app.
-Exception unique : une demande de support explicite de l'utilisateur
-concerné, et on ne touche qu'à son compte.
+Deux exceptions seulement :
+- une demande de support explicite de l'utilisateur concerné, et on ne
+  touche qu'à son compte ;
+- retrouver le nom et l'e-mail d'un client quand Ralph le demande pour lui
+  répondre. Rien d'autre : ni ses factures, ni ses autres données.
 
 ## Project domain map
 
