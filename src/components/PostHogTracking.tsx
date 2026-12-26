@@ -2,12 +2,24 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import posthog from "posthog-js";
+import type { PostHog } from "posthog-js";
+import { apresChargement } from "@/lib/apresChargement";
 import { isInternalDevice } from "@/lib/internalTraffic";
 
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
+
+/**
+ * PostHog n'est téléchargé qu'une fois la page affichée. Ce qui arrive avant
+ * (vue de page, clic) attend ici, avec son heure, et part dès qu'il est prêt.
+ */
+let posthog: PostHog | null = null;
+const enAttente: { nom: string; infos: Record<string, unknown>; quand: Date }[] = [];
+function capture(nom: string, infos: Record<string, unknown>) {
+  if (posthog) posthog.capture(nom, infos);
+  else enAttente.push({ nom, infos, quand: new Date() });
+}
 
 /**
  * PostHog pour le site public — l'autre moitié du tunnel, celle que l'app
@@ -36,26 +48,34 @@ export function PostHogTracking() {
       );
       return;
     }
-    if (posthog.__loaded) return;
+    if (posthog) return;
     // Appareil de l'équipe (marqué en ouvrant l'admin) : on n'initialise pas,
     // rien ne part. Les deux effets suivants s'arrêtent sur la même condition.
     if (isInternalDevice()) return;
 
-    posthog.init(POSTHOG_KEY, {
-      api_host: POSTHOG_HOST,
-      person_profiles: "identified_only",
-      // Le routeur App fait de la navigation côté client : la capture
-      // automatique ne verrait que le premier chargement. On envoie
-      // `$pageview` à la main sur chaque changement de route (plus bas).
-      capture_pageview: false,
-      // LE point qui relie les deux dépôts. Le cookie est posé sur
-      // `.robi-app.com` plutôt que sur l'hôte exact, donc un visiteur reste
-      // la même personne entre robi-app.com et go.robi-app.com. Sans ça,
-      // chaque inscrit compterait pour deux et l'attribution serait perdue
-      // au moment précis où elle devient intéressante. C'est déjà le
-      // comportement par défaut de posthog-js pour ce domaine ; explicite
-      // ici parce que tout le montage en dépend.
-      cross_subdomain_cookie: true,
+    const cle = POSTHOG_KEY;
+    return apresChargement(() => {
+      import("posthog-js").then(({ default: ph }) => {
+        if (posthog) return;
+        ph.init(cle, {
+          api_host: POSTHOG_HOST,
+          person_profiles: "identified_only",
+          // Le routeur App fait de la navigation côté client : la capture
+          // automatique ne verrait que le premier chargement. On envoie
+          // `$pageview` à la main sur chaque changement de route (plus bas).
+          capture_pageview: false,
+          // LE point qui relie les deux dépôts. Le cookie est posé sur
+          // `.robi-app.com` plutôt que sur l'hôte exact, donc un visiteur reste
+          // la même personne entre robi-app.com et go.robi-app.com. Sans ça,
+          // chaque inscrit compterait pour deux et l'attribution serait perdue
+          // au moment précis où elle devient intéressante. C'est déjà le
+          // comportement par défaut de posthog-js pour ce domaine ; explicite
+          // ici parce que tout le montage en dépend.
+          cross_subdomain_cookie: true,
+        });
+        posthog = ph;
+        for (const { nom, infos, quand } of enAttente.splice(0)) ph.capture(nom, infos, { timestamp: quand });
+      }).catch(() => { /* bloqueur de publicité ou réseau : pas de mesure, comme avant */ });
     });
   }, []);
 
@@ -64,7 +84,7 @@ export function PostHogTracking() {
   // donc les `utm_*` et le `?ref=` d'affiliation.
   useEffect(() => {
     if (!POSTHOG_KEY || !pathname || isInternalDevice()) return;
-    posthog.capture("$pageview", { $current_url: window.location.href });
+    capture("$pageview", { $current_url: window.location.href });
   }, [pathname]);
 
   // Clic vers l'app : la dernière chose observable ici, la première marche du
@@ -78,7 +98,7 @@ export function PostHogTracking() {
       const link = (e.target as HTMLElement | null)?.closest?.("a");
       if (!link?.href?.includes("go.robi-app.com")) return;
 
-      posthog.capture("cta_app_clicked", {
+      capture("cta_app_clicked", {
         texte: link.textContent?.trim().slice(0, 80) || undefined,
         page: window.location.pathname,
         destination: link.href,

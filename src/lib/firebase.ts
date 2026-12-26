@@ -290,40 +290,6 @@ export interface VisitStats {
   bySource: { source: string; count: number }[];
 }
 
-function detectTrafficSource(): string {
-  const utm = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase();
-  if (utm) {
-    if (utm.includes("instagram")) return "Instagram";
-    if (utm.includes("google")) return "Google";
-    if (utm.includes("facebook") || utm.includes("fb")) return "Facebook";
-    if (utm.includes("linkedin")) return "LinkedIn";
-    if (utm.includes("whatsapp")) return "WhatsApp";
-    return utm.charAt(0).toUpperCase() + utm.slice(1);
-  }
-  const ref = document.referrer.toLowerCase();
-  if (!ref) return "Direct";
-  if (ref.includes("google.")) return "Google";
-  if (ref.includes("bing.")) return "Bing";
-  if (ref.includes("instagram.")) return "Instagram";
-  if (ref.includes("facebook.") || ref.includes("fb.com")) return "Facebook";
-  if (ref.includes("linkedin.") || ref.includes("lnkd.in")) return "LinkedIn";
-  if (ref.includes("chatgpt.") || ref.includes("openai.")) return "ChatGPT";
-  if (ref.includes("whatsapp.")) return "WhatsApp";
-  return "Autre";
-}
-
-export const logVisit = async (path: string): Promise<void> => {
-  if (typeof window === "undefined") return;
-  const key = `robi_visited:${path}`;
-  if (sessionStorage.getItem(key)) return;
-  sessionStorage.setItem(key, "1");
-  try {
-    await addDoc(visitsCol, { path, source: detectTrafficSource(), createdAt: serverTimestamp() });
-  } catch (err) {
-    console.warn("[logVisit]", err);
-  }
-};
-
 export const subscribeToVisits = (callback: (stats: VisitStats) => void) => {
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);

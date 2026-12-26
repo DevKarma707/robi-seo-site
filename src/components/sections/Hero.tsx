@@ -11,8 +11,16 @@ import type { HeroLaptopCopy } from "@/lib/i18n/heroLaptop";
 import type { HeroDeviceCopy } from "@/lib/i18n/heroDevice";
 import dynamic from "next/dynamic";
 
+import { apresChargement } from "@/lib/apresChargement";
+
 // Fond WebGL chargé à part, sans rendu serveur : le héro s'affiche d'abord sur l'Amethyst.
-const HeroShaderBackground = dynamic(() => import("@/components/ui/HeroShaderBackground"), { ssr: false });
+const Shader = dynamic(() => import("@/components/ui/HeroShaderBackground"), { ssr: false });
+/** Le fond n'est demandé qu'une fois la page affichée : il ralentissait le titre et le bouton. */
+function HeroShaderBackground() {
+  const [pret, setPret] = useState(false);
+  useEffect(() => apresChargement(() => setPret(true)), []);
+  return pret ? <Shader /> : null;
+}
 import type { HeroStoryCopy } from "@/lib/i18n/heroStory";
 import storyStyles from "@/components/ui/HeroStory.module.css";
 
