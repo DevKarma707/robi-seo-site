@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { BarChart2, FileText, LogOut, ArrowUpRight, RefreshCw, Gauge, HeartPulse, Menu, X, Target, Megaphone, ListChecks, FolderOpen, CalendarDays, Compass, TrendingDown, Search, Wallet, BadgeEuro, Settings } from "lucide-react";
 import {
@@ -9,26 +10,45 @@ import {
 } from "@/lib/firebase";
 import { markInternalDevice } from "@/lib/internalTraffic";
 import { subscribeToSeoKeywords, type SeoKeyword } from "@/lib/seoKeywords";
-import AnalyticsTab from "@/components/admin/AnalyticsTab";
-import SeoTab from "@/components/admin/SeoTab";
-import BlogTab from "@/components/admin/BlogTab";
 import CockpitTab from "@/components/admin/CockpitTab";
-import PilotageTab from "@/components/admin/PilotageTab";
-import LancementTab from "@/components/admin/LancementTab";
-import SanteTab from "@/components/admin/SanteTab";
-import DepensesTab from "@/components/admin/DepensesTab";
-import ProduitTab from "@/components/admin/ProduitTab";
-import AcquisitionTab from "@/components/admin/AcquisitionTab";
-import InfluenceursTab from "@/components/admin/InfluenceursTab";
-import KanbanTab from "@/components/admin/KanbanTab";
-import FichiersTab from "@/components/admin/FichiersTab";
-import ReseauxTab from "@/components/admin/ReseauxTab";
-import AdsTab from "@/components/admin/AdsTab";
-import ReglagesTab from "@/components/admin/ReglagesTab";
 import ThemePicker from "@/components/admin/ThemePicker";
 import ModeToggle from "@/components/admin/ModeToggle";
 import { Toaster } from "@/components/admin/toast";
 import { focusRing } from "@/components/admin/ui";
+
+// Seul le Cockpit part avec la page : les autres onglets se téléchargent à
+// l'ouverture, puis d'avance au repos (une admin restée ouverte pendant une
+// mise en ligne garde ainsi ses anciens fichiers).
+const loadPilotage = () => import("@/components/admin/PilotageTab");
+const loadDepenses = () => import("@/components/admin/DepensesTab");
+const loadKanban = () => import("@/components/admin/KanbanTab");
+const loadReseaux = () => import("@/components/admin/ReseauxTab");
+const loadAds = () => import("@/components/admin/AdsTab");
+const loadFichiers = () => import("@/components/admin/FichiersTab");
+const loadSante = () => import("@/components/admin/SanteTab");
+const loadProduit = () => import("@/components/admin/ProduitTab");
+const loadAcquisition = () => import("@/components/admin/AcquisitionTab");
+const loadLancement = () => import("@/components/admin/LancementTab");
+const loadInfluenceurs = () => import("@/components/admin/InfluenceursTab");
+const loadAnalytics = () => import("@/components/admin/AnalyticsTab");
+const loadSeo = () => import("@/components/admin/SeoTab");
+const loadBlog = () => import("@/components/admin/BlogTab");
+const loadReglages = () => import("@/components/admin/ReglagesTab");
+const PilotageTab = dynamic(loadPilotage, { ssr: false });
+const DepensesTab = dynamic(loadDepenses, { ssr: false });
+const KanbanTab = dynamic(loadKanban, { ssr: false });
+const ReseauxTab = dynamic(loadReseaux, { ssr: false });
+const AdsTab = dynamic(loadAds, { ssr: false });
+const FichiersTab = dynamic(loadFichiers, { ssr: false });
+const SanteTab = dynamic(loadSante, { ssr: false });
+const ProduitTab = dynamic(loadProduit, { ssr: false });
+const AcquisitionTab = dynamic(loadAcquisition, { ssr: false });
+const LancementTab = dynamic(loadLancement, { ssr: false });
+const InfluenceursTab = dynamic(loadInfluenceurs, { ssr: false });
+const AnalyticsTab = dynamic(loadAnalytics, { ssr: false });
+const SeoTab = dynamic(loadSeo, { ssr: false });
+const BlogTab = dynamic(loadBlog, { ssr: false });
+const ReglagesTab = dynamic(loadReglages, { ssr: false });
 
 type Tab = "cockpit" | "pilotage" | "depenses" | "kanban" | "reseaux" | "ads" | "fichiers" | "sante" | "produit" | "acquisition" | "influenceurs" | "analytics" | "seo" | "blog" | "lancement" | "reglages";
 
@@ -40,6 +60,24 @@ const normalizeTab = (t: string | null | undefined): Tab | null => {
   if (!t || !(TABS as readonly string[]).includes(t)) return null;
   return t === "lancement" ? "acquisition" : (t as Tab);
 };
+
+const TAB_LOADERS: Partial<Record<Tab, (() => Promise<unknown>)[]>> = {
+  pilotage: [loadPilotage],
+  depenses: [loadDepenses],
+  kanban: [loadKanban],
+  reseaux: [loadReseaux],
+  ads: [loadAds],
+  fichiers: [loadFichiers],
+  sante: [loadSante],
+  produit: [loadProduit],
+  acquisition: [loadAcquisition, loadLancement],
+  influenceurs: [loadInfluenceurs],
+  analytics: [loadAnalytics],
+  seo: [loadSeo],
+  blog: [loadBlog],
+  reglages: [loadReglages],
+};
+const preload = (tab: Tab) => TAB_LOADERS[tab]?.forEach((load) => load().catch(() => { /* rechargé à l'ouverture */ }));
 
 const LAST_TAB_KEY = "robi-admin-onglet";
 
@@ -160,14 +198,37 @@ export default function AdminPage() {
 
   const loggedIn = !!user;
 
+  // L'onglet rouvert se télécharge pendant que la connexion se vérifie.
+  useEffect(() => { preload(tab); }, [tab]);
+
+  useEffect(() => {
+    if (!loggedIn) return;
+    const all = () => TABS.forEach(preload);
+    // Safari n'a pas requestIdleCallback.
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(all, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = globalThis.setTimeout(all, 2000);
+    return () => globalThis.clearTimeout(id);
+  }, [loggedIn]);
+
+  // 30 jours de visites : lus seulement quand un onglet les affiche.
+  const [visitesVoulues, setVisitesVoulues] = useState(false);
+  useEffect(() => {
+    if (tab === "pilotage" || tab === "analytics") setVisitesVoulues(true);
+  }, [tab]);
+  useEffect(() => {
+    if (!loggedIn || !visitesVoulues) return;
+    return subscribeToVisits(setVisits);
+  }, [loggedIn, visitesVoulues]);
+
   useEffect(() => {
     if (!loggedIn) return;
     const unsubArticles = subscribeToArticles(setArticles);
-    const unsubVisits = subscribeToVisits(setVisits);
     const unsubSeo = subscribeToSeoKeywords(setSeoKeywords);
     return () => {
       unsubArticles();
-      unsubVisits();
       unsubSeo();
     };
   }, [loggedIn]);
